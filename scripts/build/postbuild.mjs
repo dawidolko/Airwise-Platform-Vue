@@ -1,11 +1,13 @@
 /*
  * Finishes the static build in dist/ for GitHub Pages: copies the CNAME with
  * the custom domain, adds .nojekyll, turns the prerendered /404 page into
- * 404.html, and writes sitemap.xml with Polish and English alternates for
- * every page that was rendered (including one page per station).
+ * 404.html, writes a small redirect page for every old Polish address listed in
+ * redirects.json (noindex, canonical to the new address, not in the sitemap),
+ * and writes sitemap.xml with Polish and English alternates for every page
+ * that was rendered (including one page per station).
  */
 
-import { copyFile, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,10 +17,10 @@ const SITE = 'https://airwise.dawidolko.pl';
 
 const PAIRS = [
   ['/', '/en/'],
-  ['/mapa/', '/en/map/'],
-  ['/alerty/', '/en/alerts/'],
-  ['/o-danych/', '/en/about/'],
-  ['/wsparcie/', '/en/support/'],
+  ['/map/', '/en/map/'],
+  ['/alerts/', '/en/alerts/'],
+  ['/about/', '/en/about/'],
+  ['/support/', '/en/support/'],
 ];
 
 async function htmlFiles(dir) {
@@ -38,9 +40,46 @@ function twin(path) {
     if (path === pl) return { pl, en };
     if (path === en) return { pl, en };
   }
-  const station = /^\/(?:stacje|en\/stations)\/([^/]+)\/$/.exec(path);
-  if (station) return { pl: `/stacje/${station[1]}/`, en: `/en/stations/${station[1]}/` };
+  const station = /^\/(?:stations|en\/stations)\/([^/]+)\/$/.exec(path);
+  if (station) return { pl: `/stations/${station[1]}/`, en: `/en/stations/${station[1]}/` };
   return null;
+}
+
+function redirectPage(target) {
+  const url = `${SITE}${target}`;
+  return `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>Airwise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta http-equiv="refresh" content="0; url=${target}" />
+<link rel="canonical" href="${url}" />
+</head>
+<body>
+<p><a href="${target}">${url}</a></p>
+</body>
+</html>
+`;
+}
+
+async function writeRedirects(paths) {
+  const table = JSON.parse(
+    await readFile(join(ROOT, 'scripts', 'build', 'redirects.json'), 'utf8'),
+  );
+  const moves = Object.entries(table.exact);
+  for (const [from, to] of Object.entries(table.prefixes)) {
+    for (const path of paths) {
+      if (path.startsWith(to) && path !== to) moves.push([from + path.slice(to.length), path]);
+    }
+  }
+  for (const [from, to] of moves) {
+    const folder = join(DIST, from);
+    await mkdir(folder, { recursive: true });
+    await writeFile(join(folder, 'index.html'), redirectPage(to));
+  }
+  return moves.length;
 }
 
 async function main() {
@@ -57,6 +96,7 @@ async function main() {
   const paths = files
     .map((file) => `/${relative(DIST, file).split(sep).slice(0, -1).join('/')}/`.replace('//', '/'))
     .sort();
+  const redirects = await writeRedirects(paths);
   const seen = new Set();
   const urls = [];
   for (const path of paths) {
@@ -90,7 +130,7 @@ async function main() {
 
   const size = (await stat(join(DIST, 'sitemap.xml'))).size;
   console.log(
-    `postbuild: ${files.length} pages, ${urls.length} sitemap entries (${Math.round(size / 1024)} KB), CNAME and 404.html in place`,
+    `postbuild: ${files.length} pages, ${urls.length} sitemap entries (${Math.round(size / 1024)} KB), ${redirects} redirect pages, CNAME and 404.html in place`,
   );
 }
 

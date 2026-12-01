@@ -48,9 +48,7 @@ const year = new Date().getFullYear();
             <RouterLink :to="path('about')">{{ t('nav.about') }}</RouterLink>
           </li>
           <li>
-            <RouterLink :to="`${path('about')}#about-sources`">{{
-              t('footer.sources')
-            }}</RouterLink>
+            <RouterLink :to="`${path('about')}#sources`">{{ t('footer.sources') }}</RouterLink>
           </li>
           <li>
             <RouterLink :to="`${path('about')}#accessibility`">{{

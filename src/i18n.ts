@@ -22,11 +22,11 @@ const MESSAGES: Record<Locale, Record<string, string>> = { pl, en };
 
 export const PAGE_PATHS: Record<Exclude<PageId, 'notFound'>, Record<Locale, string>> = {
   home: { pl: '/', en: '/en/' },
-  map: { pl: '/mapa/', en: '/en/map/' },
-  alerts: { pl: '/alerty/', en: '/en/alerts/' },
-  about: { pl: '/o-danych/', en: '/en/about/' },
-  support: { pl: '/wsparcie/', en: '/en/support/' },
-  station: { pl: '/stacje/', en: '/en/stations/' },
+  map: { pl: '/map/', en: '/en/map/' },
+  alerts: { pl: '/alerts/', en: '/en/alerts/' },
+  about: { pl: '/about/', en: '/en/about/' },
+  support: { pl: '/support/', en: '/en/support/' },
+  station: { pl: '/stations/', en: '/en/stations/' },
 };
 
 export function translate(

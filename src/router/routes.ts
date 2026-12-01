@@ -24,27 +24,27 @@ const NotFoundPage = () => import('@/pages/NotFoundPage.vue');
 
 export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home-pl', component: HomePage, meta: { page: 'home', locale: 'pl' } },
-  { path: '/mapa', name: 'map-pl', component: MapPage, meta: { page: 'map', locale: 'pl' } },
+  { path: '/map', name: 'map-pl', component: MapPage, meta: { page: 'map', locale: 'pl' } },
   {
-    path: '/stacje/:slug',
+    path: '/stations/:slug',
     name: 'station-pl',
     component: StationPage,
     meta: { page: 'station', locale: 'pl' },
   },
   {
-    path: '/alerty',
+    path: '/alerts',
     name: 'alerts-pl',
     component: AlertsPage,
     meta: { page: 'alerts', locale: 'pl' },
   },
   {
-    path: '/o-danych',
+    path: '/about',
     name: 'about-pl',
     component: AboutPage,
     meta: { page: 'about', locale: 'pl' },
   },
   {
-    path: '/wsparcie',
+    path: '/support',
     name: 'support-pl',
     component: SupportPage,
     meta: { page: 'support', locale: 'pl' },

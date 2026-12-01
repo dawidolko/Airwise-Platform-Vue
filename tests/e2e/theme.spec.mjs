@@ -48,8 +48,8 @@ await withSite(async ({ browser, base }) => {
     'focus returns to the menu button',
   );
   await opener.click();
-  await page.locator('dialog.drawer a', { hasText: /mapa/i }).click();
-  await page.waitForURL('**/mapa/');
+  await page.locator('dialog.drawer a', { hasText: /map/i }).click();
+  await page.waitForURL('**/map/');
   check(
     !(await page.locator('dialog.drawer').evaluate((el) => el.open)),
     'menu closes on navigation',

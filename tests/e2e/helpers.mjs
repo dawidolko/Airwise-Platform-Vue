@@ -10,15 +10,15 @@ import { startServer } from './serve.mjs';
 export const PAGES = [
   '/',
   '/en/',
-  '/mapa/',
+  '/map/',
   '/en/map/',
-  '/alerty/',
+  '/alerts/',
   '/en/alerts/',
-  '/o-danych/',
+  '/about/',
   '/en/about/',
-  '/wsparcie/',
+  '/support/',
   '/en/support/',
-  '/stacje/__STATION__/',
+  '/stations/__STATION__/',
   '/en/stations/__STATION__/',
   '/404.html',
 ];
@@ -42,7 +42,7 @@ export async function withSite(run) {
 
 async function firstStation(base) {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text();
-  const match = /\/stacje\/([^/<]+)\//.exec(xml);
+  const match = /\/stations\/([^/<]+)\//.exec(xml);
   if (!match) throw new Error('No station page in sitemap.xml');
   return match[1];
 }

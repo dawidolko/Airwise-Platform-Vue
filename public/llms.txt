@@ -5,9 +5,9 @@
 ## Pages
 
 - [Now](https://airwise.dawidolko.pl/): plain answers and the 72-hour forecast for your place, plus the voivodeship capitals
-- [Map](https://airwise.dawidolko.pl/mapa/): every GIOŚ station on a map and in a sortable table
-- [Alerts](https://airwise.dawidolko.pl/alerty/): browser notifications when the air crosses a chosen level
-- [About the data](https://airwise.dawidolko.pl/o-danych/): sources, rules behind the answers, scales, WHO guidelines, privacy
+- [Map](https://airwise.dawidolko.pl/map/): every GIOŚ station on a map and in a sortable table
+- [Alerts](https://airwise.dawidolko.pl/alerts/): browser notifications when the air crosses a chosen level
+- [About the data](https://airwise.dawidolko.pl/about/): sources, rules behind the answers, scales, WHO guidelines, privacy
 
 ## Data
 

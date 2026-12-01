@@ -1,0 +1,11 @@
+{
+  "exact": {
+    "/mapa/": "/map/",
+    "/alerty/": "/alerts/",
+    "/o-danych/": "/about/",
+    "/wsparcie/": "/support/"
+  },
+  "prefixes": {
+    "/stacje/": "/stations/"
+  }
+}

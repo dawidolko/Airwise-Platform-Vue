@@ -26,7 +26,7 @@ const SHOTS = [
   { name: 'home-light', path: '/', theme: 'light', size: [1440, 900] },
   { name: 'home-dark', path: '/', theme: 'dark', size: [1440, 900] },
   { name: 'forecast', path: '/', theme: 'light', size: [1440, 1500], choose: true },
-  { name: 'map', path: '/mapa/', theme: 'light', size: [1440, 900], wait: 3500 },
+  { name: 'map', path: '/map/', theme: 'light', size: [1440, 900], wait: 3500 },
   { name: 'mobile-light', path: '/', theme: 'light', size: [390, 844] },
   { name: 'mobile-dark', path: '/', theme: 'dark', size: [390, 844], choose: true },
 ];
