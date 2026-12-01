@@ -1,0 +1,45 @@
+/*
+ * The two web fonts, cut to Basic Latin and Polish letters by
+ * .tools/scripts/subset_fonts.py. Fraunces is the soft display cut for the
+ * plain-language answers; Onest carries everything else.
+ */
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 700;
+  src: url('../assets/fonts/fraunces-latin.woff2') format('woff2');
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B2, U+00B3, U+2013, U+2014, U+2018-201E, U+2022,
+    U+2026, U+2082, U+2083, U+2191, U+2193, U+2195;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 700;
+  src: url('../assets/fonts/fraunces-polish.woff2') format('woff2');
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+00D3, U+00F3, U+015A-015B, U+0179-017C;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../assets/fonts/onest-latin.woff2') format('woff2');
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B2, U+00B3, U+2013, U+2014, U+2018-201E, U+2022,
+    U+2026, U+2082, U+2083, U+2191, U+2193, U+2195;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../assets/fonts/onest-polish.woff2') format('woff2');
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+00D3, U+00F3, U+015A-015B, U+0179-017C;
+}

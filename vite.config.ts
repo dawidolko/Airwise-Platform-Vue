@@ -24,7 +24,7 @@ function stationPaths(): string[] {
   const snapshot = JSON.parse(readFileSync(file, 'utf8')) as { stations: SnapshotStation[] };
   return snapshot.stations.flatMap((station) => {
     const slug = stationSlug(station.id, station.name);
-    return [`/stacje/${slug}`, `/en/stations/${slug}`];
+    return [`/stations/${slug}`, `/en/stations/${slug}`];
   });
 }
 
@@ -40,8 +40,7 @@ const ssgOptions: ViteSSGOptions = {
   },
 };
 
-const FIRST_PAINT_FONTS =
-  /(fraunces-latin(-ext)?-soft-normal|onest-latin(-ext)?-wght-normal)-.*\.woff2$/;
+const FIRST_PAINT_FONTS = /(fraunces|onest)-(latin|polish)-.*\.woff2$/;
 
 function preloadFonts(): Plugin {
   return {
@@ -75,6 +74,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@data': fileURLToPath(new URL('./data', import.meta.url)),
       '@lang': fileURLToPath(new URL('./lang', import.meta.url)),
+      '@public': fileURLToPath(new URL('./public', import.meta.url)),
     },
   },
   build: {
