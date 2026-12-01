@@ -64,7 +64,11 @@ watch(
     <a class="skip-link" href="#main">{{ t('skip') }}</a>
     <AppHeader />
     <main id="main" tabindex="-1">
-      <RouterView />
+      <RouterView v-slot="{ Component, route }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
     </main>
     <AppFooter />
     <div class="visually-hidden" role="status" aria-live="polite">{{ announcement }}</div>
@@ -84,5 +88,22 @@ main {
 
 main:focus {
   outline: none;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
 }
 </style>

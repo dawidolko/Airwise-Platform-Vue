@@ -1,21 +1,33 @@
 <!--
   The station map (MapLibre GL on OpenFreeMap tiles, loaded only in the
-  browser). Each GIOŚ station is a dot in the colour of its index; a click
-  opens a small card with a link to the station page. The map can be panned
-  and zoomed with the keyboard, and the table under it lists the same stations
-  for anyone who prefers not to use the map. OpenAQ locations are drawn as
-  small rings when that source is connected.
+  browser). Each GIOŚ station is a dot in the colour of its index; choosing
+  one selects it, rings it and moves the map to it, and the page shows its
+  details in a side panel. The controls (zoom in and out, show all of Poland,
+  full screen) are large buttons drawn over the map. The map can also be
+  panned and zoomed with the keyboard, and the table under it lists the same
+  stations. OpenAQ locations are drawn as small rings when that source is
+  connected.
 -->
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { Maximize2, Minimize2, Minus, Plus, RotateCcw } from '@lucide/vue';
 import type { Map as MapLibreMap, GeoJSONSource } from 'maplibre-gl';
-import { useI18n, type MessageKey } from '@/i18n';
+import { useI18n } from '@/i18n';
 import { bandFromGiosLevel } from '@/lib/aqi';
 import type { Station } from '@/data/stations';
 import type { OpenAqReading } from '@/data/openaq';
 
-const props = defineProps<{ stations: Station[]; world: OpenAqReading[] }>();
-const { t, path } = useI18n();
+const props = defineProps<{
+  stations: Station[];
+  world: OpenAqReading[];
+  selected: string | null;
+}>();
+const emit = defineEmits<{ select: [slug: string | null] }>();
+const { t } = useI18n();
+
+const HOME_VIEW = { center: [19.2, 52.0] as [number, number], zoom: 5.2 };
+const wrapper = ref<HTMLDivElement | null>(null);
+const fullscreen = ref(false);
 
 const container = ref<HTMLDivElement | null>(null);
 const status = ref<'loading' | 'ready' | 'error'>('loading');
@@ -114,10 +126,47 @@ function addLayers() {
       },
     });
   }
+  if (!map.getLayer('selected')) {
+    map.addLayer({
+      id: 'selected',
+      type: 'circle',
+      source: 'stations',
+      filter: ['==', ['get', 'slug'], props.selected ?? ''],
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 11, 10, 15],
+        'circle-color': 'transparent',
+        'circle-stroke-color': cssVar('--ink'),
+        'circle-stroke-width': 3,
+      },
+    });
+  }
 }
 
-function escapeHtml(text: string) {
-  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function applySelection() {
+  if (!map?.getLayer('selected')) return;
+  map.setFilter('selected', ['==', ['get', 'slug'], props.selected ?? '']);
+}
+
+function zoomBy(delta: number) {
+  map?.easeTo({ zoom: (map.getZoom() ?? 5) + delta, duration: reducedMotion() ? 0 : 250 });
+}
+
+function resetView() {
+  map?.easeTo({ ...HOME_VIEW, duration: reducedMotion() ? 0 : 500 });
+}
+
+async function toggleFullscreen() {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await wrapper.value?.requestFullscreen();
+}
+
+function onFullscreenChange() {
+  fullscreen.value = document.fullscreenElement === wrapper.value;
+  map?.resize();
 }
 
 onMounted(async () => {
@@ -132,15 +181,14 @@ onMounted(async () => {
     const instance = new maplibregl.Map({
       container: container.value,
       style: isDark() ? STYLE.dark : STYLE.light,
-      center: [19.2, 52.0],
-      zoom: 5.2,
+      center: HOME_VIEW.center,
+      zoom: HOME_VIEW.zoom,
       minZoom: 3,
       maxZoom: 13,
       cooperativeGestures: false,
       attributionControl: { compact: true },
     });
     map = instance;
-    instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     instance.on('style.load', addLayers);
     instance.on('load', () => {
       status.value = 'ready';
@@ -157,20 +205,8 @@ onMounted(async () => {
       instance.getCanvas().style.cursor = '';
     });
     instance.on('click', 'stations', (event) => {
-      const feature = event.features?.[0];
-      if (!feature) return;
-      const { name, slug, band } = feature.properties as {
-        name: string;
-        slug: string;
-        band: number;
-      };
-      const word = band >= 0 ? t(`band.${band}` as MessageKey) : t('band.none');
-      new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
-        .setLngLat(event.lngLat)
-        .setHTML(
-          `<strong>${escapeHtml(name)}</strong><br>${escapeHtml(word)}<br><a href="${path('station', slug)}">${escapeHtml(t('map.popupOpen'))}</a>`,
-        )
-        .addTo(instance);
+      const slug = event.features?.[0]?.properties?.slug;
+      if (typeof slug === 'string') emit('select', slug);
     });
     observer = new MutationObserver(() => {
       instance.setStyle(isDark() ? STYLE.dark : STYLE.light);
@@ -182,7 +218,23 @@ onMounted(async () => {
   } catch {
     status.value = 'error';
   }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
 });
+
+watch(
+  () => props.selected,
+  (slug) => {
+    applySelection();
+    const station = props.stations.find((item) => item.slug === slug);
+    if (!map || !station) return;
+    const target = {
+      center: [station.lon, station.lat] as [number, number],
+      zoom: Math.max(map.getZoom(), 8.5),
+    };
+    if (reducedMotion()) map.jumpTo(target);
+    else map.flyTo({ ...target, duration: 700, essential: false });
+  },
+);
 
 watch(
   () => props.stations,
@@ -193,13 +245,14 @@ watch(
 );
 
 onBeforeUnmount(() => {
+  document.removeEventListener('fullscreenchange', onFullscreenChange);
   observer?.disconnect();
   map?.remove();
 });
 </script>
 
 <template>
-  <div class="station-map">
+  <div ref="wrapper" class="station-map" :data-fullscreen="fullscreen ? 'true' : 'false'">
     <div
       ref="container"
       class="station-map__canvas"
@@ -207,6 +260,44 @@ onBeforeUnmount(() => {
       :aria-label="t('map.region')"
       :aria-describedby="'map-hint'"
     ></div>
+    <div class="station-map__controls" role="group" :aria-label="t('map.region')">
+      <button
+        type="button"
+        class="map-btn"
+        :data-tip="t('map.zoomIn')"
+        :aria-label="t('map.zoomIn')"
+        @click="zoomBy(1)"
+      >
+        <Plus :size="22" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="map-btn"
+        :data-tip="t('map.zoomOut')"
+        :aria-label="t('map.zoomOut')"
+        @click="zoomBy(-1)"
+      >
+        <Minus :size="22" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="map-btn"
+        :data-tip="t('map.reset')"
+        :aria-label="t('map.reset')"
+        @click="resetView"
+      >
+        <RotateCcw :size="20" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="map-btn"
+        :data-tip="fullscreen ? t('map.exitFullscreen') : t('map.fullscreen')"
+        :aria-label="fullscreen ? t('map.exitFullscreen') : t('map.fullscreen')"
+        @click="toggleFullscreen"
+      >
+        <component :is="fullscreen ? Minimize2 : Maximize2" :size="20" aria-hidden="true" />
+      </button>
+    </div>
     <p id="map-hint" class="visually-hidden">{{ t('map.hint') }}</p>
     <p v-if="status === 'loading'" class="station-map__status muted" role="status">
       {{ t('map.loading') }}
@@ -240,23 +331,73 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
 }
 
-.station-map :deep(.maplibregl-popup-content) {
+.station-map[data-fullscreen='true'] .station-map__canvas {
+  height: 100vh;
+  border-radius: 0;
+}
+
+.station-map__controls {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.map-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-body);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 2rem 0.75rem 0.9rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 28%);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
 }
 
-.station-map :deep(.maplibregl-popup-tip) {
-  border-top-color: var(--surface);
-  border-bottom-color: var(--surface);
+.map-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: scale(1.06);
 }
 
-.station-map :deep(.maplibregl-popup-close-button) {
-  width: 32px;
-  height: 32px;
-  font-size: 1.2rem;
-  color: var(--ink);
+.map-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.map-btn:hover::after,
+.map-btn:focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-btn,
+  .map-btn::after {
+    transition: none;
+  }
+  .map-btn:hover {
+    transform: none;
+  }
 }
 </style>

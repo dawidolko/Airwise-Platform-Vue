@@ -6,16 +6,19 @@
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { MapPin } from '@lucide/vue';
 import { useI18n, type MessageKey } from '@/i18n';
+import { usePaging } from '@/lib/paging';
 import { bandFromGiosLevel } from '@/lib/aqi';
 import { formatHour, formatNumber } from '@/lib/format';
 import { latestUpdate, VOIVODESHIPS, type Station } from '@/data/stations';
 import BandLabel from './BandLabel.vue';
+import PaginationBar from './PaginationBar.vue';
 
 type Column = 'name' | 'index' | 'pm25' | 'pm10' | 'updated';
 
 const props = defineProps<{ stations: Station[] }>();
-const emit = defineEmits<{ filtered: [stations: Station[]] }>();
+const emit = defineEmits<{ filtered: [stations: Station[]]; select: [slug: string] }>();
 const { t, locale, path } = useI18n();
 
 const region = ref('');
@@ -57,6 +60,19 @@ const sorted = computed(() =>
 );
 
 watch(filtered, (list) => emit('filtered', list), { immediate: true });
+
+const total = computed(() => sorted.value.length);
+const paging = usePaging(total);
+const pageRows = computed(() =>
+  sorted.value.slice(
+    (paging.page.value - 1) * paging.size.value,
+    paging.page.value * paging.size.value,
+  ),
+);
+
+watch([region, query, sortBy, descending], () => {
+  paging.page.value = 1;
+});
 
 function sort(column: Column) {
   if (sortBy.value === column) descending.value = !descending.value;
@@ -130,9 +146,20 @@ function regionLabel(name: string) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="station in sorted" :key="station.id">
+          <tr v-for="station in pageRows" :key="station.id">
             <th scope="row">
-              <RouterLink :to="path('station', station.slug)">{{ station.name }}</RouterLink>
+              <span class="station-table__cell">
+                <RouterLink :to="path('station', station.slug)">{{ station.name }}</RouterLink>
+                <button
+                  type="button"
+                  class="station-table__pin"
+                  :aria-label="t('panel.onMap', { name: station.name })"
+                  :title="t('panel.onMap', { name: station.name })"
+                  @click="emit('select', station.slug)"
+                >
+                  <MapPin :size="18" aria-hidden="true" />
+                </button>
+              </span>
             </th>
             <td><BandLabel :band="bandFromGiosLevel(station.index?.level)" /></td>
             <td class="num">{{ formatNumber(station.readings.pm25?.value, locale, 1) }}</td>
@@ -148,6 +175,17 @@ function regionLabel(name: string) {
         </tbody>
       </table>
     </div>
+    <PaginationBar
+      id-prefix="stations"
+      :page="paging.page.value"
+      :pages="paging.pages.value"
+      :size="paging.size.value"
+      :from="paging.from.value"
+      :to="paging.to.value"
+      :total="total"
+      @update:page="paging.page.value = $event"
+      @update:size="paging.setSize($event)"
+    />
     <p class="muted station-table__unit">{{ t('map.unit') }}</p>
   </div>
 </template>
@@ -172,8 +210,32 @@ function regionLabel(name: string) {
 }
 
 .station-table .table-wrap {
-  max-height: 40rem;
-  overflow: auto;
+  overflow-x: auto;
+}
+
+.station-table__cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.station-table__pin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.station-table__pin:hover {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
 }
 
 thead th {

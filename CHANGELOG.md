@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 (2026-12-02)
+
+- A photographic hero (Bieszczady sunrise, CC BY-SA 4.0) with three live widgets: the index now with a sparkline, the 72-hour ribbon and the nearest station. New home sections: top-five cleanest and worst capitals, how it works, who it is for, data source status, FAQ and a closing call to action. Image credits are listed on the about page and in `public/credits.json`.
+- English URL slugs in both languages: `/map/`, `/stations/<slug>/`, `/alerts/`, `/about/`, `/support/`. The old Polish paths (`/mapa/`, `/stacje/...`, `/alerty/`, `/o-danych/`, `/wsparcie/`) serve a small noindex redirect page generated from `scripts/build/redirects.json`.
+- Inner pages: a section sidebar with scroll-spy, a page header with source and date, a next-steps strip, a map with large zoom, reset and full-screen buttons and a station side panel, a paginated station table (10, 25 or 50 rows, state in the address), section reveals, a count-up on the index and page transitions, all off under reduced motion.
+- Performance: first-paint fonts cut from about 180 KB to about 40 KB (Fraunces pinned to the soft display cut, Onest limited to weights 400 to 700, Basic Latin plus Polish letters).
+- Tests: a crawl of internal links, the redirects and hreflang pairs.
+
 ## 0.9.0 (2026-12-01)
 
 - The application: a live card on the home page, plain answers (airing, running, children) and the 72-hour ribbon for any place, a station map with a table, station pages, browser alerts, an about page with a sidebar, and a support page. Polish at `/`, English at `/en/`.

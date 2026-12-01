@@ -1,0 +1,68 @@
+{
+  "images": [
+    {
+      "id": "hero-bieszczady",
+      "file": "Bieszczady - sunrise from Chatka Puchatka (2).jpg",
+      "title": "Bieszczady, sunrise from Chatka Puchatka",
+      "author": "Pudelek",
+      "source": "https://commons.wikimedia.org/wiki/File:Bieszczady_-_sunrise_from_Chatka_Puchatka_(2).jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "position": "30% 40%",
+      "alt": {
+        "pl": "Wschód słońca nad Bieszczadami, dolina wypełniona mgłą poniżej szczytu",
+        "en": "Sunrise over the Bieszczady mountains with a valley filled with mist below the ridge"
+      },
+      "width": 1600,
+      "height": 1157
+    },
+    {
+      "id": "band-babia",
+      "file": "Babia Góra, 20230304 0651 3162.jpg",
+      "title": "Babia Góra, 4 March 2023, 06:51",
+      "author": "Jakub Hałun",
+      "source": "https://commons.wikimedia.org/wiki/File:Babia_G%C3%B3ra,_20230304_0651_3162.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "position": "50% 35%",
+      "alt": {
+        "pl": "Turysta na zaśnieżonym grzbiecie Babiej Góry o świcie, w dole mgły i dalekie pasma gór",
+        "en": "A hiker on the snowy ridge of Babia Góra at dawn, with mist and distant ranges below"
+      },
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "id": "band-morning",
+      "file": "Morning in Łupków, Poland 01.jpg",
+      "title": "Morning in Łupków, Poland",
+      "author": "Pudelek",
+      "source": "https://commons.wikimedia.org/wiki/File:Morning_in_%C5%81upk%C3%B3w,_Poland_01.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "position": "50% 45%",
+      "alt": {
+        "pl": "Poranna mgła nad zalesionym wzgórzem i łąką w Łupkowie",
+        "en": "Morning mist over a wooded hill and a meadow in Łupków"
+      },
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "band-limb",
+      "file": "ISS-20 Thunderstorms on the Brazilian Horizon.jpg",
+      "title": "Thunderstorms on the horizon seen from the International Space Station",
+      "author": "NASA Expedition 20 crew (NASA Earth Observatory)",
+      "source": "https://commons.wikimedia.org/wiki/File:ISS-20_Thunderstorms_on_the_Brazilian_Horizon.jpg",
+      "licence": "Public domain (NASA)",
+      "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "position": "50% 50%",
+      "alt": {
+        "pl": "Cienka warstwa atmosfery nad chmurami burzowymi, widok z Międzynarodowej Stacji Kosmicznej",
+        "en": "The thin layer of the atmosphere above storm clouds, seen from the International Space Station"
+      },
+      "width": 1600,
+      "height": 1063
+    }
+  ]
+}

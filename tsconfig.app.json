@@ -18,7 +18,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@data/*": ["./data/*"],
-      "@lang/*": ["./lang/*"]
+      "@lang/*": ["./lang/*"],
+      "@public/*": ["./public/*"]
     }
   },
   "include": [

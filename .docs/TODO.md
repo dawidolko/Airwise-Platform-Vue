@@ -24,7 +24,7 @@ Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs wit
 
 - [ ] **OpenAQ** job verified once `OPENAQ_API_KEY` is set as an Actions secret.
 - [ ] **Patronite.** Set `PATRONITE_URL` in `src/config.ts` and add the `custom:` entry to `.github/FUNDING.yml` once the owner gives the address.
-- [ ] **Mobile performance** from 92 to 95: the first-paint fonts weigh about 180 KB; try subsetting Fraunces or a lighter fallback with size-adjust.
+- [x] **Mobile performance**: fonts subset to about 40 KB with .tools/scripts/subset_fonts.py.
 - [ ] **npm audit**: five moderate advisories (glob, minimatch in dev tooling); update when a non-breaking fix exists.
 - [ ] **Terms** of every source checked again before 1.0.0.
 - [ ] **Release 1.0.0** after the owner has used the live site.

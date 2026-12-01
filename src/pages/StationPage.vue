@@ -21,12 +21,19 @@ import StationReadings from '@/components/StationReadings.vue';
 import ForecastChart from '@/components/ForecastChart.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
+import PageLayout from '@/components/PageLayout.vue';
+import NextSteps from '@/components/NextSteps.vue';
 import NotFoundPage from './NotFoundPage.vue';
 
 const route = useRoute();
 const { t, locale, path } = useI18n();
 const placeStore = usePlaceStore();
 const skyStore = useSkyStore();
+
+const sections = computed(() => [
+  { id: 'readings', label: t('toc.station.readings') },
+  { id: 'forecast', label: t('toc.station.forecast') },
+]);
 
 const slug = computed(() => (typeof route.params.slug === 'string' ? route.params.slug : ''));
 const station = computed(() => {
@@ -132,37 +139,46 @@ function useAsPlace() {
 
 <template>
   <NotFoundPage v-if="!station" />
-  <div v-else class="container">
-    <nav class="crumbs" :aria-label="t('stationPage.crumbs')">
-      <RouterLink :to="path('map')">{{ t('nav.map') }}</RouterLink>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ station.name }}</span>
-    </nav>
-    <header class="page-head station-head">
-      <h1>{{ station.name }}</h1>
-      <p>
-        {{ where }}<template v-if="station.street">, {{ station.street }}</template>
-      </p>
-      <p class="station-head__index">
-        <span>{{ t('station.index') }}:</span>
-        <BandLabel :band="band" />
-      </p>
-      <p v-if="station.index?.calculatedAt" class="station-head__time">
-        {{ t('stationPage.indexAt', { time: formatDateTime(station.index.calculatedAt, locale) }) }}
-      </p>
-      <p v-else class="station-head__time">{{ t('station.noIndex') }}</p>
-      <p class="station-head__action">
-        <button type="button" class="button" @click="useAsPlace">
-          {{ t('stationPage.setPlace') }}
-        </button>
-      </p>
-      <p v-if="saved" class="station-head__saved" role="status">
-        {{ t('stationPage.placeSet', { name: station.name }) }}
-        <RouterLink :to="path('home')">{{ t('stationPage.toHome') }}</RouterLink>
-      </p>
-    </header>
+  <PageLayout v-else :sections="sections">
+    <template #header>
+      <nav class="crumbs" :aria-label="t('stationPage.crumbs')">
+        <RouterLink :to="path('map')">{{ t('nav.map') }}</RouterLink>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ station.name }}</span>
+      </nav>
+      <header class="page-head station-head">
+        <h1>{{ station.name }}</h1>
+        <p>
+          {{ where }}<template v-if="station.street">, {{ station.street }}</template>
+        </p>
+        <p class="station-head__index">
+          <span>{{ t('station.index') }}:</span>
+          <BandLabel :band="band" />
+        </p>
+        <p v-if="station.index?.calculatedAt" class="station-head__time">
+          {{
+            t('stationPage.indexAt', { time: formatDateTime(station.index.calculatedAt, locale) })
+          }}
+        </p>
+        <p v-else class="station-head__time">{{ t('station.noIndex') }}</p>
+        <p class="station-head__action">
+          <button type="button" class="button" @click="useAsPlace">
+            {{ t('stationPage.setPlace') }}
+          </button>
+        </p>
+        <p v-if="saved" class="station-head__saved" role="status">
+          {{ t('stationPage.placeSet', { name: station.name }) }}
+          <RouterLink :to="path('home')">{{ t('stationPage.toHome') }}</RouterLink>
+        </p>
+      </header>
+    </template>
 
-    <section class="section">
+    <section
+      id="readings"
+      v-reveal
+      class="section section--first"
+      aria-labelledby="station-readings"
+    >
       <StationReadings :station="station" />
       <SourceNote
         :sources="[
@@ -176,7 +192,7 @@ function useAsPlace() {
       />
     </section>
 
-    <section class="section" aria-labelledby="station-forecast">
+    <section id="forecast" v-reveal class="section" aria-labelledby="station-forecast">
       <h2 id="station-forecast">{{ t('stationPage.forecast') }}</h2>
       <p>{{ t('stationPage.forecastIntro') }}</p>
       <div class="section-body">
@@ -203,10 +219,16 @@ function useAsPlace() {
         ]"
       />
     </section>
-  </div>
+
+    <NextSteps :pages="['map', 'alerts', 'about']" />
+  </PageLayout>
 </template>
 
 <style scoped>
+.section--first {
+  margin-top: 1.5rem;
+}
+
 .crumbs {
   display: flex;
   flex-wrap: wrap;

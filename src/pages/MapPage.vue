@@ -4,7 +4,7 @@
   full station table that the map follows when it is filtered.
 -->
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue';
+import { computed, nextTick, ref, shallowRef } from 'vue';
 import { useI18n } from '@/i18n';
 import { usePageHead } from '@/lib/head';
 import { BANDS } from '@/lib/aqi';
@@ -13,12 +13,34 @@ import { REPO_URL, SITE_URL } from '@/config';
 import { GIOS_FETCHED_AT, STATIONS, type Station } from '@/data/stations';
 import { OPENAQ_CONNECTED, OPENAQ_FETCHED_AT, OPENAQ_READINGS } from '@/data/openaq';
 import StationMap from '@/components/StationMap.vue';
+import StationPanel from '@/components/StationPanel.vue';
+import PageLayout from '@/components/PageLayout.vue';
+import PageHeader from '@/components/PageHeader.vue';
+import NextSteps from '@/components/NextSteps.vue';
 import StationTable from '@/components/StationTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
 
 const { t, locale, path } = useI18n();
 const visible = shallowRef<Station[]>(STATIONS);
+const selected = ref<string | null>(null);
+const selectedStation = computed(
+  () => STATIONS.find((station) => station.slug === selected.value) ?? null,
+);
+const sections = computed(() => [
+  { id: 'map', label: t('toc.map.map') },
+  { id: 'stations', label: t('toc.map.stations') },
+  { id: 'sources', label: t('toc.map.sources') },
+]);
+
+async function showOnMap(slug: string) {
+  selected.value = slug;
+  await nextTick();
+  document.getElementById('map')?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
+}
+
 const indexed = computed(() => STATIONS.filter((station) => station.index?.level != null).length);
 
 usePageHead({
@@ -54,38 +76,60 @@ usePageHead({
 </script>
 
 <template>
-  <div class="container">
-    <header class="page-head">
-      <h1>{{ t('map.h1') }}</h1>
-      <p>{{ t('map.intro', { count: STATIONS.length, indexed }) }}</p>
-    </header>
-
-    <StationMap :stations="visible" :world="OPENAQ_READINGS" />
-
-    <div class="legend" role="group" :aria-label="t('map.legend')">
-      <span class="legend__title">{{ t('map.legend') }}:</span>
-      <BandLabel v-for="band in BANDS" :key="band" :band="band" />
-      <BandLabel :band="null" />
-    </div>
-
-    <p class="notice world">
-      <template v-if="OPENAQ_CONNECTED">
-        {{
-          t('map.worldOn', {
-            count: OPENAQ_READINGS.length,
-            time: formatDateTime(OPENAQ_FETCHED_AT!, locale),
+  <PageLayout :sections="sections" wide>
+    <template #header>
+      <PageHeader
+        :title="t('map.h1')"
+        :lead="t('map.intro', { count: STATIONS.length, indexed })"
+        :meta="
+          t('page.data', {
+            source: 'GIOŚ',
+            updated: t('source.updated', { time: formatDateTime(GIOS_FETCHED_AT, locale) }),
           })
-        }}
-      </template>
-      <template v-else>{{ t('map.worldOff') }}</template>
-    </p>
+        "
+      />
+    </template>
 
-    <section class="section" aria-labelledby="table-title">
+    <section id="map" class="section section--first" :aria-label="t('map.region')">
+      <div class="map-grid">
+        <StationMap
+          :stations="visible"
+          :world="OPENAQ_READINGS"
+          :selected="selected"
+          @select="selected = $event"
+        />
+        <StationPanel :station="selectedStation" @clear="selected = null" />
+      </div>
+
+      <div class="legend" role="group" :aria-label="t('map.legend')">
+        <span class="legend__title">{{ t('map.legend') }}:</span>
+        <BandLabel v-for="band in BANDS" :key="band" :band="band" />
+        <BandLabel :band="null" />
+      </div>
+
+      <p class="notice world">
+        <template v-if="OPENAQ_CONNECTED">
+          {{
+            t('map.worldOn', {
+              count: OPENAQ_READINGS.length,
+              time: formatDateTime(OPENAQ_FETCHED_AT!, locale),
+            })
+          }}
+        </template>
+        <template v-else>{{ t('map.worldOff') }}</template>
+      </p>
+    </section>
+
+    <section id="stations" class="section" aria-labelledby="table-title">
       <h2 id="table-title">{{ t('map.tableTitle') }}</h2>
       <p>{{ t('map.tableIntro') }}</p>
       <div class="table-body">
-        <StationTable :stations="STATIONS" @filtered="visible = $event" />
+        <StationTable :stations="STATIONS" @filtered="visible = $event" @select="showOnMap" />
       </div>
+    </section>
+
+    <section id="sources" class="section" aria-labelledby="sources-title">
+      <h2 id="sources-title">{{ t('toc.map.sources') }}</h2>
       <SourceNote
         :sources="[
           {
@@ -97,10 +141,29 @@ usePageHead({
         ]"
       />
     </section>
-  </div>
+
+    <NextSteps :pages="['alerts', 'about', 'support']" />
+  </PageLayout>
 </template>
 
 <style scoped>
+.section--first {
+  margin-top: 1.5rem;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 80rem) {
+  .map-grid {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: start;
+  }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

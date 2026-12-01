@@ -13,6 +13,9 @@ import { whenPhrase } from '@/lib/when';
 import { useAlertStore, type AlertAhead, type AlertLevel } from '@/stores/alerts';
 import { usePlaceStore } from '@/stores/place';
 import BandLabel from '@/components/BandLabel.vue';
+import PageLayout from '@/components/PageLayout.vue';
+import PageHeader from '@/components/PageHeader.vue';
+import NextSteps from '@/components/NextSteps.vue';
 
 const { t, locale, path } = useI18n();
 const alertStore = useAlertStore();
@@ -80,18 +83,28 @@ const hitText = computed(() => {
         when: whenPhrase(hit.time, place.timezone, locale.value),
       });
 });
+
+const sections = computed(() => [
+  { id: 'settings', label: t('toc.alerts.settings') },
+  { id: 'status', label: t('toc.alerts.status') },
+  { id: 'how', label: t('toc.alerts.how') },
+]);
 </script>
 
 <template>
-  <div class="container alerts">
-    <header class="page-head">
-      <h1>{{ t('alerts.h1') }}</h1>
-      <p>{{ t('alerts.intro') }}</p>
-    </header>
+  <PageLayout :sections="sections">
+    <template #header>
+      <PageHeader :title="t('alerts.h1')" :lead="t('alerts.intro')" />
+    </template>
 
-    <p class="notice">{{ t('alerts.limit') }}</p>
+    <p v-reveal class="notice notice--first">{{ t('alerts.limit') }}</p>
 
-    <section class="section panel alerts__panel" aria-labelledby="alerts-settings">
+    <section
+      id="settings"
+      v-reveal
+      class="section panel alerts__panel"
+      aria-labelledby="alerts-settings"
+    >
       <h2 id="alerts-settings">{{ t('alerts.settings') }}</h2>
       <p v-if="placeStore.place" class="alerts__place">
         {{ t('alerts.place') }}: <strong>{{ placeName }}</strong>
@@ -150,7 +163,7 @@ const hitText = computed(() => {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="alerts-status">
+    <section id="status" v-reveal class="section" aria-labelledby="alerts-status">
       <h2 id="alerts-status">{{ t('alerts.status') }}</h2>
       <div role="status" aria-live="polite" class="alerts__status">
         <p v-if="alertStore.settings.enabled && placeStore.place">
@@ -170,7 +183,7 @@ const hitText = computed(() => {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="alerts-how">
+    <section id="how" v-reveal class="section" aria-labelledby="alerts-how">
       <h2 id="alerts-how">{{ t('alerts.howTitle') }}</h2>
       <ul class="alerts__how">
         <li>{{ t('alerts.how1') }}</li>
@@ -178,7 +191,9 @@ const hitText = computed(() => {
         <li>{{ t('alerts.how3') }}</li>
       </ul>
     </section>
-  </div>
+
+    <NextSteps :pages="['map', 'about', 'support']" />
+  </PageLayout>
 </template>
 
 <style scoped>

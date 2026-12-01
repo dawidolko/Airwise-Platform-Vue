@@ -1,13 +1,17 @@
 <!--
-  The home page. Before a place is chosen it asks the question and offers the
-  place picker, with the voivodeship capitals underneath. Once a place is set,
-  the headline becomes the answer for it, the sky takes the colour of the air,
-  and the page shows the 72-hour ribbon, the three everyday decisions, the
-  hour-by-hour chart and the nearest GIOŚ station compared with WHO guidelines.
+  The home page. The hero is a photograph of the Polish sky with the question,
+  the place picker and three live widgets (the index now, the 72-hour ribbon,
+  the nearest station). Once a place is set, the headline becomes the answer
+  for it and the widgets show that place; until then they show Warsaw from the
+  committed snapshot, labelled as an example. Below come the decisions, the
+  hourly chart, the nearest station, two top-five lists, the city table, how
+  it works, the status of the data sources, a short FAQ and a closing call to
+  action.
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { MapPin } from '@lucide/vue';
+import { useHead } from '@unhead/vue';
 import { useI18n } from '@/i18n';
 import { usePageHead } from '@/lib/head';
 import { computeAdvice } from '@/lib/advice';
@@ -17,17 +21,23 @@ import { formatKm } from '@/lib/format';
 import { whenPhrase } from '@/lib/when';
 import { useNow } from '@/lib/now';
 import { SITE_URL, SKYBOARD_URL } from '@/config';
-import { CITIES_FETCHED_AT } from '@/data/cities';
+import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
+import { imageById, imageSrcset } from '@/data/images';
 import { STATIONS, hasData, latestUpdate } from '@/data/stations';
 import { usePlaceStore } from '@/stores/place';
 import { useForecastStore } from '@/stores/forecast';
 import { useSkyStore } from '@/stores/sky';
 import PlacePicker from '@/components/PlacePicker.vue';
-import HorizonRibbon from '@/components/HorizonRibbon.vue';
 import DecisionList from '@/components/DecisionList.vue';
 import ForecastChart from '@/components/ForecastChart.vue';
 import StationReadings from '@/components/StationReadings.vue';
-import HeroLive from '@/components/HeroLive.vue';
+import HeroWidgets from '@/components/HeroWidgets.vue';
+import SitePicture from '@/components/SitePicture.vue';
+import TopFive from '@/components/TopFive.vue';
+import HowItWorks from '@/components/HowItWorks.vue';
+import SourceStatus from '@/components/SourceStatus.vue';
+import FaqList from '@/components/FaqList.vue';
+import CtaBand from '@/components/CtaBand.vue';
 import CityTable from '@/components/CityTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
@@ -66,6 +76,21 @@ usePageHead({
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'PLN' },
       author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
+    },
+  ],
+});
+
+const heroImage = imageById('hero-bieszczady');
+
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      type: 'image/avif',
+      imagesrcset: imageSrcset(heroImage.id, 'avif'),
+      imagesizes: '100vw',
+      fetchpriority: 'high',
     },
   ],
 });
@@ -126,6 +151,22 @@ const station = computed(() => {
   return found && found.km <= 30 ? found : null;
 });
 
+const EXAMPLE_CITY = CITIES.find((city) => city.name === 'Warszawa') ?? CITIES[0]!;
+
+const showingPlace = computed(() => Boolean(place.value && forecast.value));
+const widgetForecast = computed(() =>
+  showingPlace.value ? forecast.value! : EXAMPLE_CITY.forecast,
+);
+const widgetName = computed(() => (showingPlace.value ? placeName.value : EXAMPLE_CITY.name));
+const widgetFetched = computed(() =>
+  showingPlace.value ? (forecastStore.fetchedAt ?? CITIES_FETCHED_AT) : CITIES_FETCHED_AT,
+);
+const widgetStation = computed(() => {
+  const point = showingPlace.value ? place.value! : EXAMPLE_CITY;
+  const found = nearest(point, STATIONS, hasData);
+  return found && found.km <= 30 ? found : null;
+});
+
 const reporting = STATIONS.filter(hasData).length;
 
 const stationSources = computed(() =>
@@ -146,6 +187,11 @@ function chosen() {
   heading.value?.focus();
 }
 
+function openPicker() {
+  picking.value = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function chooseFromTable() {
   chosen();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -154,45 +200,64 @@ function chooseFromTable() {
 
 <template>
   <div>
-    <section class="hero container" :class="{ 'hero--split': !place }" aria-labelledby="home-title">
-      <div class="hero__main">
-        <p v-if="place" class="hero__place">
-          <MapPin :size="18" aria-hidden="true" />
-          <span>{{ placeName }}</span>
-          <button
-            type="button"
-            class="hero__change"
-            :aria-expanded="picking ? 'true' : 'false'"
-            aria-controls="place-picker"
-            @click="picking = !picking"
-          >
-            {{ t('place.change') }}
-          </button>
-        </p>
-        <h1 id="home-title" ref="heading" tabindex="-1">{{ headline }}</h1>
-        <p class="hero__sub" aria-live="polite">{{ subline }}</p>
-        <p v-if="forecastStore.status === 'error' && place" class="hero__retry">
-          <button
-            type="button"
-            class="button button--quiet"
-            @click="forecastStore.load(place, true)"
-          >
-            {{ t('forecast.retry') }}
-          </button>
-        </p>
-        <div v-if="!place || picking" id="place-picker" class="hero__picker panel">
-          <h2 class="hero__picker-title">{{ t('place.pickerTitle') }}</h2>
-          <PlacePicker @chosen="chosen" />
-          <p class="hero__cities">
-            <a href="#cities">{{ t('place.orCity') }}</a>
+    <section class="hero" aria-labelledby="home-title">
+      <SitePicture :id="heroImage.id" sizes="100vw" eager decorative class="hero__photo" />
+      <div class="hero__scrim"></div>
+      <div class="container hero__grid">
+        <div class="hero__main">
+          <p class="hero__eyebrow">{{ t('hero.eyebrow') }}</p>
+          <p v-if="place" class="hero__place">
+            <MapPin :size="18" aria-hidden="true" />
+            <span>{{ placeName }}</span>
+            <button
+              type="button"
+              class="hero__change"
+              :aria-expanded="picking ? 'true' : 'false'"
+              aria-controls="place-picker"
+              @click="picking = !picking"
+            >
+              {{ t('place.change') }}
+            </button>
           </p>
+          <h1 id="home-title" ref="heading" tabindex="-1">{{ headline }}</h1>
+          <p class="hero__sub" aria-live="polite">{{ subline }}</p>
+          <p v-if="forecastStore.status === 'error' && place" class="hero__retry">
+            <button
+              type="button"
+              class="button button--quiet hero__retry-button"
+              @click="forecastStore.load(place, true)"
+            >
+              {{ t('forecast.retry') }}
+            </button>
+          </p>
+          <div v-if="!place || picking" id="place-picker" class="hero__picker panel">
+            <h2 class="hero__picker-title">{{ t('place.pickerTitle') }}</h2>
+            <PlacePicker @chosen="chosen" />
+            <p class="hero__cities">
+              <a href="#cities">{{ t('place.orCity') }}</a>
+            </p>
+          </div>
         </div>
+        <HeroWidgets
+          :now="now"
+          :place-name="widgetName"
+          :forecast="widgetForecast"
+          :fetched-at="widgetFetched"
+          :example="!showingPlace"
+          :station="widgetStation"
+          class="hero__widgets"
+        />
       </div>
-      <HeroLive v-if="!place" :now="now" class="hero__live" />
-      <div v-if="forecast && advice" class="hero__ribbon">
-        <h2 class="visually-hidden">{{ t('ribbon.title') }}</h2>
-        <HorizonRibbon :forecast="forecast" />
-      </div>
+      <p class="hero__credit container">
+        {{
+          t('hero.photo', {
+            title: heroImage.title,
+            author: heroImage.author,
+            licence: heroImage.licence,
+          })
+        }}
+        <RouterLink :to="`${path('about')}#credits`">{{ t('credits.source') }}</RouterLink>
+      </p>
     </section>
 
     <div class="container">
@@ -237,6 +302,8 @@ function chooseFromTable() {
         <p v-else class="notice">{{ t('station.none') }}</p>
       </section>
 
+      <TopFive :now="now" />
+
       <section id="cities" class="section" aria-labelledby="cities-title" tabindex="-1">
         <h2 id="cities-title">{{ t('cities.title') }}</h2>
         <p>{{ t('cities.intro') }}</p>
@@ -254,6 +321,12 @@ function chooseFromTable() {
         />
       </section>
 
+      <HowItWorks />
+
+      <SourceStatus />
+
+      <FaqList />
+
       <section class="section skyboard" aria-labelledby="skyboard-title">
         <div class="skyboard__line" aria-hidden="true"></div>
         <h2 id="skyboard-title">{{ t('skyboard.title') }}</h2>
@@ -270,34 +343,88 @@ function chooseFromTable() {
         <RouterLink :to="path('map')">{{ t('home.toMap') }}</RouterLink>
       </p>
     </div>
+
+    <CtaBand @place="openPicker" />
   </div>
 </template>
 
 <style scoped>
 .hero {
-  padding-block: clamp(2rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  overflow: hidden;
+  background: #1c3b4a;
 }
 
-.hero--split {
+.hero__photo,
+.hero__photo :deep(img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(7 22 28 / 76%) 0%, rgb(7 22 28 / 52%) 55%, rgb(7 22 28 / 30%) 100%),
+    linear-gradient(0deg, rgb(7 22 28 / 55%), transparent 40%);
+}
+
+.hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
+  padding-block: clamp(2rem, 6vw, 4.5rem) 1.5rem;
 }
 
-@media (min-width: 60rem) {
-  .hero--split {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+@media (min-width: 64rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 3rem;
   }
 }
 
+.hero :deep(.panel) {
+  color: var(--ink);
+}
+
+.hero__eyebrow {
+  margin-bottom: 1rem;
+  font-size: var(--step--1);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .hero h1 {
   max-width: 16ch;
+  color: #fff;
 }
 
 .hero h1:focus {
   outline: none;
+}
+
+.hero__credit {
+  padding-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: #e6eef0;
+}
+
+.hero__credit a {
+  color: #fff;
+}
+
+.hero__retry-button {
+  color: #fff;
+  border-color: #fff;
 }
 
 .hero__place {
@@ -314,7 +441,7 @@ function chooseFromTable() {
   padding: 0 0.4rem;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: #fff;
   font: inherit;
   font-weight: 500;
   text-decoration: underline;
@@ -325,7 +452,7 @@ function chooseFromTable() {
 .hero__sub {
   margin-top: 1rem;
   font-size: var(--step-1);
-  color: var(--ink);
+  color: #fff;
   max-width: 44ch;
 }
 
@@ -347,10 +474,6 @@ function chooseFromTable() {
 
 .hero__cities {
   margin-top: 1rem;
-}
-
-.hero__ribbon {
-  margin-top: 2.75rem;
 }
 
 .section__body {
