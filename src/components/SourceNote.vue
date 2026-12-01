@@ -32,7 +32,7 @@ function tail(source: SourceItem): string {
   <aside class="source-note" :aria-label="t('source.label')">
     <p v-for="source in sources" :key="source.name">
       <span class="source-note__label">{{ t('source.label') }}: </span>
-      <a :href="source.url" rel="noopener">{{ source.name }}</a>
+      <a :href="source.url" rel="noopener noreferrer">{{ source.name }}</a>
       <span>{{ tail(source) }}</span>
     </p>
   </aside>

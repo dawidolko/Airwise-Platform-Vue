@@ -4,10 +4,26 @@
   is set in config), the source code and the author.
 -->
 <script setup lang="ts">
-import { useI18n } from '@/i18n';
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import { ArrowUp } from '@lucide/vue';
+import { useI18n, pagePath, type Locale, type PageId } from '@/i18n';
 import { AUTHOR_URL, PATRONITE_URL, REPO_URL, SKYBOARD_URL, SPONSORS_URL } from '@/config';
 
-const { t, path } = useI18n();
+const route = useRoute();
+const { t, path, locale } = useI18n();
+const other = computed<Locale>(() => (locale.value === 'pl' ? 'en' : 'pl'));
+const otherPath = computed(() => {
+  const page = (route.meta.page ?? 'home') as PageId;
+  const slug = typeof route.params.slug === 'string' ? route.params.slug : undefined;
+  return pagePath(page, other.value, page === 'station' ? slug : undefined);
+});
+
+function toTop() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  document.getElementById('main')?.focus({ preventScroll: true });
+}
 const year = new Date().getFullYear();
 </script>
 
@@ -32,7 +48,17 @@ const year = new Date().getFullYear();
             <RouterLink :to="path('about')">{{ t('nav.about') }}</RouterLink>
           </li>
           <li>
-            <a :href="SKYBOARD_URL" rel="noopener">{{ t('footer.skyboard') }}</a>
+            <RouterLink :to="`${path('about')}#about-sources`">{{
+              t('footer.sources')
+            }}</RouterLink>
+          </li>
+          <li>
+            <RouterLink :to="`${path('about')}#accessibility`">{{
+              t('footer.accessibility')
+            }}</RouterLink>
+          </li>
+          <li>
+            <a :href="SKYBOARD_URL" rel="noopener noreferrer">{{ t('footer.skyboard') }}</a>
           </li>
         </ul>
       </nav>
@@ -40,10 +66,10 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__heading">{{ t('footer.support') }}</h2>
         <ul>
           <li>
-            <a :href="SPONSORS_URL" rel="noopener">{{ t('support.sponsors') }}</a>
+            <a :href="SPONSORS_URL" rel="noopener noreferrer">{{ t('support.sponsors') }}</a>
           </li>
           <li v-if="PATRONITE_URL">
-            <a :href="PATRONITE_URL" rel="noopener">{{ t('support.patronite') }}</a>
+            <a :href="PATRONITE_URL" rel="noopener noreferrer">{{ t('support.patronite') }}</a>
           </li>
           <li>
             <RouterLink :to="path('support')">{{ t('footer.whySupport') }}</RouterLink>
@@ -53,9 +79,18 @@ const year = new Date().getFullYear();
     </div>
     <div class="container site-footer__base">
       <p>
-        © {{ year }} <a :href="AUTHOR_URL" rel="noopener">Dawid Olko</a>.
-        <a :href="REPO_URL" rel="noopener">{{ t('footer.code') }}</a> {{ t('footer.licence') }}
+        © {{ year }}
+        <a :href="AUTHOR_URL" rel="noopener noreferrer">{{ t('footer.author') }}: Dawid Olko</a>.
+        <a :href="REPO_URL" rel="noopener noreferrer">{{ t('footer.code') }}</a>
+        {{ t('footer.licence') }}
+        <a :href="otherPath" :hreflang="other" :lang="other"
+          >{{ t('footer.language') }}: {{ t('lang.switchLabel') }}</a
+        >
       </p>
+      <button type="button" class="site-footer__top" @click="toTop">
+        <ArrowUp :size="18" aria-hidden="true" />
+        <span>{{ t('footer.top') }}</span>
+      </button>
     </div>
   </footer>
 </template>
@@ -109,9 +144,41 @@ const year = new Date().getFullYear();
 }
 
 .site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding-block: 1rem 2rem;
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
+}
+
+.site-footer__base p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-footer__top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (min-width: 48rem) {

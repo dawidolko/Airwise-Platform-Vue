@@ -29,12 +29,12 @@ usePageHead({
       <h2 id="support-ways">{{ t('support.ways') }}</h2>
       <ul class="support__list">
         <li>
-          <a :href="SPONSORS_URL" class="button" rel="noopener">
+          <a :href="SPONSORS_URL" class="button" rel="noopener noreferrer">
             <Heart :size="18" aria-hidden="true" />{{ t('support.sponsors') }}
           </a>
         </li>
         <li v-if="PATRONITE_URL">
-          <a :href="PATRONITE_URL" class="button button--quiet" rel="noopener">{{
+          <a :href="PATRONITE_URL" class="button button--quiet" rel="noopener noreferrer">{{
             t('support.patronite')
           }}</a>
         </li>
@@ -42,7 +42,7 @@ usePageHead({
       <p>{{ t('support.costs') }}</p>
       <p>
         {{ t('support.other') }}
-        <a :href="`${REPO_URL}/issues`" rel="noopener">{{ t('support.issues') }}</a>
+        <a :href="`${REPO_URL}/issues`" rel="noopener noreferrer">{{ t('support.issues') }}</a>
       </p>
     </section>
   </div>

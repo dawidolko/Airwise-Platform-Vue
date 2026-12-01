@@ -286,5 +286,19 @@
   "footer.licence": "(MIT licence)",
   "notFound.title": "Page not found",
   "notFound.text": "There is no page at this address. The answers for your place are on the home page.",
-  "notFound.home": "Go to the home page"
+  "notFound.home": "Go to the home page",
+  "nav.menu": "Menu",
+  "nav.close": "Close menu",
+  "footer.top": "Back to top",
+  "footer.accessibility": "Accessibility",
+  "footer.sources": "Data sources",
+  "footer.author": "Author",
+  "footer.language": "Language",
+  "footer.github": "GitHub",
+  "live.title": "In the air right now",
+  "live.unit": "European index",
+  "live.counts": "Voivodeship capitals by air quality",
+  "live.source": "Open-Meteo Air Quality API",
+  "live.stale": "Stale: the data are older than three refresh intervals.",
+  "a11y.sidebar": "On this page"
 }

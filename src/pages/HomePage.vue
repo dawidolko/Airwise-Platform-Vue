@@ -27,6 +27,7 @@ import HorizonRibbon from '@/components/HorizonRibbon.vue';
 import DecisionList from '@/components/DecisionList.vue';
 import ForecastChart from '@/components/ForecastChart.vue';
 import StationReadings from '@/components/StationReadings.vue';
+import HeroLive from '@/components/HeroLive.vue';
 import CityTable from '@/components/CityTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
@@ -153,34 +154,41 @@ function chooseFromTable() {
 
 <template>
   <div>
-    <section class="hero container" aria-labelledby="home-title">
-      <p v-if="place" class="hero__place">
-        <MapPin :size="18" aria-hidden="true" />
-        <span>{{ placeName }}</span>
-        <button
-          type="button"
-          class="hero__change"
-          :aria-expanded="picking ? 'true' : 'false'"
-          aria-controls="place-picker"
-          @click="picking = !picking"
-        >
-          {{ t('place.change') }}
-        </button>
-      </p>
-      <h1 id="home-title" ref="heading" tabindex="-1">{{ headline }}</h1>
-      <p class="hero__sub" aria-live="polite">{{ subline }}</p>
-      <p v-if="forecastStore.status === 'error' && place" class="hero__retry">
-        <button type="button" class="button button--quiet" @click="forecastStore.load(place, true)">
-          {{ t('forecast.retry') }}
-        </button>
-      </p>
-      <div v-if="!place || picking" id="place-picker" class="hero__picker panel">
-        <h2 class="hero__picker-title">{{ t('place.pickerTitle') }}</h2>
-        <PlacePicker @chosen="chosen" />
-        <p class="hero__cities">
-          <a href="#cities">{{ t('place.orCity') }}</a>
+    <section class="hero container" :class="{ 'hero--split': !place }" aria-labelledby="home-title">
+      <div class="hero__main">
+        <p v-if="place" class="hero__place">
+          <MapPin :size="18" aria-hidden="true" />
+          <span>{{ placeName }}</span>
+          <button
+            type="button"
+            class="hero__change"
+            :aria-expanded="picking ? 'true' : 'false'"
+            aria-controls="place-picker"
+            @click="picking = !picking"
+          >
+            {{ t('place.change') }}
+          </button>
         </p>
+        <h1 id="home-title" ref="heading" tabindex="-1">{{ headline }}</h1>
+        <p class="hero__sub" aria-live="polite">{{ subline }}</p>
+        <p v-if="forecastStore.status === 'error' && place" class="hero__retry">
+          <button
+            type="button"
+            class="button button--quiet"
+            @click="forecastStore.load(place, true)"
+          >
+            {{ t('forecast.retry') }}
+          </button>
+        </p>
+        <div v-if="!place || picking" id="place-picker" class="hero__picker panel">
+          <h2 class="hero__picker-title">{{ t('place.pickerTitle') }}</h2>
+          <PlacePicker @chosen="chosen" />
+          <p class="hero__cities">
+            <a href="#cities">{{ t('place.orCity') }}</a>
+          </p>
+        </div>
       </div>
+      <HeroLive v-if="!place" :now="now" class="hero__live" />
       <div v-if="forecast && advice" class="hero__ribbon">
         <h2 class="visually-hidden">{{ t('ribbon.title') }}</h2>
         <HorizonRibbon :forecast="forecast" />
@@ -251,7 +259,7 @@ function chooseFromTable() {
         <h2 id="skyboard-title">{{ t('skyboard.title') }}</h2>
         <p>{{ t('skyboard.text') }}</p>
         <p>
-          <a :href="SKYBOARD_URL" class="button button--quiet" rel="noopener">{{
+          <a :href="SKYBOARD_URL" class="button button--quiet" rel="noopener noreferrer">{{
             t('skyboard.link')
           }}</a>
         </p>
@@ -268,6 +276,19 @@ function chooseFromTable() {
 <style scoped>
 .hero {
   padding-block: clamp(2rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero--split {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .hero--split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 3rem;
+  }
 }
 
 .hero h1 {

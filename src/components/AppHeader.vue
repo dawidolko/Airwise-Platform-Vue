@@ -3,9 +3,9 @@
   (a link to the same page in the other language) and the theme toggle.
 -->
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { Moon, Sun } from '@lucide/vue';
+import { Menu, Moon, Sun, X } from '@lucide/vue';
 import { useI18n, pagePath, type Locale, type PageId } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
@@ -26,6 +26,46 @@ const links = computed(() => [
   { page: 'alerts' as const, label: t('nav.alerts') },
   { page: 'about' as const, label: t('nav.about') },
 ]);
+
+const drawer = ref<HTMLDialogElement | null>(null);
+const opener = ref<HTMLButtonElement | null>(null);
+const open = ref(false);
+const wide = '(min-width: 56rem)';
+let query: MediaQueryList | null = null;
+
+function openMenu() {
+  drawer.value?.showModal();
+  open.value = true;
+}
+
+function closeMenu() {
+  if (drawer.value?.open) drawer.value.close();
+}
+
+function onClosed() {
+  open.value = false;
+  void nextTick(() => opener.value?.focus({ preventScroll: true }));
+}
+
+function onBackdrop(event: MouseEvent) {
+  if (event.target === drawer.value) closeMenu();
+}
+
+function onWide(event: MediaQueryListEvent) {
+  if (event.matches) closeMenu();
+}
+
+watch(
+  () => route.fullPath,
+  () => closeMenu(),
+);
+
+onMounted(() => {
+  query = window.matchMedia(wide);
+  query.addEventListener('change', onWide);
+});
+
+onBeforeUnmount(() => query?.removeEventListener('change', onWide));
 
 function isCurrent(page: PageId) {
   return route.meta.page === page || (page === 'map' && route.meta.page === 'station');
@@ -74,8 +114,49 @@ function isCurrent(page: PageId) {
           <Moon v-if="theme !== 'dark'" :size="18" aria-hidden="true" />
           <Sun v-else :size="18" aria-hidden="true" />
         </button>
+        <button
+          ref="opener"
+          type="button"
+          class="tool tool--menu"
+          aria-haspopup="dialog"
+          :aria-expanded="open ? 'true' : 'false'"
+          aria-controls="menu-drawer"
+          @click="openMenu"
+        >
+          <Menu :size="18" aria-hidden="true" />
+          <span>{{ t('nav.menu') }}</span>
+        </button>
       </div>
     </div>
+    <dialog
+      id="menu-drawer"
+      ref="drawer"
+      class="drawer"
+      :aria-label="t('nav.label')"
+      @close="onClosed"
+      @click="onBackdrop"
+    >
+      <div class="drawer__head">
+        <span class="drawer__title">{{ t('nav.menu') }}</span>
+        <button type="button" class="tool" :aria-label="t('nav.close')" @click="closeMenu">
+          <X :size="18" aria-hidden="true" />
+        </button>
+      </div>
+      <nav :aria-label="t('nav.label')">
+        <ul>
+          <li v-for="link in links" :key="link.page">
+            <RouterLink
+              :to="path(link.page)"
+              :aria-current="isCurrent(link.page) ? 'page' : undefined"
+              >{{ link.label }}</RouterLink
+            >
+          </li>
+          <li>
+            <RouterLink :to="path('support')">{{ t('nav.support') }}</RouterLink>
+          </li>
+        </ul>
+      </nav>
+    </dialog>
   </header>
 </template>
 
@@ -107,8 +188,73 @@ function isCurrent(page: PageId) {
 }
 
 .site-nav {
-  order: 3;
-  flex-basis: 100%;
+  display: none;
+}
+
+.tool--menu {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(20rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.drawer::backdrop {
+  background: rgb(10 20 26 / 45%);
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.drawer__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+
+.drawer ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.drawer a:hover {
+  background: var(--surface);
+}
+
+.drawer a[aria-current='page'] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .site-nav ul {
@@ -169,8 +315,12 @@ function isCurrent(page: PageId) {
 
 @media (min-width: 56rem) {
   .site-nav {
-    order: 0;
-    flex-basis: auto;
+    display: block;
+  }
+
+  .tool--menu,
+  .drawer {
+    display: none !important;
   }
 }
 </style>

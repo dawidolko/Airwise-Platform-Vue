@@ -286,5 +286,19 @@
   "footer.licence": "(licencja MIT)",
   "notFound.title": "Nie ma takiej strony",
   "notFound.text": "Pod tym adresem nie ma strony. Odpowiedzi dla Twojego miejsca są na stronie głównej.",
-  "notFound.home": "Przejdź na stronę główną"
+  "notFound.home": "Przejdź na stronę główną",
+  "nav.menu": "Menu",
+  "nav.close": "Zamknij menu",
+  "footer.top": "Do góry",
+  "footer.accessibility": "Dostępność",
+  "footer.sources": "Źródła danych",
+  "footer.author": "Autor",
+  "footer.language": "Język",
+  "footer.github": "GitHub",
+  "live.title": "W powietrzu teraz",
+  "live.unit": "indeks europejski",
+  "live.counts": "Miasta wojewódzkie wg jakości powietrza",
+  "live.source": "Open-Meteo Air Quality API",
+  "live.stale": "Nieaktualne: dane są starsze niż trzy okresy odświeżania.",
+  "a11y.sidebar": "Na tej stronie"
 }
