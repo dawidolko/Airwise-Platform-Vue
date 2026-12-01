@@ -64,26 +64,18 @@ function choose(city: City) {
           <th scope="col">{{ t('cities.now') }}</th>
           <th scope="col">{{ t('cities.airing') }}</th>
           <th scope="col">{{ t('cities.run') }}</th>
-          <th scope="col">
-            <span class="visually-hidden">{{ t('cities.action') }}</span>
-          </th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="row.city.slug">
-          <th scope="row">{{ row.city.name }}</th>
+          <th scope="row">
+            <button type="button" class="cities__city" @click="choose(row.city)">
+              <span class="visually-hidden">{{ t('cities.choose') }} </span>{{ row.city.name }}
+            </button>
+          </th>
           <td><BandLabel :band="row.band" /></td>
           <td>{{ row.airing }}</td>
           <td>{{ row.run }}</td>
-          <td class="cities__action">
-            <button
-              type="button"
-              class="button button--quiet cities__button"
-              @click="choose(row.city)"
-            >
-              {{ t('cities.choose') }}<span class="visually-hidden">: {{ row.city.name }}</span>
-            </button>
-          </td>
         </tr>
       </tbody>
     </table>
@@ -96,14 +88,23 @@ function choose(city: City) {
   vertical-align: middle;
 }
 
-.cities__action {
-  text-align: right;
+.cities__city {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
 }
 
-.cities__button {
-  min-height: 36px;
-  padding: 0.3rem 0.9rem;
-  font-size: var(--step--1);
+.cities__city:hover {
+  color: var(--accent-strong);
+  text-decoration-thickness: 2px;
 }
 
 @media (max-width: 40rem) {

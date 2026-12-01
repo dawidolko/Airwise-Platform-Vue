@@ -16,20 +16,24 @@ export interface SourceItem {
 
 defineProps<{ sources: SourceItem[] }>();
 const { t, locale } = useI18n();
+
+function tail(source: SourceItem): string {
+  const parts: string[] = [];
+  if (source.time) {
+    const key = source.timeLabel === 'fetched' ? 'source.fetched' : 'source.updated';
+    parts.push(`, ${t(key, { time: formatDateTime(source.time, locale.value) })}.`);
+  } else parts.push('.');
+  if (source.note) parts.push(` ${source.note}`);
+  return parts.join('');
+}
 </script>
 
 <template>
   <aside class="source-note" :aria-label="t('source.label')">
     <p v-for="source in sources" :key="source.name">
-      <span class="source-note__label">{{ t('source.label') }}:</span>
-      <a :href="source.url" rel="noopener">{{ source.name }}</a><template v-if="source.time"
-        >,
-        {{
-          t(source.timeLabel === 'fetched' ? 'source.fetched' : 'source.updated', {
-            time: formatDateTime(source.time, locale),
-          })
-        }}</template
-      >.<template v-if="source.note"> {{ source.note }}</template>
+      <span class="source-note__label">{{ t('source.label') }}: </span>
+      <a :href="source.url" rel="noopener">{{ source.name }}</a>
+      <span>{{ tail(source) }}</span>
     </p>
   </aside>
 </template>

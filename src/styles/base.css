@@ -276,6 +276,11 @@ th {
   background: var(--surface-2);
 }
 
+tbody th {
+  background: transparent;
+  font-weight: 600;
+}
+
 td.num,
 th.num {
   text-align: right;

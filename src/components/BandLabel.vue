@@ -9,17 +9,16 @@ import type { Band } from '@/lib/aqi';
 
 const props = defineProps<{ band: Band | null; suffix?: string }>();
 const { t } = useI18n();
-const word = computed(() =>
-  props.band === null ? t('band.none') : t(`band.${props.band}` as MessageKey),
-);
+const text = computed(() => {
+  const word = props.band === null ? t('band.none') : t(`band.${props.band}` as MessageKey);
+  return props.suffix ? `${word} ${props.suffix}` : word;
+});
 </script>
 
 <template>
   <span class="band-label">
     <span class="band-dot" :data-band="band ?? 'none'" aria-hidden="true"></span>
-    <span
-      >{{ word }}<template v-if="suffix"> {{ suffix }}</template></span
-    >
+    <span>{{ text }}</span>
   </span>
 </template>
 

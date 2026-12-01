@@ -54,6 +54,14 @@ const sources = [
   },
 ] as const;
 
+function status(connected: boolean, time: string | null) {
+  if (!connected) return t('about.status.waiting');
+  const base = t('about.status.connected');
+  return time
+    ? `${base}, ${t('source.updated', { time: formatDateTime(time, locale.value) })}`
+    : base;
+}
+
 function eaqiRange(band: number) {
   const low = band === 0 ? 0 : EAQI_LIMITS[band - 1];
   const high = EAQI_LIMITS[band];
@@ -94,18 +102,7 @@ function eaqiRange(band: number) {
               <td>{{ t(source.what as MessageKey) }}</td>
               <td>{{ t(source.access as MessageKey) }}</td>
               <td>{{ t(source.terms as MessageKey) }}</td>
-              <td>
-                <template v-if="source.connected">
-                  {{ t('about.status.connected')
-                  }}<template v-if="source.time"
-                    >,
-                    {{
-                      t('source.updated', { time: formatDateTime(source.time, locale) })
-                    }}</template
-                  >
-                </template>
-                <template v-else>{{ t('about.status.waiting') }}</template>
-              </td>
+              <td>{{ status(source.connected, source.time) }}</td>
             </tr>
           </tbody>
         </table>

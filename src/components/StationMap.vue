@@ -122,10 +122,12 @@ function escapeHtml(text: string) {
 
 onMounted(async () => {
   try {
-    const [maplibregl] = await Promise.all([
+    const [maplibregl, worker] = await Promise.all([
       import('maplibre-gl'),
+      import('maplibre-gl/dist/maplibre-gl-worker.mjs?url'),
       import('maplibre-gl/dist/maplibre-gl.css'),
     ]);
+    maplibregl.setWorkerUrl(worker.default);
     if (!container.value) return;
     const instance = new maplibregl.Map({
       container: container.value,
