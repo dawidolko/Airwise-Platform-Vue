@@ -5,30 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#a8d5ef" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d161d" media="(prefers-color-scheme: dark)" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self' data: https://tiles.openfreemap.org; connect-src 'self' https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://tiles.openfreemap.org; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="author" content="Dawid Olko" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://air-quality-api.open-meteo.com" crossorigin />
-    <script>
-      /*
-       * Sets the theme before the first paint: the stored choice, or the
-       * system preference when there is none, so the page never flashes.
-       */
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('airwise-theme');
-        } catch (error) {
-          theme = null;
-        }
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
     <script src="/a11y/a11y-panel.js" data-accent="#0b6670" data-position="right" defer></script>
   </head>
   <body>

@@ -57,7 +57,7 @@ export function usePageHead(options: PageHead) {
     script: () =>
       (toValue(options.jsonLd) ?? []).map((data) => ({
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(data),
+        innerHTML: JSON.stringify(data).replace(/</g, '\\u003c'),
       })),
   });
 }
