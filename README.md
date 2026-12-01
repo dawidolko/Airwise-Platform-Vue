@@ -19,11 +19,11 @@ Airwise reads air quality measurements and forecasts and turns them into decisio
 
 ## Screenshots
 
-| Light                                                                                    | Dark                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| ![Airwise home page in light mode, with the live card](docs/screenshots/home-light.webp) | ![Airwise home page in dark mode](docs/screenshots/home-dark.webp)             |
-| ![The answers and the hour-by-hour forecast for Warsaw](docs/screenshots/forecast.webp)  | ![The station map](docs/screenshots/map.webp)                                  |
-| ![Mobile, light](docs/screenshots/mobile-light.webp)                                     | ![Mobile, dark, with the answer for Warsaw](docs/screenshots/mobile-dark.webp) |
+| Light                                                                                                             | Dark                                                                           |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![Airwise home page in light mode, with the photographic hero and live widgets](docs/screenshots/home-light.webp) | ![Airwise home page in dark mode](docs/screenshots/home-dark.webp)             |
+| ![The answers and the hour-by-hour forecast for Warsaw](docs/screenshots/forecast.webp)                           | ![The station map](docs/screenshots/map.webp)                                  |
+| ![Mobile, light](docs/screenshots/mobile-light.webp)                                                              | ![Mobile, dark, with the answer for Warsaw](docs/screenshots/mobile-dark.webp) |
 
 ---
 

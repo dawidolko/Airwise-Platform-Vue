@@ -26,7 +26,8 @@ const SHOTS = [
   { name: 'home-light', path: '/', theme: 'light', size: [1440, 900] },
   { name: 'home-dark', path: '/', theme: 'dark', size: [1440, 900] },
   { name: 'forecast', path: '/', theme: 'light', size: [1440, 1500], choose: true },
-  { name: 'map', path: '/map/', theme: 'light', size: [1440, 900], wait: 3500 },
+  { name: 'map', path: '/map/', theme: 'light', size: [1440, 900], wait: 3500, loadMap: true },
+  { name: 'about', path: '/about/', theme: 'light', size: [1440, 900] },
   { name: 'mobile-light', path: '/', theme: 'light', size: [390, 844] },
   { name: 'mobile-dark', path: '/', theme: 'dark', size: [390, 844], choose: true },
 ];
@@ -40,6 +41,7 @@ for (const shot of SHOTS) {
   const page = await context.newPage();
   await page.goto(base + shot.path, { waitUntil: 'load' });
   await page.waitForSelector('h1');
+  if (shot.loadMap) await page.getByRole('button', { name: /interaktywną mapę/ }).click();
   if (shot.choose) {
     await page.getByRole('button', { name: 'Warszawa' }).first().click();
     await page.waitForSelector('#hourly-title');

@@ -233,7 +233,7 @@ const stationBand = computed(() => bandFromGiosLevel(props.station?.item.index?.
 }
 
 .widget--ribbon :deep(.ribbon__strip) {
-  margin-top: 2.1rem;
+  margin-top: 2.6rem;
 }
 
 @media (min-width: 48rem) {
