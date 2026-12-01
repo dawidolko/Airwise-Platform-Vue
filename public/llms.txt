@@ -1,0 +1,28 @@
+# Airwise
+
+> Airwise is a free air quality site in Polish and English by Dawid Olko. It turns the hourly air quality forecast for any place into plain answers (when to air the room, when to run, whether children should play outside) and shows every Polish GIOŚ monitoring station with its current index and readings compared with WHO guidelines.
+
+## Pages
+
+- [Now](https://airwise.dawidolko.pl/): plain answers and the 72-hour forecast for your place, plus the voivodeship capitals
+- [Map](https://airwise.dawidolko.pl/mapa/): every GIOŚ station on a map and in a sortable table
+- [Alerts](https://airwise.dawidolko.pl/alerty/): browser notifications when the air crosses a chosen level
+- [About the data](https://airwise.dawidolko.pl/o-danych/): sources, rules behind the answers, scales, WHO guidelines, privacy
+
+## Data
+
+- GIOŚ API (Chief Inspectorate of Environmental Protection): Polish stations, refreshed hourly; current data are not verified
+- Open-Meteo Air Quality API (CAMS): hourly forecast for any point, CC BY 4.0
+
+## Languages
+
+- [Polish version](https://airwise.dawidolko.pl/): the default language
+- [English version](https://airwise.dawidolko.pl/en/): the same site in English
+
+## Related
+
+- [Skyboard](https://skyboard.dawidolko.pl): flights, delays and airports live, the pair of Airwise
+
+## Author
+
+- [Dawid Olko](https://dawidolko.pl): Fullstack / AI Developer who built this site

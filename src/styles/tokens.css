@@ -1,0 +1,131 @@
+/*
+ * Design tokens for Airwise.
+ *
+ * The page is a calm sky over a cool paper ground. The sky colour (--sky) is
+ * the air itself: clear blue for very good air, turning to hazy amber and dusty
+ * rose as the air gets worse. One six-step ramp (--band-0 to --band-5) marks
+ * air quality everywhere, always with a word next to it. Fraunces, with its
+ * soft axis turned up, carries the plain-language answers; Onest carries the
+ * rest. Both themes are defined here; the inline script in index.html picks one
+ * before the first paint.
+ */
+
+@property --sky {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c9dde6;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4f7f7;
+  --surface: #ffffff;
+  --surface-2: #e9eff0;
+  --ink: #182a33;
+  --ink-soft: #46585f;
+  --line: #cbd7da;
+  --accent: #0b6670;
+  --accent-strong: #08515a;
+  --accent-ink: #ffffff;
+  --warn: #8f4510;
+  --shadow: 0 1px 2px rgb(24 42 51 / 6%), 0 8px 24px -12px rgb(24 42 51 / 18%);
+
+  --sky-none: #c9dde6;
+  --sky-0: #a8d5ef;
+  --sky-1: #bddbe7;
+  --sky-2: #d6dcc3;
+  --sky-3: #e8d2a0;
+  --sky-4: #e5bd94;
+  --sky-5: #dbae9d;
+
+  --band-0: #2e8b68;
+  --band-1: #74a53a;
+  --band-2: #d0a01b;
+  --band-3: #dc782b;
+  --band-4: #bd4330;
+  --band-5: #7c2a4c;
+  --band-none: #9aa7ac;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: clamp(2.2rem, 5.2vw + 0.6rem, 4.2rem);
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+  --gutter: 1rem;
+  --measure: 68ch;
+  --page: 72rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.75rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0d161d;
+    --surface: #132029;
+    --surface-2: #1a2933;
+    --ink: #e4edf0;
+    --ink-soft: #a7b7be;
+    --line: #2c3d48;
+    --accent: #6cc3c9;
+    --accent-strong: #93d6da;
+    --accent-ink: #062a2e;
+    --warn: #f0b071;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -14px rgb(0 0 0 / 60%);
+    --sky-none: #1b2b36;
+    --sky-0: #143349;
+    --sky-1: #193540;
+    --sky-2: #29332a;
+    --sky-3: #3a3120;
+    --sky-4: #402b20;
+    --sky-5: #3e2428;
+    --band-0: #4fbf93;
+    --band-1: #9ccc5c;
+    --band-2: #e8bd3f;
+    --band-3: #f0954c;
+    --band-4: #e46c57;
+    --band-5: #cf6c92;
+    --band-none: #6f7f86;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0d161d;
+  --surface: #132029;
+  --surface-2: #1a2933;
+  --ink: #e4edf0;
+  --ink-soft: #a7b7be;
+  --line: #2c3d48;
+  --accent: #6cc3c9;
+  --accent-strong: #93d6da;
+  --accent-ink: #062a2e;
+  --warn: #f0b071;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -14px rgb(0 0 0 / 60%);
+  --sky-none: #1b2b36;
+  --sky-0: #143349;
+  --sky-1: #193540;
+  --sky-2: #29332a;
+  --sky-3: #3a3120;
+  --sky-4: #402b20;
+  --sky-5: #3e2428;
+  --band-0: #4fbf93;
+  --band-1: #9ccc5c;
+  --band-2: #e8bd3f;
+  --band-3: #f0954c;
+  --band-4: #e46c57;
+  --band-5: #cf6c92;
+  --band-none: #6f7f86;
+}

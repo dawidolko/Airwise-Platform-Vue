@@ -1,0 +1,72 @@
+{
+  "name": "airwise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Airwise: air quality where you are, hour by hour, with a plain answer. GIOŚ stations for Poland and the Open-Meteo forecast for any point. Vue 3, static site.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dawid Olko",
+  "homepage": "https://airwise.dawidolko.pl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dawidolko/Airwise-Platform-Vue.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-ssg build && node scripts/build/postbuild.mjs",
+    "preview": "npx --yes serve@14.2.4 dist -l 4173",
+    "fetch:gios": "node scripts/fetch/gios.mjs",
+    "fetch:open-meteo": "node scripts/fetch/open-meteo.mjs",
+    "fetch:openaq": "node scripts/fetch/openaq.mjs",
+    "fetch:all": "npm run fetch:gios && npm run fetch:open-meteo && npm run fetch:openaq",
+    "check:secrets": "node .tools/scripts/check-secrets.mjs",
+    "check:data": "node scripts/fetch/check-data.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test:unit && npm run check:data",
+    "test:unit": "vitest run",
+    "test:a11y": "node tests/e2e/a11y.spec.mjs",
+    "test:theme": "node tests/e2e/theme.spec.mjs",
+    "test:e2e": "npm run test:theme && npm run test:a11y",
+    "brand:assets": "node .tools/scripts/brand-assets.mjs",
+    "screenshots": "node .tools/scripts/screenshots.mjs",
+    "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
+    "@lucide/vue": "^1.85.0",
+    "@unhead/vue": "^2.1.19",
+    "echarts": "^6.1.0",
+    "maplibre-gl": "^6.20.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^24.19.4",
+    "@vitejs/plugin-vue": "^6.1.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vite-ssg": "^28.3.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}
