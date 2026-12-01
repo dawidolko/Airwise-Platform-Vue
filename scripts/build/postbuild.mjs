@@ -64,7 +64,12 @@ async function main() {
     if (!pair || seen.has(path)) continue;
     for (const loc of [pair.pl, pair.en]) {
       seen.add(loc);
-      const priority = loc === '/' || loc === '/en/' ? '1.0' : loc.includes('stac') || loc.includes('stations') ? '0.5' : '0.8';
+      const priority =
+        loc === '/' || loc === '/en/'
+          ? '1.0'
+          : loc.includes('stac') || loc.includes('stations')
+            ? '0.5'
+            : '0.8';
       urls.push(
         [
           '<url>',
@@ -84,7 +89,9 @@ async function main() {
   await writeFile(join(DIST, 'sitemap.xml'), xml);
 
   const size = (await stat(join(DIST, 'sitemap.xml'))).size;
-  console.log(`postbuild: ${files.length} pages, ${urls.length} sitemap entries (${Math.round(size / 1024)} KB), CNAME and 404.html in place`);
+  console.log(
+    `postbuild: ${files.length} pages, ${urls.length} sitemap entries (${Math.round(size / 1024)} KB), CNAME and 404.html in place`,
+  );
 }
 
 main().catch((error) => {
