@@ -1,5 +1,5 @@
 /*
- * A minimal static server for dist/, behaving like GitHub Pages: a folder
+ * A minimal static server for dist/, behaving like GitHub Pages (text is gzipped): a folder
  * serves its index.html, a path without a trailing slash redirects to the
  * folder, and anything missing gets 404.html with status 404. Used by the
  * browser tests and the screenshot script, so they need no extra package.
@@ -11,6 +11,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const DIST = resolve(fileURLToPath(new URL('../../dist', import.meta.url)));
 const TYPES = {
@@ -52,10 +53,16 @@ export function startServer(port = Number(process.env.PORT ?? 4173)) {
       return;
     }
     if (await isFile(file)) {
+      const type = TYPES[extname(file)] ?? 'application/octet-stream';
+      const body = await readFile(file);
+      const packed =
+        /text|json|javascript|xml|svg/.test(type) &&
+        /gzip/.test(request.headers['accept-encoding'] ?? '');
       response.writeHead(200, {
-        'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
+        'Content-Type': type,
+        ...(packed ? { 'Content-Encoding': 'gzip' } : {}),
       });
-      response.end(await readFile(file));
+      response.end(packed ? gzipSync(body) : body);
       return;
     }
     response.writeHead(404, { 'Content-Type': TYPES['.html'] });
