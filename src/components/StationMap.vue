@@ -231,7 +231,7 @@ async function start() {
 onMounted(() => {
   document.addEventListener('fullscreenchange', onFullscreenChange);
   for (const name of TRIGGERS) window.addEventListener(name, start, { passive: true, once: true });
-  timer = window.setTimeout(start, 6000);
+  timer = window.setTimeout(start, 3500);
 });
 
 watch(

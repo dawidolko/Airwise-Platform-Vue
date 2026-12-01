@@ -76,7 +76,7 @@ usePageHead({
 </script>
 
 <template>
-  <PageLayout :sections="sections" wide>
+  <PageLayout :sections="sections">
     <template #header>
       <PageHeader
         :title="t('map.h1')"
@@ -157,10 +157,20 @@ usePageHead({
   gap: 1rem;
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 48rem) {
   .map-grid {
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    align-items: start;
+    position: relative;
+  }
+
+  .map-grid > :deep(.station-panel) {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    width: min(20rem, calc(100% - 6rem));
+    max-height: calc(100% - 1.5rem);
+    overflow: auto;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 22%);
   }
 }
 

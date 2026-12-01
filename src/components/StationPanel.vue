@@ -100,13 +100,13 @@ const updated = computed(() => (props.station ? latestUpdate(props.station) : nu
 
 .station-panel__readings {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr));
+  gap: 0.4rem;
   margin: 1rem 0 0;
 }
 
 .station-panel__readings div {
-  padding: 0.6rem 0.75rem;
+  padding: 0.4rem 0.6rem;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
