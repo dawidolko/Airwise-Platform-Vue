@@ -53,6 +53,8 @@ export async function openPage(context, base, path, errors) {
     if (message.type() === 'error') errors.push(`${path}: ${message.text()}`);
   });
   page.on('pageerror', (error) => errors.push(`${path}: ${error.message}`));
-  await page.goto(base + path, { waitUntil: 'networkidle' });
+  await page.goto(base + path, { waitUntil: 'load' });
+  await page.waitForSelector('h1');
+  await page.waitForTimeout(600);
   return page;
 }

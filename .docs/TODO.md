@@ -4,7 +4,7 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-01)
 
-Part of the application is built and **not verified**: review `git status` first, some files may be uncommitted on the owner's machine and not yet on GitHub. Reported earlier: static build of PL and EN pages, GIOŚ and Open-Meteo jobs with first snapshots, map, forecast and station pages. OpenAQ waits for `OPENAQ_API_KEY`.
+Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs with an hourly workflow, map, forecast, station and alert pages, live hero card, mobile menu, about sidebar, footer with back-to-top, strict CSP. `npm run verify` and `npm run test:e2e` (theme and menu, layout overflow at 320 to 1440 px, axe in both themes) pass. Lighthouse on the built site: desktop 98/100/100/100, mobile 92/100/100/100. OpenAQ waits for `OPENAQ_API_KEY`.
 
 ## Rules
 
@@ -22,27 +22,15 @@ Part of the application is built and **not verified**: review `git status` first
 
 ## Tasks
 
-### 1. Application
+- [ ] **OpenAQ** job verified once `OPENAQ_API_KEY` is set as an Actions secret.
+- [ ] **Patronite.** Set `PATRONITE_URL` in `src/config.ts` and add the `custom:` entry to `.github/FUNDING.yml` once the owner gives the address.
+- [ ] **Mobile performance** from 92 to 95: the first-paint fonts weigh about 180 KB; try subsetting Fraunces or a lighter fallback with size-adjust.
+- [ ] **npm audit**: five moderate advisories (glob, minimatch in dev tooling); update when a non-breaking fix exists.
+- [ ] **Terms** of every source checked again before 1.0.0.
+- [ ] **Release 1.0.0** after the owner has used the live site.
 
-- [ ] **Review** the built screens and jobs against the planned features in the README.
-- [ ] **OpenAQ** job verified once `OPENAQ_API_KEY` is set.
+## Done
 
-### 2. Quality
-
-- [ ] **Scripts.** `check:secrets`, `typecheck`, `lint`, `format:check`, `test`, `build` and `verify` all exist and pass.
-- [ ] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
-- [ ] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
-- [ ] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
-- [ ] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
-
-### 3. Support
-
-- [ ] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
-- [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
-
-### 4. Publication
-
-- [ ] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
-- [ ] **Go live.** Pages with the workflow source, custom domain `airwise.dawidolko.pl`, HTTPS enforced, the live site checked.
-- [ ] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
-- [ ] **Release.** Version bump, tag and GitHub release with user-facing notes.
+- [x] Scripts, unit tests, browser tests (axe, layout, theme and menu), SEO tags, JSON-LD, sitemap, robots, llms.txt, CSP.
+- [x] Deploy workflow behind quality gates, hourly data refresh workflow, Pages with the custom domain.
+- [x] README with screenshots and banner, CHANGELOG, `.docs/`.

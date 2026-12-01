@@ -23,7 +23,7 @@ await withSite(async ({ browser, base }) => {
     .first()
     .click();
   check((await theme()) === 'dark', 'toggle switches to dark');
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'load' });
   check((await theme()) === 'dark', 'dark theme persists after reload');
 
   await page.getByRole('link', { name: 'English' }).first().click();
