@@ -169,7 +169,15 @@ function onFullscreenChange() {
   map?.resize();
 }
 
-onMounted(async () => {
+let started = false;
+let timer = 0;
+const TRIGGERS = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
+
+async function start() {
+  if (started) return;
+  started = true;
+  window.clearTimeout(timer);
+  for (const name of TRIGGERS) window.removeEventListener(name, start);
   try {
     const [maplibregl, worker] = await Promise.all([
       import('maplibre-gl'),
@@ -218,7 +226,12 @@ onMounted(async () => {
   } catch {
     status.value = 'error';
   }
+}
+
+onMounted(() => {
   document.addEventListener('fullscreenchange', onFullscreenChange);
+  for (const name of TRIGGERS) window.addEventListener(name, start, { passive: true, once: true });
+  timer = window.setTimeout(start, 6000);
 });
 
 watch(
@@ -245,6 +258,8 @@ watch(
 );
 
 onBeforeUnmount(() => {
+  window.clearTimeout(timer);
+  for (const name of TRIGGERS) window.removeEventListener(name, start);
   document.removeEventListener('fullscreenchange', onFullscreenChange);
   observer?.disconnect();
   map?.remove();

@@ -57,6 +57,7 @@ function onSize(event: Event) {
             type="button"
             class="paging__btn"
             :disabled="page <= 1"
+            :aria-label="t('paging.prev')"
             @click="emit('update:page', page - 1)"
           >
             <ChevronLeft :size="18" aria-hidden="true" />
@@ -81,6 +82,7 @@ function onSize(event: Event) {
             type="button"
             class="paging__btn"
             :disabled="page >= pages"
+            :aria-label="t('paging.next')"
             @click="emit('update:page', page + 1)"
           >
             <span class="paging__text">{{ t('paging.next') }}</span>

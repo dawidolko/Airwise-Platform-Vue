@@ -29,7 +29,7 @@ const updated = computed(() => (props.station ? latestUpdate(props.station) : nu
 
 <template>
   <aside class="station-panel panel" :aria-label="t('panel.region')" aria-live="polite">
-    <h3 class="station-panel__title">{{ t('panel.title') }}</h3>
+    <h2 class="station-panel__title">{{ t('panel.title') }}</h2>
     <p v-if="!station" class="station-panel__empty">{{ t('panel.empty') }}</p>
     <div v-else :key="station.id" class="station-panel__body">
       <p class="station-panel__name">{{ station.name }}</p>

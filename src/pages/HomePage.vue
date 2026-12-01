@@ -9,7 +9,7 @@
   action.
 -->
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, hydrateOnVisible, onBeforeUnmount, ref, watch } from 'vue';
 import { MapPin } from '@lucide/vue';
 import { useHead } from '@unhead/vue';
 import { useI18n } from '@/i18n';
@@ -33,11 +33,26 @@ import ForecastChart from '@/components/ForecastChart.vue';
 import StationReadings from '@/components/StationReadings.vue';
 import HeroWidgets from '@/components/HeroWidgets.vue';
 import SitePicture from '@/components/SitePicture.vue';
-import TopFive from '@/components/TopFive.vue';
-import HowItWorks from '@/components/HowItWorks.vue';
-import SourceStatus from '@/components/SourceStatus.vue';
-import FaqList from '@/components/FaqList.vue';
-import CtaBand from '@/components/CtaBand.vue';
+const TopFive = defineAsyncComponent({
+  loader: () => import('@/components/TopFive.vue'),
+  hydrate: hydrateOnVisible(),
+});
+const HowItWorks = defineAsyncComponent({
+  loader: () => import('@/components/HowItWorks.vue'),
+  hydrate: hydrateOnVisible(),
+});
+const SourceStatus = defineAsyncComponent({
+  loader: () => import('@/components/SourceStatus.vue'),
+  hydrate: hydrateOnVisible(),
+});
+const FaqList = defineAsyncComponent({
+  loader: () => import('@/components/FaqList.vue'),
+  hydrate: hydrateOnVisible(),
+});
+const CtaBand = defineAsyncComponent({
+  loader: () => import('@/components/CtaBand.vue'),
+  hydrate: hydrateOnVisible(),
+});
 import CityTable from '@/components/CityTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
