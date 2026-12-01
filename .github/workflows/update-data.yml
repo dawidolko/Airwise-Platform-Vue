@@ -1,0 +1,57 @@
+name: Refresh data
+
+# Every hour: run the data jobs, check the snapshots keep their shape, commit
+# them when they changed and start the deploy workflow so the site is rebuilt
+# with the new numbers. OPENAQ_API_KEY is optional; without it that job skips.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Fetch GIOŚ, Open-Meteo and OpenAQ
+        run: npm run fetch:all
+
+      - name: Check the snapshots
+        run: npm run check:data
+
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "No snapshot changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "chore(data): refresh snapshots"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
