@@ -23,7 +23,19 @@ await withSite(async ({ browser, base, paths }) => {
         const result = await page.evaluate(() => {
           const out = [];
           const width = window.innerWidth;
-          if (document.documentElement.scrollWidth > width) out.push('horizontal scroll');
+          if (document.documentElement.scrollWidth > width) {
+            const wide = [...document.querySelectorAll('body *')]
+              .filter((el) => el.getBoundingClientRect().right > width + 1)
+              .filter((el) => !el.closest('.table-wrap'))
+              .slice(0, 4)
+              .map(
+                (el) =>
+                  `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)} ${Math.round(el.getBoundingClientRect().right)}`,
+              );
+            out.push(
+              `horizontal scroll ${document.documentElement.scrollWidth} > ${width}: ${wide.join(' | ')}`,
+            );
+          }
           for (const el of document.querySelectorAll('body *')) {
             const style = getComputedStyle(el);
             if (style.position !== 'absolute' && style.position !== 'fixed') continue;
