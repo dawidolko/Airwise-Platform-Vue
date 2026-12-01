@@ -24,11 +24,11 @@ GIOŚ covers Poland in detail, OpenAQ adds measurements from most countries, and
 
 ## 📡 Data Sources
 
-| Source | What it gives | Access | Terms |
-| ------ | ------------- | ------ | ----- |
-| GIOŚ API | Polish stations, current measurements and index | Public, no key | Public data, attribution required; current data are not verified |
-| OpenAQ API v3 | Measurements from stations worldwide | Free key | Licence per data provider |
-| Open-Meteo Air Quality API | Hourly air quality forecast for any point | Public, no key | CC BY 4.0, free for non-commercial use |
+| Source                     | What it gives                                   | Access         | Terms                                                            |
+| -------------------------- | ----------------------------------------------- | -------------- | ---------------------------------------------------------------- |
+| GIOŚ API                   | Polish stations, current measurements and index | Public, no key | Public data, attribution required; current data are not verified |
+| OpenAQ API v3              | Measurements from stations worldwide            | Free key       | Licence per data provider                                        |
+| Open-Meteo Air Quality API | Hourly air quality forecast for any point       | Public, no key | CC BY 4.0, free for non-commercial use                           |
 
 Data refresh: **hourly**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
 
@@ -42,13 +42,13 @@ An hourly job collects the Polish measurements into `data/` for the map; the for
 
 ## 🛠️ Technology Stack
 
-| Area | Choice |
-| ---- | ------ |
-| Framework | Vue 3 with Vite, Pinia, TypeScript |
-| Map | MapLibre GL |
-| Charts | Apache ECharts |
+| Area      | Choice                                    |
+| --------- | ----------------------------------------- |
+| Framework | Vue 3 with Vite, Pinia, TypeScript        |
+| Map       | MapLibre GL                               |
+| Charts    | Apache ECharts                            |
 | Data jobs | Node 24 scripts, scheduled GitHub Actions |
-| Hosting | GitHub Pages |
+| Hosting   | GitHub Pages                              |
 
 ## 🎨 Design
 
