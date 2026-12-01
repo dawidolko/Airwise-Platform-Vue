@@ -120,7 +120,7 @@ function regionLabel(name: string) {
         {{ t('map.count', { shown: filtered.length, total: stations.length }) }}
       </p>
     </div>
-    <div class="table-wrap">
+    <div tabindex="0" class="table-wrap">
       <table>
         <caption class="visually-hidden">
           {{

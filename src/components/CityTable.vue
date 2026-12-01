@@ -51,7 +51,7 @@ function choose(city: City) {
 </script>
 
 <template>
-  <div class="table-wrap">
+  <div tabindex="0" class="table-wrap">
     <table class="cities">
       <caption class="visually-hidden">
         {{

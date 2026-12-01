@@ -3,7 +3,10 @@
     "/mapa/": "/map/",
     "/alerty/": "/alerts/",
     "/o-danych/": "/about/",
-    "/wsparcie/": "/support/"
+    "/wsparcie/": "/support/",
+    "/stacje/": "/map/#stations",
+    "/stations/": "/map/#stations",
+    "/en/stations/": "/en/map/#stations"
   },
   "prefixes": {
     "/stacje/": "/stations/"

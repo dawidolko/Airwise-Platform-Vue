@@ -393,5 +393,7 @@
   "next.about": "Sources, the rules behind the answers and the scales.",
   "next.support": "Help keep Airwise running.",
   "page.data": "Data: {source}, {updated}.",
-  "onpage.title": "On this page"
+  "onpage.title": "On this page",
+  "map.load": "Load the interactive map",
+  "map.preview": "Map preview: GIOŚ stations in Poland coloured by index"
 }

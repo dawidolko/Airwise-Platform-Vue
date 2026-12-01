@@ -1,6 +1,6 @@
 /*
  * Accessibility audit: axe-core with the WCAG 2.2 A and AA rule sets on every
- * main page, Polish and English, in both themes, with the mobile menu open on
+ * main page, Polish and English, in both themes at desktop and 360 px width, with the mobile menu open on
  * a narrow screen. Passing is a floor, not a certificate.
  *
  *   npm run build && npm run test:a11y
@@ -39,12 +39,24 @@ await withSite(async ({ browser, base, paths }) => {
       found += 1;
       console.log(`[${theme}] open menu ${violation.id}: ${violation.help}`);
     }
+    for (const path of paths) {
+      const phone = await openPage(narrow, base, path, errors);
+      const result = await new AxeBuilder({ page: phone })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      for (const violation of result.violations) {
+        found += 1;
+        console.log(`[${theme} 360px] ${path} ${violation.id}: ${violation.help}`);
+        for (const node of violation.nodes.slice(0, 3)) console.log(`    ${node.target.join(' ')}`);
+      }
+      await phone.close();
+    }
     await narrow.close();
     await context.close();
   }
   console.log(
     found === 0
-      ? `axe: no violations on ${paths.length} pages in both themes`
+      ? `axe: no violations on ${paths.length} pages in both themes, desktop and 360 px`
       : `axe: ${found} violation group(s)`,
   );
   return found;

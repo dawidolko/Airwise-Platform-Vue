@@ -387,8 +387,18 @@ function chooseFromTable() {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgb(7 22 28 / 76%) 0%, rgb(7 22 28 / 52%) 55%, rgb(7 22 28 / 30%) 100%),
+    linear-gradient(90deg, rgb(7 22 28 / 78%) 0%, rgb(7 22 28 / 58%) 55%, rgb(7 22 28 / 38%) 100%),
     linear-gradient(0deg, rgb(7 22 28 / 55%), transparent 40%);
+}
+
+.hero__scrim {
+  --scrim-side: rgb(7 22 28 / 82%);
+}
+
+@media (max-width: 63.99rem) {
+  .hero__scrim {
+    background: linear-gradient(0deg, rgb(7 22 28 / 55%), transparent 40%), var(--scrim-side);
+  }
 }
 
 .hero__grid {

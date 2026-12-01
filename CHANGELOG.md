@@ -6,7 +6,8 @@
 - English URL slugs in both languages: `/map/`, `/stations/<slug>/`, `/alerts/`, `/about/`, `/support/`. The old Polish paths (`/mapa/`, `/stacje/...`, `/alerty/`, `/o-danych/`, `/wsparcie/`) serve a small noindex redirect page generated from `scripts/build/redirects.json`.
 - Inner pages: a section sidebar with scroll-spy, a page header with source and date, a next-steps strip, a map with large zoom, reset and full-screen buttons and a station side panel, a paginated station table (10, 25 or 50 rows, state in the address), section reveals, a count-up on the index and page transitions, all off under reduced motion.
 - Performance: first-paint fonts cut from about 180 KB to about 40 KB (Fraunces pinned to the soft display cut, Onest limited to weights 400 to 700, Basic Latin plus Polish letters).
-- Tests: a crawl of internal links, the redirects and hreflang pairs.
+- The station map starts from a static preview of all stations and loads MapLibre on a click, which removes its blocking time. `/stations/` and `/stacje/` redirect to the map's station table.
+- Scrollable tables are keyboard focusable. Tests: a crawl of internal links, the redirects and hreflang pairs, axe at 360 px, and a measured contrast check of the hero text over the photograph.
 
 ## 0.9.0 (2026-12-01)
 

@@ -97,7 +97,7 @@ const sections = computed(() =>
     <div class="about__body-wrap">
       <section id="sources" v-reveal class="section" aria-labelledby="about-sources">
         <h2 id="about-sources">{{ t('about.sources') }}</h2>
-        <div class="table-wrap body">
+        <div tabindex="0" class="table-wrap body">
           <table>
             <caption class="visually-hidden">
               {{
@@ -142,7 +142,7 @@ const sections = computed(() =>
       <section id="scales" v-reveal class="section" aria-labelledby="about-scales">
         <h2 id="about-scales">{{ t('about.scales') }}</h2>
         <p>{{ t('about.scalesText') }}</p>
-        <div class="table-wrap body">
+        <div tabindex="0" class="table-wrap body">
           <table>
             <caption class="visually-hidden">
               {{
@@ -170,7 +170,7 @@ const sections = computed(() =>
       <section id="who" v-reveal class="section" aria-labelledby="about-who">
         <h2 id="about-who">{{ t('about.who') }}</h2>
         <p>{{ t('about.whoText') }}</p>
-        <div class="table-wrap body">
+        <div tabindex="0" class="table-wrap body">
           <table>
             <caption class="visually-hidden">
               {{

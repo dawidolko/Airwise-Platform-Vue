@@ -189,7 +189,7 @@ const rows = computed(() =>
     <p v-if="failed" class="notice">{{ t('chart.failed') }}</p>
     <details class="forecast-chart__table">
       <summary>{{ t('chart.table') }}</summary>
-      <div class="table-wrap">
+      <div tabindex="0" class="table-wrap">
         <table>
           <caption>
             {{

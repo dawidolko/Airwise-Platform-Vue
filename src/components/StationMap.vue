@@ -9,7 +9,7 @@
   connected.
 -->
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Maximize2, Minimize2, Minus, Plus, RotateCcw } from '@lucide/vue';
 import type { Map as MapLibreMap, GeoJSONSource } from 'maplibre-gl';
 import { useI18n } from '@/i18n';
@@ -25,12 +25,21 @@ const props = defineProps<{
 const emit = defineEmits<{ select: [slug: string | null] }>();
 const { t } = useI18n();
 
+const dots = computed(() =>
+  props.stations.map((station) => ({
+    id: station.id,
+    x: (station.lon - 14.0) * 0.616 * 15.76,
+    y: (54.9 - station.lat) * 15.76,
+    band: bandFromGiosLevel(station.index?.level) ?? 'none',
+  })),
+);
+
 const HOME_VIEW = { center: [19.2, 52.0] as [number, number], zoom: 5.2 };
 const wrapper = ref<HTMLDivElement | null>(null);
 const fullscreen = ref(false);
 
 const container = ref<HTMLDivElement | null>(null);
-const status = ref<'loading' | 'ready' | 'error'>('loading');
+const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle');
 let map: MapLibreMap | null = null;
 let observer: MutationObserver | null = null;
 
@@ -151,12 +160,31 @@ function applySelection() {
   map.setFilter('selected', ['==', ['get', 'slug'], props.selected ?? '']);
 }
 
+function focusSelected() {
+  const station = props.stations.find((item) => item.slug === props.selected);
+  if (!map || !station) return;
+  const target = {
+    center: [station.lon, station.lat] as [number, number],
+    zoom: Math.max(map.getZoom(), 8.5),
+  };
+  if (reducedMotion()) map.jumpTo(target);
+  else map.flyTo({ ...target, duration: 700, essential: false });
+}
+
 function zoomBy(delta: number) {
+  if (!map) {
+    void start();
+    return;
+  }
   map?.easeTo({ zoom: (map.getZoom() ?? 5) + delta, duration: reducedMotion() ? 0 : 250 });
 }
 
 function resetView() {
-  map?.easeTo({ ...HOME_VIEW, duration: reducedMotion() ? 0 : 500 });
+  if (!map) {
+    void start();
+    return;
+  }
+  map.easeTo({ ...HOME_VIEW, duration: reducedMotion() ? 0 : 500 });
 }
 
 async function toggleFullscreen() {
@@ -170,14 +198,11 @@ function onFullscreenChange() {
 }
 
 let started = false;
-let timer = 0;
-const TRIGGERS = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
 
 async function start() {
   if (started) return;
   started = true;
-  window.clearTimeout(timer);
-  for (const name of TRIGGERS) window.removeEventListener(name, start);
+  status.value = 'loading';
   try {
     const [maplibregl, worker] = await Promise.all([
       import('maplibre-gl'),
@@ -200,6 +225,7 @@ async function start() {
     instance.on('style.load', addLayers);
     instance.on('load', () => {
       status.value = 'ready';
+      focusSelected();
     });
     instance.on('error', (event) => {
       if (status.value === 'loading' && !(event.error?.message ?? '').includes('glyph')) {
@@ -230,22 +256,17 @@ async function start() {
 
 onMounted(() => {
   document.addEventListener('fullscreenchange', onFullscreenChange);
-  for (const name of TRIGGERS) window.addEventListener(name, start, { passive: true, once: true });
-  timer = window.setTimeout(start, 3500);
 });
 
 watch(
   () => props.selected,
-  (slug) => {
+  () => {
+    if (!map) {
+      void start();
+      return;
+    }
     applySelection();
-    const station = props.stations.find((item) => item.slug === slug);
-    if (!map || !station) return;
-    const target = {
-      center: [station.lon, station.lat] as [number, number],
-      zoom: Math.max(map.getZoom(), 8.5),
-    };
-    if (reducedMotion()) map.jumpTo(target);
-    else map.flyTo({ ...target, duration: 700, essential: false });
+    focusSelected();
   },
 );
 
@@ -258,8 +279,6 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  window.clearTimeout(timer);
-  for (const name of TRIGGERS) window.removeEventListener(name, start);
   document.removeEventListener('fullscreenchange', onFullscreenChange);
   observer?.disconnect();
   map?.remove();
@@ -313,11 +332,34 @@ onBeforeUnmount(() => {
         <component :is="fullscreen ? Minimize2 : Maximize2" :size="20" aria-hidden="true" />
       </button>
     </div>
+    <div v-if="status !== 'ready'" class="station-map__poster">
+      <svg
+        class="station-map__preview"
+        viewBox="0 0 100 96"
+        role="img"
+        :aria-label="t('map.preview')"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <circle
+          v-for="dot in dots"
+          :key="dot.id"
+          :cx="dot.x"
+          :cy="dot.y"
+          r="0.9"
+          :style="{ fill: `var(--band-${dot.band})` }"
+        />
+      </svg>
+      <button
+        type="button"
+        class="button station-map__load"
+        :disabled="status === 'loading'"
+        @click="start"
+      >
+        {{ status === 'loading' ? t('map.loading') : t('map.load') }}
+      </button>
+    </div>
     <p id="map-hint" class="visually-hidden">{{ t('map.hint') }}</p>
-    <p v-if="status === 'loading'" class="station-map__status muted" role="status">
-      {{ t('map.loading') }}
-    </p>
-    <p v-else-if="status === 'error'" class="notice notice--warn" role="status">
+    <p v-if="status === 'error'" class="notice notice--warn" role="status">
       {{ t('map.error') }}
     </p>
   </div>
@@ -337,13 +379,27 @@ onBeforeUnmount(() => {
   background: var(--surface-2);
 }
 
-.station-map__status {
+.station-map__poster {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.4rem 0.8rem;
-  background: var(--surface);
-  border-radius: var(--radius-sm);
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.station-map__preview {
+  position: absolute;
+  inset: 4% 0;
+  width: 100%;
+  height: 92%;
+  opacity: 0.85;
+}
+
+.station-map__load {
+  position: relative;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
 }
 
 .station-map[data-fullscreen='true'] .station-map__canvas {

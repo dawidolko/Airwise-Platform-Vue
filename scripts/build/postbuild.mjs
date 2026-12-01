@@ -46,7 +46,7 @@ function twin(path) {
 }
 
 function redirectPage(target) {
-  const url = `${SITE}${target}`;
+  const url = `${SITE}${target.split('#')[0]}`;
   return `<!doctype html>
 <html lang="pl">
 <head>

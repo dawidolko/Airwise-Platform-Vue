@@ -43,7 +43,7 @@ const rows = computed(() =>
       t('readings.title')
     }}</component>
     <p v-if="!rows.length" class="muted">{{ t('readings.none') }}</p>
-    <div v-else class="table-wrap">
+    <div v-else tabindex="0" class="table-wrap">
       <table>
         <caption class="visually-hidden">
           {{

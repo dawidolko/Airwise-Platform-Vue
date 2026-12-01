@@ -393,5 +393,7 @@
   "next.about": "Źródła, zasady odpowiedzi i skale.",
   "next.support": "Wesprzyj rozwój Airwise.",
   "page.data": "Dane: {source}, {updated}.",
-  "onpage.title": "Na tej stronie"
+  "onpage.title": "Na tej stronie",
+  "map.load": "Wczytaj interaktywną mapę",
+  "map.preview": "Podgląd mapy: stacje GIOŚ w Polsce w kolorach indeksu"
 }
