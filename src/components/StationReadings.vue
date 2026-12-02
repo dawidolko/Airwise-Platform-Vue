@@ -43,7 +43,7 @@ const rows = computed(() =>
       t('readings.title')
     }}</component>
     <p v-if="!rows.length" class="muted">{{ t('readings.none') }}</p>
-    <div v-else tabindex="0" class="table-wrap">
+    <div v-else tabindex="0" class="table-wrap table-stack">
       <table>
         <caption class="visually-hidden">
           {{
@@ -64,20 +64,20 @@ const rows = computed(() =>
               <span class="readings__name">{{ row.name }}</span>
               <span class="readings__about muted">{{ row.about }}</span>
             </th>
-            <td class="num">
+            <td class="num" :data-label="t('readings.latest')">
               {{ formatNumber(row.latest, locale, 1) }} {{ t('unit') }}
               <span class="readings__time muted">{{
                 t('readings.at', { time: formatHour(row.at, 'Europe/Warsaw', locale) })
               }}</span>
             </td>
-            <td class="num">
+            <td class="num" :data-label="t('readings.average')">
               <template v-if="row.average !== null">
                 {{ formatNumber(row.average, locale, 1) }} {{ t('unit') }}
                 <span class="readings__time muted">{{ row.averaging }}</span>
               </template>
               <span v-else class="muted">{{ t('readings.noAverage') }}</span>
             </td>
-            <td>
+            <td class="readings__share" :data-label="t('readings.share')">
               <template v-if="row.ratio !== null">
                 <span class="readings__bar" aria-hidden="true">
                   <span

@@ -8,7 +8,7 @@ import { computed, nextTick, ref, shallowRef } from 'vue';
 import { useI18n } from '@/i18n';
 import { usePageHead } from '@/lib/head';
 import { BANDS } from '@/lib/aqi';
-import { formatDateTime } from '@/lib/format';
+import { formatDateTime, formatNumber } from '@/lib/format';
 import { REPO_URL, SITE_URL } from '@/config';
 import { GIOS_FETCHED_AT, STATIONS, type Station } from '@/data/stations';
 import { OPENAQ_CONNECTED, OPENAQ_FETCHED_AT, OPENAQ_READINGS } from '@/data/openaq';
@@ -42,6 +42,12 @@ async function showOnMap(slug: string) {
 }
 
 const indexed = computed(() => STATIONS.filter((station) => station.index?.level != null).length);
+const poor = computed(() => STATIONS.filter((station) => (station.index?.level ?? -1) >= 4).length);
+const headStats = computed(() => [
+  { value: formatNumber(STATIONS.length, locale.value), label: t('map.stat.stations') },
+  { value: formatNumber(indexed.value, locale.value), label: t('map.stat.indexed') },
+  { value: formatNumber(poor.value, locale.value), label: t('map.stat.bad') },
+]);
 
 usePageHead({
   title: () => t('map.title'),
@@ -80,6 +86,9 @@ usePageHead({
     <template #header>
       <PageHeader
         :title="t('map.h1')"
+        :kicker="t('map.kicker')"
+        photo="band-limb"
+        :stats="headStats"
         :lead="t('map.intro', { count: STATIONS.length, indexed })"
         :meta="
           t('page.data', {

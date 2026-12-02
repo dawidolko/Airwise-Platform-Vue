@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Polish pages: the forecast table headers, the photo titles and the public-domain licence name are Polish, and the "air the room from" phrase reads "jutro od 13:00" instead of "od jutro 13:00".
+- The map, alerts, about and support pages open with a framed photo header (kicker, title, lead and, on the map, live station counts) over a measured dark scrim.
+- A station carousel on the home page (the twelve stations with the highest PM2.5 this hour) and on every station page (the nearest stations), with scroll snapping, previous and next buttons inside the frame, keyboard and swipe, and instant scrolling under reduced motion. The home carousel mounts only when it nears the screen, so the first screen stays as light as before.
+- On phones the city table, the station table and the readings table become stacked cards with labels; the station table keeps its sort buttons as chips.
+- The station page shows its Polish index in a colour-coded card, the hero station widget lists the latest PM2.5, PM10 and NO₂, the support page has a card for each way to help, and the footer line no longer shows a stray full stop.
+
 ## 0.10.0 (2026-12-02)
 
 - A photographic hero (Bieszczady sunrise, CC BY-SA 4.0) with three live widgets: the index now with a sparkline, the 72-hour ribbon and the nearest station. New home sections: top-five cleanest and worst capitals, how it works, who it is for, data source status, FAQ and a closing call to action. Image credits are listed on the about page and in `public/credits.json`.

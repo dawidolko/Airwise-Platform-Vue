@@ -92,7 +92,12 @@ const sections = computed(() =>
 <template>
   <PageLayout :sections="sections">
     <template #header>
-      <PageHeader :title="t('about.h1')" :lead="t('about.intro')" />
+      <PageHeader
+        :title="t('about.h1')"
+        :kicker="t('about.kicker')"
+        photo="band-babia"
+        :lead="t('about.intro')"
+      />
     </template>
     <div class="about__body-wrap">
       <section id="sources" v-reveal class="section" aria-labelledby="about-sources">

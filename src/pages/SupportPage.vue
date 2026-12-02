@@ -5,7 +5,7 @@
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Heart } from '@lucide/vue';
+import { Bug, Eye, Globe, Heart, RefreshCw } from '@lucide/vue';
 import { useI18n } from '@/i18n';
 import { usePageHead } from '@/lib/head';
 import { PATRONITE_URL, REPO_URL, SPONSORS_URL } from '@/config';
@@ -18,7 +18,6 @@ const { t, locale } = useI18n();
 const sections = computed(() => [
   { id: 'ways', label: t('toc.support.ways') },
   { id: 'costs', label: t('toc.support.costs') },
-  { id: 'other', label: t('toc.support.other') },
 ]);
 
 usePageHead({
@@ -32,20 +31,45 @@ usePageHead({
 <template>
   <PageLayout :sections="sections">
     <template #header>
-      <PageHeader :title="t('support.h1')" :lead="t('support.text')" />
+      <PageHeader
+        :title="t('support.h1')"
+        :kicker="t('support.kicker')"
+        photo="hero-bieszczady"
+        :lead="t('support.text')"
+      />
     </template>
-    <section id="ways" v-reveal class="section panel support" aria-labelledby="support-ways">
+    <section id="ways" class="section" aria-labelledby="support-ways">
       <h2 id="support-ways">{{ t('support.ways') }}</h2>
-      <ul class="support__list">
-        <li>
-          <a :href="SPONSORS_URL" class="button" rel="noopener noreferrer">
-            <Heart :size="18" aria-hidden="true" />{{ t('support.sponsors') }}
-          </a>
+      <ul class="support-cards">
+        <li v-reveal class="panel support-card support-card--main">
+          <span class="support-card__icon" aria-hidden="true"><Heart :size="22" /></span>
+          <h3>{{ t('support.sponsorsTitle') }}</h3>
+          <p>{{ t('support.sponsorsText') }}</p>
+          <p class="support-card__actions">
+            <a :href="SPONSORS_URL" class="button" rel="noopener noreferrer">
+              <Heart :size="18" aria-hidden="true" />{{ t('support.sponsors') }}
+            </a>
+            <a
+              v-if="PATRONITE_URL"
+              :href="PATRONITE_URL"
+              class="button button--quiet"
+              rel="noopener noreferrer"
+              >{{ t('support.patronite') }}</a
+            >
+          </p>
         </li>
-        <li v-if="PATRONITE_URL">
-          <a :href="PATRONITE_URL" class="button button--quiet" rel="noopener noreferrer">{{
-            t('support.patronite')
-          }}</a>
+        <li v-reveal class="panel support-card">
+          <span class="support-card__icon" aria-hidden="true"><Bug :size="22" /></span>
+          <h3>{{ t('support.issuesTitle') }}</h3>
+          <p>{{ t('support.issuesText') }}</p>
+          <p class="support-card__actions">
+            <a
+              :href="`${REPO_URL}/issues`"
+              class="button button--quiet"
+              rel="noopener noreferrer"
+              >{{ t('support.issues') }}</a
+            >
+          </p>
         </li>
       </ul>
     </section>
@@ -53,14 +77,11 @@ usePageHead({
     <section id="costs" v-reveal class="section" aria-labelledby="support-costs">
       <h2 id="support-costs">{{ t('toc.support.costs') }}</h2>
       <p>{{ t('support.costs') }}</p>
-    </section>
-
-    <section id="other" v-reveal class="section" aria-labelledby="support-other">
-      <h2 id="support-other">{{ t('toc.support.other') }}</h2>
-      <p>
-        {{ t('support.other') }}
-        <a :href="`${REPO_URL}/issues`" rel="noopener noreferrer">{{ t('support.issues') }}</a>
-      </p>
+      <ul class="support-costs">
+        <li><RefreshCw :size="20" aria-hidden="true" />{{ t('support.cost.data') }}</li>
+        <li><Globe :size="20" aria-hidden="true" />{{ t('support.cost.countries') }}</li>
+        <li><Eye :size="20" aria-hidden="true" />{{ t('support.cost.access') }}</li>
+      </ul>
     </section>
 
     <NextSteps :pages="['home', 'map', 'about']" />
@@ -68,20 +89,82 @@ usePageHead({
 </template>
 
 <style scoped>
-.support {
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border-radius: var(--radius-lg);
+.support-cards {
   display: grid;
   gap: 1rem;
-  max-width: 44rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.support__list {
-  list-style: none;
+.support-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: var(--radius-lg);
+}
+
+.support-card--main {
+  background:
+    linear-gradient(160deg, color-mix(in oklab, var(--sky-0) 55%, transparent), transparent 60%),
+    var(--surface);
+}
+
+.support-card h3 {
   margin: 0;
-  padding: 0;
+  font-size: var(--step-2);
+}
+
+.support-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.support-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--accent-strong);
+}
+
+.support-card .support-card__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.support-costs {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.support-costs li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.support-costs svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .support-cards {
+    grid-template-columns: 1.3fr 1fr;
+  }
 }
 </style>

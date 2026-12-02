@@ -1,6 +1,7 @@
 /*
- * Time phrases for the answers: "at 18:00", "tomorrow at 06:00", or the
- * weekday for later hours, always in the place's own time zone and language.
+ * Time phrases for the answers: "at 18:00", "tomorrow at 06:00", "from 13:00
+ * tomorrow", or the weekday for later hours, always in the place's own time
+ * zone and language.
  */
 
 import { translate, type Locale } from '@/i18n';
@@ -44,4 +45,21 @@ export function whenShort(
     timeZone: timezone,
   }).format(new Date(iso));
   return `${day} ${time}`;
+}
+
+export function whenFrom(
+  iso: string,
+  timezone: string,
+  locale: Locale,
+  now: Date = new Date(),
+): string {
+  const time = formatHour(iso, timezone, locale);
+  const offset = dayOffset(iso, timezone, now);
+  if (offset <= 0) return translate(locale, 'short.from', { time });
+  if (offset === 1) return translate(locale, 'short.tomorrowFrom', { time });
+  const day = new Intl.DateTimeFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', {
+    weekday: 'short',
+    timeZone: timezone,
+  }).format(new Date(iso));
+  return `${day} ${translate(locale, 'short.from', { time })}`;
 }

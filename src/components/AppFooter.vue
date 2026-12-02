@@ -77,12 +77,19 @@ const year = new Date().getFullYear();
     </div>
     <div class="container site-footer__base">
       <p>
-        © {{ year }}
-        <a :href="AUTHOR_URL" rel="noopener noreferrer">{{ t('footer.author') }}: Dawid Olko</a>.
-        <a :href="REPO_URL" rel="noopener noreferrer">{{ t('footer.code') }}</a>
-        {{ t('footer.licence') }}
-        <a :href="otherPath" :hreflang="other" :lang="other"
-          >{{ t('footer.language') }}: {{ t('lang.switchLabel') }}</a
+        <span>© {{ year }}</span>
+        <span
+          ><a :href="AUTHOR_URL" rel="noopener noreferrer"
+            >{{ t('footer.author') }}: Dawid Olko</a
+          ></span
+        >
+        <span
+          ><a :href="REPO_URL" rel="noopener noreferrer">{{ t('footer.code') }}</a>
+          {{ t('footer.licence') }}</span
+        >
+        <span
+          >{{ t('footer.language') }}:
+          <a :href="otherPath" :hreflang="other" :lang="other">{{ t('lang.switchLabel') }}</a></span
         >
       </p>
       <button type="button" class="site-footer__top" @click="toTop">
@@ -155,8 +162,16 @@ const year = new Date().getFullYear();
 .site-footer__base p {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  align-items: center;
+  gap: 0.25rem 0;
   margin: 0;
+}
+
+.site-footer__base p > span + span::before {
+  content: '·';
+  margin-inline: 0.65rem;
+  color: var(--ink-soft);
+  font-weight: 700;
 }
 
 .site-footer__top {
@@ -177,6 +192,17 @@ const year = new Date().getFullYear();
 .site-footer__top:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .site-footer__base p {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__base p > span + span::before {
+    content: none;
+  }
 }
 
 @media (min-width: 48rem) {

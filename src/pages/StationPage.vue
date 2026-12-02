@@ -14,7 +14,7 @@ import { fetchForecast, type Forecast } from '@/lib/forecast';
 import { formatDateTime } from '@/lib/format';
 import { idFromSlug } from '@/lib/slug';
 import { SITE_URL } from '@/config';
-import { latestUpdate, stationById } from '@/data/stations';
+import { GIOS_FETCHED_AT, latestUpdate, stationById } from '@/data/stations';
 import { usePlaceStore } from '@/stores/place';
 import { useSkyStore } from '@/stores/sky';
 import StationReadings from '@/components/StationReadings.vue';
@@ -23,6 +23,7 @@ import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
 import PageLayout from '@/components/PageLayout.vue';
 import NextSteps from '@/components/NextSteps.vue';
+import StationStrip from '@/components/StationStrip.vue';
 import NotFoundPage from './NotFoundPage.vue';
 
 const route = useRoute();
@@ -33,6 +34,7 @@ const skyStore = useSkyStore();
 const sections = computed(() => [
   { id: 'readings', label: t('toc.station.readings') },
   { id: 'forecast', label: t('toc.station.forecast') },
+  { id: 'nearby', label: t('toc.station.nearby') },
 ]);
 
 const slug = computed(() => (typeof route.params.slug === 'string' ? route.params.slug : ''));
@@ -40,6 +42,11 @@ const station = computed(() => {
   const id = idFromSlug(slug.value);
   return id === null ? undefined : stationById(id);
 });
+const nearPoint = computed(() =>
+  station.value
+    ? { lat: station.value.lat, lon: station.value.lon, exclude: station.value.id }
+    : null,
+);
 const stationName = computed(() => station.value?.name ?? '');
 const band = computed(() => bandFromGiosLevel(station.value?.index?.level));
 const updated = computed(() => (station.value ? latestUpdate(station.value) : null));
@@ -147,29 +154,31 @@ function useAsPlace() {
         <span aria-current="page">{{ station.name }}</span>
       </nav>
       <header class="page-head station-head">
-        <h1>{{ station.name }}</h1>
-        <p>
-          {{ where }}<template v-if="station.street">, {{ station.street }}</template>
-        </p>
-        <p class="station-head__index">
-          <span>{{ t('station.index') }}:</span>
-          <BandLabel :band="band" />
-        </p>
-        <p v-if="station.index?.calculatedAt" class="station-head__time">
-          {{
-            t('stationPage.indexAt', { time: formatDateTime(station.index.calculatedAt, locale) })
-          }}
-        </p>
-        <p v-else class="station-head__time">{{ t('station.noIndex') }}</p>
-        <p class="station-head__action">
-          <button type="button" class="button" @click="useAsPlace">
-            {{ t('stationPage.setPlace') }}
-          </button>
-        </p>
-        <p v-if="saved" class="station-head__saved" role="status">
-          {{ t('stationPage.placeSet', { name: station.name }) }}
-          <RouterLink :to="path('home')">{{ t('stationPage.toHome') }}</RouterLink>
-        </p>
+        <div class="station-head__main">
+          <h1>{{ station.name }}</h1>
+          <p>
+            {{ where }}<template v-if="station.street">, {{ station.street }}</template>
+          </p>
+          <p class="station-head__action">
+            <button type="button" class="button" @click="useAsPlace">
+              {{ t('stationPage.setPlace') }}
+            </button>
+          </p>
+          <p v-if="saved" class="station-head__saved" role="status">
+            {{ t('stationPage.placeSet', { name: station.name }) }}
+            <RouterLink :to="path('home')">{{ t('stationPage.toHome') }}</RouterLink>
+          </p>
+        </div>
+        <div class="station-head__card panel" :data-band="band ?? 'none'">
+          <p class="station-head__label">{{ t('station.index') }}</p>
+          <p class="station-head__index"><BandLabel :band="band" /></p>
+          <p v-if="station.index?.calculatedAt" class="station-head__time">
+            {{
+              t('stationPage.indexAt', { time: formatDateTime(station.index.calculatedAt, locale) })
+            }}
+          </p>
+          <p v-else class="station-head__time">{{ t('station.noIndex') }}</p>
+        </div>
       </header>
     </template>
 
@@ -220,6 +229,30 @@ function useAsPlace() {
       />
     </section>
 
+    <section id="nearby" v-reveal class="section" aria-labelledby="station-nearby">
+      <h2 id="station-nearby">{{ t('stationPage.nearby') }}</h2>
+      <p>{{ t('stationPage.nearbyIntro') }}</p>
+      <div class="section-body">
+        <StationStrip
+          :key="slug"
+          id-prefix="nearby"
+          :label="t('stationPage.nearbyLabel')"
+          :near="nearPoint"
+          :count="10"
+        />
+      </div>
+      <SourceNote
+        :sources="[
+          {
+            name: t('source.gios'),
+            url: 'https://powietrze.gios.gov.pl/',
+            time: GIOS_FETCHED_AT,
+            note: t('source.giosNote'),
+          },
+        ]"
+      />
+    </section>
+
     <NextSteps :pages="['map', 'alerts', 'about']" />
   </PageLayout>
 </template>
@@ -245,6 +278,9 @@ function useAsPlace() {
 }
 
 .station-head {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
   padding-top: 1.5rem;
 }
 
@@ -252,20 +288,61 @@ function useAsPlace() {
   max-width: 20ch;
 }
 
-.station-head__index {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
+.station-head__card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 1.4rem 1.25rem 1.6rem;
+  border-radius: var(--radius-md);
+}
+
+.station-head__card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--band-none);
+}
+
+.station-head__card[data-band='0']::before {
+  background: var(--band-0);
+}
+.station-head__card[data-band='1']::before {
+  background: var(--band-1);
+}
+.station-head__card[data-band='2']::before {
+  background: var(--band-2);
+}
+.station-head__card[data-band='3']::before {
+  background: var(--band-3);
+}
+.station-head__card[data-band='4']::before {
+  background: var(--band-4);
+}
+.station-head__card[data-band='5']::before {
+  background: var(--band-5);
+}
+
+.station-head .station-head__label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.station-head .station-head__index {
+  margin-top: 0.35rem;
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100;
-  font-size: var(--step-2);
+  font-size: var(--step-3);
+  line-height: 1.1;
   color: var(--ink);
 }
 
-.station-head__time {
+.station-head .station-head__time {
+  margin-top: 0.5rem;
   font-size: var(--step--1);
-  margin-top: 0.4rem;
 }
 
 .station-head__action {
@@ -275,6 +352,12 @@ function useAsPlace() {
 .station-head__saved {
   font-size: var(--step-0);
   color: var(--ink);
+}
+
+@media (min-width: 52rem) {
+  .station-head {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  }
 }
 
 .section-body {

@@ -1,17 +1,17 @@
 <!--
   The live widgets in the hero: the European index this hour with a 24-hour
   sparkline, the 72-hour ribbon and the nearest GIOŚ station with its Polish
-  index. They show the chosen place, or Warsaw from the committed snapshot as
+  index and latest readings. They show the chosen place, or Warsaw from the committed snapshot as
   an example, each with the source and the time of its data. A snapshot older
   than three refresh intervals is labelled as stale.
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink } from 'vue-router';
-import { useI18n } from '@/i18n';
-import { bandFromEaqi, bandFromGiosLevel } from '@/lib/aqi';
+import { useI18n, type MessageKey } from '@/i18n';
+import { POLLUTANTS, bandFromEaqi, bandFromGiosLevel } from '@/lib/aqi';
 import { currentHourIndex, type Forecast } from '@/lib/forecast';
-import { formatDateTime, formatKm } from '@/lib/format';
+import { formatDateTime, formatKm, formatNumber } from '@/lib/format';
 import { latestUpdate, type Station } from '@/data/stations';
 import HorizonRibbon from '@/components/HorizonRibbon.vue';
 import BandLabel from '@/components/BandLabel.vue';
@@ -76,6 +76,16 @@ const spark = computed(() => {
 });
 
 const stationBand = computed(() => bandFromGiosLevel(props.station?.item.index?.level));
+const stationReadings = computed(() => {
+  const readings = props.station?.item.readings ?? {};
+  return POLLUTANTS.filter((key) => typeof readings[key]?.value === 'number')
+    .slice(0, 3)
+    .map((key) => ({
+      key,
+      label: t(`pollutant.${key}` as MessageKey),
+      value: formatNumber(readings[key]!.value, locale.value, 1),
+    }));
+});
 </script>
 
 <template>
@@ -131,6 +141,14 @@ const stationBand = computed(() => bandFromGiosLevel(props.station?.item.index?.
         <p class="widget__band">
           <BandLabel :band="stationBand" />
         </p>
+        <dl v-if="stationReadings.length" class="widget__readings">
+          <div v-for="reading in stationReadings" :key="reading.key">
+            <dt>{{ reading.label }}</dt>
+            <dd>
+              {{ reading.value }} <span class="widget__unit">{{ t('unit') }}</span>
+            </dd>
+          </div>
+        </dl>
         <p class="widget__meta">
           {{ t('widget.stationFrom', { km: formatKm(station.km, locale), place: placeName }) }}
         </p>
@@ -221,6 +239,34 @@ const stationBand = computed(() => bandFromGiosLevel(props.station?.item.index?.
   margin-top: 0.5rem;
   font-size: var(--step--1);
   color: var(--ink-soft);
+}
+
+.widget__readings {
+  display: grid;
+  margin: 0.75rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.widget__readings div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.widget__readings dt {
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.widget__readings dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .widget__stale {

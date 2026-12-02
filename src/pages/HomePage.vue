@@ -4,7 +4,8 @@
   the nearest station). Once a place is set, the headline becomes the answer
   for it and the widgets show that place; until then they show Warsaw from the
   committed snapshot, labelled as an example. Below come the decisions, the
-  hourly chart, the nearest station, two top-five lists, the city table, how
+  hourly chart, the nearest station, two top-five lists, a carousel of the
+  stations with the most dust, the city table, how
   it works, the status of the data sources, a short FAQ and a closing call to
   action.
 -->
@@ -22,8 +23,8 @@ import { whenPhrase } from '@/lib/when';
 import { useNow } from '@/lib/now';
 import { SITE_URL, SKYBOARD_URL } from '@/config';
 import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
-import { imageById, imageSrcset } from '@/data/images';
-import { STATIONS, hasData, latestUpdate } from '@/data/stations';
+import { imageById, imageLicence, imageSrcset, imageTitle } from '@/data/images';
+import { GIOS_FETCHED_AT, STATIONS, hasData, latestUpdate } from '@/data/stations';
 import { usePlaceStore } from '@/stores/place';
 import { useForecastStore } from '@/stores/forecast';
 import { useSkyStore } from '@/stores/sky';
@@ -33,10 +34,12 @@ import ForecastChart from '@/components/ForecastChart.vue';
 import StationReadings from '@/components/StationReadings.vue';
 import HeroWidgets from '@/components/HeroWidgets.vue';
 import SitePicture from '@/components/SitePicture.vue';
+import LazyMount from '@/components/LazyMount.vue';
 const TopFive = defineAsyncComponent({
   loader: () => import('@/components/TopFive.vue'),
   hydrate: hydrateOnVisible(),
 });
+const StationStrip = defineAsyncComponent(() => import('@/components/StationStrip.vue'));
 const HowItWorks = defineAsyncComponent({
   loader: () => import('@/components/HowItWorks.vue'),
   hydrate: hydrateOnVisible(),
@@ -57,6 +60,7 @@ import CityTable from '@/components/CityTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
 
+const HERO_SIZES = '(max-width: 30rem) 88vw, 100vw';
 const { t, locale, path } = useI18n();
 const placeStore = usePlaceStore();
 const forecastStore = useForecastStore();
@@ -104,7 +108,7 @@ useHead({
       as: 'image',
       type: 'image/avif',
       imagesrcset: imageSrcset(heroImage.id, 'avif'),
-      imagesizes: '100vw',
+      imagesizes: HERO_SIZES,
       fetchpriority: 'high',
     },
   ],
@@ -182,8 +186,6 @@ const widgetStation = computed(() => {
   return found && found.km <= 30 ? found : null;
 });
 
-const reporting = STATIONS.filter(hasData).length;
-
 const stationSources = computed(() =>
   station.value
     ? [
@@ -216,7 +218,7 @@ function chooseFromTable() {
 <template>
   <div>
     <section class="hero" aria-labelledby="home-title">
-      <SitePicture :id="heroImage.id" sizes="100vw" eager decorative class="hero__photo" />
+      <SitePicture :id="heroImage.id" :sizes="HERO_SIZES" eager decorative class="hero__photo" />
       <div class="hero__scrim"></div>
       <div class="container hero__grid">
         <div class="hero__main">
@@ -266,9 +268,9 @@ function chooseFromTable() {
       <p class="hero__credit container">
         {{
           t('hero.photo', {
-            title: heroImage.title,
+            title: imageTitle(heroImage, locale),
             author: heroImage.author,
-            licence: heroImage.licence,
+            licence: imageLicence(heroImage, locale),
           })
         }}
         <RouterLink :to="`${path('about')}#credits`">{{ t('credits.source') }}</RouterLink>
@@ -319,6 +321,26 @@ function chooseFromTable() {
 
       <TopFive :now="now" />
 
+      <section class="section" aria-labelledby="strip-title">
+        <h2 id="strip-title">{{ t('strip.title') }}</h2>
+        <p>{{ t('strip.intro') }}</p>
+        <div class="section__body">
+          <LazyMount min-height="22rem">
+            <StationStrip id-prefix="worst" :label="t('strip.label')" />
+          </LazyMount>
+        </div>
+        <SourceNote
+          :sources="[
+            {
+              name: t('source.gios'),
+              url: 'https://powietrze.gios.gov.pl/',
+              time: GIOS_FETCHED_AT,
+              note: t('source.giosNote'),
+            },
+          ]"
+        />
+      </section>
+
       <section id="cities" class="section" aria-labelledby="cities-title" tabindex="-1">
         <h2 id="cities-title">{{ t('cities.title') }}</h2>
         <p>{{ t('cities.intro') }}</p>
@@ -352,11 +374,6 @@ function chooseFromTable() {
           }}</a>
         </p>
       </section>
-
-      <p class="muted home-stamp">
-        {{ t('home.stations', { count: reporting }) }}
-        <RouterLink :to="path('map')">{{ t('home.toMap') }}</RouterLink>
-      </p>
     </div>
 
     <CtaBand @place="openPicker" />
@@ -543,9 +560,5 @@ function chooseFromTable() {
   margin-bottom: 1.25rem;
   background: var(--ink);
   border-radius: 2px;
-}
-
-.home-stamp {
-  font-size: var(--step--1);
 }
 </style>

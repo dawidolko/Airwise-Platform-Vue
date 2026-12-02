@@ -200,8 +200,8 @@ const rows = computed(() =>
             <tr>
               <th scope="col">{{ t('chart.time') }}</th>
               <th scope="col">{{ t('chart.air') }}</th>
-              <th scope="col" class="num">EAQI</th>
-              <th scope="col" class="num">PM2.5</th>
+              <th scope="col" class="num">{{ t('chart.colIndex') }}</th>
+              <th scope="col" class="num">{{ t('pollutant.pm25') }}</th>
               <th scope="col" class="num">PM10</th>
               <th scope="col" class="num">NO₂</th>
               <th scope="col" class="num">O₃</th>

@@ -4,9 +4,9 @@
 -->
 <script setup lang="ts">
 import { useI18n } from '@/i18n';
-import { IMAGES } from '@/data/images';
+import { IMAGES, imageLicence, imageTitle } from '@/data/images';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 </script>
 
 <template>
@@ -16,10 +16,15 @@ const { t } = useI18n();
     <ul class="credits">
       <li v-for="image in IMAGES" :key="image.id">
         {{
-          t('credits.item', { title: image.title, author: image.author, licence: image.licence })
+          t('credits.item', {
+            title: imageTitle(image, locale),
+            author: image.author,
+            licence: imageLicence(image, locale),
+          })
         }}
         (<a :href="image.source" rel="noopener noreferrer">{{ t('credits.source') }}</a
-        >, <a :href="image.licenceUrl" rel="noopener noreferrer">{{ image.licence }}</a>)
+        >,
+        <a :href="image.licenceUrl" rel="noopener noreferrer">{{ imageLicence(image, locale) }}</a>)
       </li>
     </ul>
   </section>

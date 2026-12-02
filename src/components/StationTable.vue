@@ -120,7 +120,7 @@ function regionLabel(name: string) {
         {{ t('map.count', { shown: filtered.length, total: stations.length }) }}
       </p>
     </div>
-    <div tabindex="0" class="table-wrap">
+    <div tabindex="0" class="table-wrap table-stack">
       <table>
         <caption class="visually-hidden">
           {{
@@ -161,10 +161,16 @@ function regionLabel(name: string) {
                 </button>
               </span>
             </th>
-            <td><BandLabel :band="bandFromGiosLevel(station.index?.level)" /></td>
-            <td class="num">{{ formatNumber(station.readings.pm25?.value, locale, 1) }}</td>
-            <td class="num">{{ formatNumber(station.readings.pm10?.value, locale, 1) }}</td>
-            <td class="num">
+            <td :data-label="t('map.col.index')">
+              <BandLabel :band="bandFromGiosLevel(station.index?.level)" />
+            </td>
+            <td class="num" :data-label="t('map.col.pm25')">
+              {{ formatNumber(station.readings.pm25?.value, locale, 1) }}
+            </td>
+            <td class="num" :data-label="t('map.col.pm10')">
+              {{ formatNumber(station.readings.pm10?.value, locale, 1) }}
+            </td>
+            <td class="num" :data-label="t('map.col.updated')">
               {{
                 latestUpdate(station)
                   ? formatHour(latestUpdate(station)!, 'Europe/Warsaw', locale)
@@ -271,5 +277,23 @@ th.num .sort {
 .station-table__unit {
   margin-top: 0.5rem;
   font-size: var(--step--1);
+}
+
+@media (max-width: 40rem) {
+  .sort {
+    width: auto;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--step--1);
+  }
+
+  th[aria-sort='ascending'] .sort,
+  th[aria-sort='descending'] .sort {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+  }
 }
 </style>

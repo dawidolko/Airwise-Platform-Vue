@@ -94,7 +94,12 @@ const sections = computed(() => [
 <template>
   <PageLayout :sections="sections">
     <template #header>
-      <PageHeader :title="t('alerts.h1')" :lead="t('alerts.intro')" />
+      <PageHeader
+        :title="t('alerts.h1')"
+        :kicker="t('alerts.kicker')"
+        photo="band-morning"
+        :lead="t('alerts.intro')"
+      />
     </template>
 
     <p v-reveal class="notice notice--first">{{ t('alerts.limit') }}</p>

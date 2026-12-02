@@ -7,7 +7,7 @@
 import { computed } from 'vue';
 import { useI18n } from '@/i18n';
 import { computeAdvice } from '@/lib/advice';
-import { whenShort } from '@/lib/when';
+import { whenFrom, whenShort } from '@/lib/when';
 import { useNow } from '@/lib/now';
 import { CITIES, CITIES_FETCHED_AT, type City } from '@/data/cities';
 import { usePlaceStore } from '@/stores/place';
@@ -30,7 +30,7 @@ const rows = computed(() =>
         a.kind === 'now'
           ? t('cities.airNow')
           : a.kind === 'wait'
-            ? t('cities.airFrom', { time: short(a.from) })
+            ? whenFrom(a.from, 'Europe/Warsaw', locale.value, now.value)
             : t('cities.airBrief', { time: short(a.at) });
       run = advice.run ? (advice.run.ok ? short(advice.run.at) : t('cities.runIndoors')) : '–';
     }
@@ -51,7 +51,7 @@ function choose(city: City) {
 </script>
 
 <template>
-  <div tabindex="0" class="table-wrap">
+  <div tabindex="0" class="table-wrap table-stack">
     <table class="cities">
       <caption class="visually-hidden">
         {{
@@ -73,9 +73,9 @@ function choose(city: City) {
               <span class="visually-hidden">{{ t('cities.choose') }} </span>{{ row.city.name }}
             </button>
           </th>
-          <td><BandLabel :band="row.band" /></td>
-          <td>{{ row.airing }}</td>
-          <td>{{ row.run }}</td>
+          <td :data-label="t('cities.now')"><BandLabel :band="row.band" /></td>
+          <td :data-label="t('cities.airing')">{{ row.airing }}</td>
+          <td :data-label="t('cities.run')">{{ row.run }}</td>
         </tr>
       </tbody>
     </table>
