@@ -5,8 +5,7 @@
   details in a side panel. The controls (zoom in and out, show all of Poland,
   full screen) are large buttons drawn over the map. The map can also be
   panned and zoomed with the keyboard, and the table under it lists the same
-  stations. OpenAQ locations are drawn as small rings when that source is
-  connected.
+  stations.
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -15,11 +14,9 @@ import type { Map as MapLibreMap, GeoJSONSource } from 'maplibre-gl';
 import { useI18n } from '@/i18n';
 import { bandFromGiosLevel } from '@/lib/aqi';
 import type { Station } from '@/data/stations';
-import type { OpenAqReading } from '@/data/openaq';
 
 const props = defineProps<{
   stations: Station[];
-  world: OpenAqReading[];
   selected: string | null;
 }>();
 const emit = defineEmits<{ select: [slug: string | null] }>();
@@ -72,17 +69,6 @@ function stationFeatures() {
   };
 }
 
-function worldFeatures() {
-  return {
-    type: 'FeatureCollection' as const,
-    features: props.world.map((reading) => ({
-      type: 'Feature' as const,
-      geometry: { type: 'Point' as const, coordinates: [reading.lon, reading.lat] },
-      properties: { pm25: reading.pm25 },
-    })),
-  };
-}
-
 function bandColor() {
   return [
     'match',
@@ -107,20 +93,6 @@ function addLayers() {
   if (!map) return;
   if (!map.getSource('stations')) {
     map.addSource('stations', { type: 'geojson', data: stationFeatures() });
-  }
-  if (props.world.length && !map.getSource('world')) {
-    map.addSource('world', { type: 'geojson', data: worldFeatures() });
-    map.addLayer({
-      id: 'world',
-      type: 'circle',
-      source: 'world',
-      paint: {
-        'circle-radius': 3,
-        'circle-color': 'transparent',
-        'circle-stroke-color': cssVar('--ink-soft'),
-        'circle-stroke-width': 1,
-      },
-    });
   }
   if (!map.getLayer('stations')) {
     map.addLayer({

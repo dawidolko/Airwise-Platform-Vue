@@ -1,8 +1,7 @@
 /*
  * Checks the committed snapshots in data/ before they are built into the site:
  * the GIOŚ file must list at least 100 stations with ids and coordinates, the
- * Open-Meteo file must hold 18 cities with aligned hourly series, and the
- * optional OpenAQ file, when present, must have readings with coordinates.
+ * Open-Meteo file must hold 18 cities with aligned hourly series.
  * A source that changes its shape fails here, not on the live site.
  *
  *   npm run check:data
@@ -59,18 +58,10 @@ else {
   }
 }
 
-const openaq = await readSnapshot('data/openaq/latest.json');
-if (openaq) {
-  if (!Array.isArray(openaq.readings)) fail('OpenAQ: readings is not a list');
-  else if (openaq.readings.some((r) => typeof r.lat !== 'number' || typeof r.lon !== 'number')) {
-    fail('OpenAQ: a reading has no coordinates');
-  }
-}
-
 if (problems.length) {
   console.error(`Data check failed:\n${problems.map((p) => `  ${p}`).join('\n')}`);
   process.exit(1);
 }
 console.log(
-  `Data check passed: ${gios.stations.length} GIOŚ stations, ${cities.cities.length} cities${openaq ? `, ${openaq.readings.length} OpenAQ readings` : ', OpenAQ not connected'}.`,
+  `Data check passed: ${gios.stations.length} GIOŚ stations, ${cities.cities.length} cities.`,
 );

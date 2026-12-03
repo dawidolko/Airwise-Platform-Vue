@@ -1,16 +1,15 @@
 <!--
   The status of the data sources: how many GIOŚ stations report, how many
-  cities the forecast snapshot covers, and whether the optional OpenAQ layer is
-  connected, each with the time of its last update.
+  cities the forecast snapshot covers, each with the time of its last update.
+  Both sources are public and need no key.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Activity, Database, Globe } from '@lucide/vue';
+import { Activity, Database } from '@lucide/vue';
 import { useI18n } from '@/i18n';
 import { formatDateTime } from '@/lib/format';
 import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
 import { GIOS_FETCHED_AT, STATIONS, hasData } from '@/data/stations';
-import { OPENAQ_CONNECTED, OPENAQ_FETCHED_AT } from '@/data/openaq';
 
 const { t, locale } = useI18n();
 
@@ -19,22 +18,13 @@ const rows = computed(() => [
     key: 'gios',
     icon: Activity,
     text: t('status.gios', { count: STATIONS.filter(hasData).length, total: STATIONS.length }),
-    ok: true,
     time: GIOS_FETCHED_AT,
   },
   {
     key: 'openMeteo',
     icon: Database,
     text: t('status.openMeteo', { count: CITIES.length }),
-    ok: true,
     time: CITIES_FETCHED_AT,
-  },
-  {
-    key: 'openaq',
-    icon: Globe,
-    text: t('status.openaq'),
-    ok: OPENAQ_CONNECTED,
-    time: OPENAQ_FETCHED_AT,
   },
 ]);
 </script>
@@ -48,9 +38,7 @@ const rows = computed(() => [
         <component :is="row.icon" :size="22" aria-hidden="true" />
         <div>
           <strong>{{ row.text }}</strong>
-          <span :class="row.ok ? 'status__ok' : 'status__wait'">{{
-            row.ok ? t('status.connected') : t('status.waiting')
-          }}</span>
+          <span class="status__ok">{{ t('status.connected') }}</span>
           <span v-if="row.time" class="status__time">{{
             t('status.updated', { time: formatDateTime(row.time, locale) })
           }}</span>
@@ -92,11 +80,6 @@ li div {
 
 .status__ok {
   color: var(--accent-strong);
-  font-weight: 600;
-}
-
-.status__wait {
-  color: var(--warn);
   font-weight: 600;
 }
 

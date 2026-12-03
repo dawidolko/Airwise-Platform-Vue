@@ -6,7 +6,7 @@
 
 > **When is the air good enough to open the window**
 
-Airwise reads air quality measurements and forecasts and turns them into decisions instead of numbers: when to air the flat, when to go for a run, when to keep a child indoors. In Poland it uses the stations of the Chief Inspectorate of Environmental Protection (GIOŚ); the hourly forecast for any place comes from Open-Meteo, and OpenAQ adds worldwide readings once its key is connected. It is the ground half of a pair with Skyboard, which watches the sky above.
+Airwise reads air quality measurements and forecasts and turns them into decisions instead of numbers: when to air the flat, when to go for a run, when to keep a child indoors. In Poland it uses the stations of the Chief Inspectorate of Environmental Protection (GIOŚ); the hourly forecast for any place comes from Open-Meteo. It is the ground half of a pair with Skyboard, which watches the sky above.
 
 [![Deploy](https://github.com/dawidolko/Airwise-Platform-Vue/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Airwise-Platform-Vue/actions/workflows/deploy.yml)
 ![Vue 3](https://img.shields.io/badge/Vue_3-42b883?logo=vuedotjs&logoColor=white)
@@ -39,21 +39,18 @@ Airwise reads air quality measurements and forecasts and turns them into decisio
 
 ## Poland First, Then Everywhere
 
-GIOŚ covers Poland in detail, OpenAQ adds measurements from most countries, and Open-Meteo provides the forecast for any point on the map, so the site works wherever you are.
+GIOŚ covers Poland in detail and Open-Meteo provides the forecast for any point on the map, so the site works wherever you are. Both are public and need no key.
 
 ## Data Sources
 
 | Source                     | What it gives                                   | Access         | Terms                                                            |
 | -------------------------- | ----------------------------------------------- | -------------- | ---------------------------------------------------------------- |
 | GIOŚ API                   | Polish stations, current measurements and index | Public, no key | Public data, attribution required; current data are not verified |
-| OpenAQ API v3              | Measurements from stations worldwide            | Free key       | Licence per data provider                                        |
 | Open-Meteo Air Quality API | Hourly air quality forecast for any point       | Public, no key | CC BY 4.0, free for non-commercial use                           |
 
 Data refresh: **hourly**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
 
-The jobs read these keys from the environment (GitHub Actions secrets). Their names are in `.env.example`; no value is ever committed.
-
-- `OPENAQ_API_KEY`
+No API keys are needed: both sources are public, and the browser reads only the committed snapshots.
 
 ## Accessibility
 
@@ -65,7 +62,7 @@ Airwise aims for WCAG 2.2 level AA in both themes. Axe-core runs on every main p
 nvm use            # Node 24
 npm ci
 npm run dev        # http://localhost:5173
-npm run fetch:all  # refresh the snapshots in data/ (OPENAQ_API_KEY optional)
+npm run fetch:all  # refresh the GIOŚ and Open-Meteo snapshots in data/
 npm run verify     # secrets, types, lint, format, tests, data shape, build
 npm run test:e2e   # theme and menu, layout overflow, axe (needs a build)
 ```
@@ -101,7 +98,7 @@ Airwise-Platform-Vue/
 ├── public/                Static files served as they are
 ├── scripts/fetch/         One job per data source, run on a schedule
 ├── src/                   The application
-├── .env.example           Names of the keys the jobs need (values never in git)
+├── .env.example           Empty: no keys are needed
 ├── AGENTS.md              Rules for coding agents working in this repository
 ├── CHANGELOG.md
 ├── CNAME                  airwise.dawidolko.pl

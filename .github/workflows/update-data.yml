@@ -2,7 +2,7 @@ name: Refresh data
 
 # Every hour: run the data jobs, check the snapshots keep their shape, commit
 # them when they changed and start the deploy workflow so the site is rebuilt
-# with the new numbers. OPENAQ_API_KEY is optional; without it that job skips.
+# with the new numbers. Both sources (GIOŚ, Open-Meteo) are public and keyless.
 
 on:
   schedule:
@@ -22,8 +22,6 @@ jobs:
     name: Fetch snapshots
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +32,7 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      - name: Fetch GIOŚ, Open-Meteo and OpenAQ
+      - name: Fetch GIOŚ and Open-Meteo
         run: npm run fetch:all
 
       - name: Check the snapshots

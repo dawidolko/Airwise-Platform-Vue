@@ -1,6 +1,6 @@
 # Airwise
 
-Air quality where you are, hour by hour, with a plain answer: air the room now, run at 18:00, or keep the windows shut. GIOŚ, OpenAQ and Open-Meteo.
+Air quality where you are, hour by hour, with a plain answer: air the room now, run at 18:00, or keep the windows shut. GIOŚ and Open-Meteo, no API keys.
 
 ## Rules
 

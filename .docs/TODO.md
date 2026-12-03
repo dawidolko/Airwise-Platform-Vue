@@ -4,14 +4,14 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-01)
 
-Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs with an hourly workflow, map, forecast, station and alert pages, live hero card, mobile menu, about sidebar, footer with back-to-top, strict CSP. `npm run verify` and `npm run test:e2e` (theme and menu, layout overflow at 320 to 1440 px, axe in both themes) pass. Lighthouse on the built site: desktop 98/100/100/100, mobile 92/100/100/100. OpenAQ waits for `OPENAQ_API_KEY`.
+Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs with an hourly workflow, map, forecast, station and alert pages, live hero card, mobile menu, about sidebar, footer with back-to-top, strict CSP. `npm run verify` and `npm run test:e2e` (theme and menu, layout overflow at 320 to 1440 px, axe in both themes) pass. Lighthouse on the built site: desktop 98/100/100/100, mobile 92/100/100/100. 2026-12-03: OpenAQ dropped (it needs a key; the app stays keyless on GIOŚ and Open-Meteo).
 
 ## Rules
 
 - Code, docs and commit messages in English, Conventional Commits, no `Co-Authored-By` or "generated with" trailers.
 - One multi-line header comment at the top of each source file, no comments inside function bodies.
 - Every visible string in `lang/pl.json` and `lang/en.json`, same keys.
-- Only real data from the sources in [data sources](data-sources.md). A source without its key is skipped cleanly and labelled "not connected yet" in the UI. Never commit or print a key.
+- Only real data from the sources in [data sources](data-sources.md). Keyless sources only. Never commit or print a key.
 - No new paid service, no account creation. Stage files by name, never force push, never skip a hook or weaken a test.
 - One agent per repository at a time.
 
@@ -22,7 +22,7 @@ Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs wit
 
 ## Tasks
 
-- [ ] **OpenAQ** job verified once `OPENAQ_API_KEY` is set as an Actions secret.
+- [x] **Keyless** (2026-12-03): OpenAQ removed with its job, map layer and status row.
 - [ ] **Patronite.** Set `PATRONITE_URL` in `src/config.ts` and add the `custom:` entry to `.github/FUNDING.yml` once the owner gives the address.
 - [x] **Mobile performance**: fonts subset to about 40 KB with .tools/scripts/subset_fonts.py.
 - [ ] **npm audit**: five moderate advisories (glob, minimatch in dev tooling); update when a non-breaking fix exists.

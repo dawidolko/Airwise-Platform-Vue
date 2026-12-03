@@ -13,7 +13,6 @@ import { formatDateTime } from '@/lib/format';
 import { REPO_URL } from '@/config';
 import { GIOS_FETCHED_AT } from '@/data/stations';
 import { CITIES_FETCHED_AT } from '@/data/cities';
-import { OPENAQ_CONNECTED, OPENAQ_FETCHED_AT } from '@/data/openaq';
 import BandLabel from '@/components/BandLabel.vue';
 import ImageCredits from '@/components/ImageCredits.vue';
 import PageLayout from '@/components/PageLayout.vue';
@@ -36,7 +35,6 @@ const sources = [
     what: 'about.gios.what',
     access: 'about.access.public',
     terms: 'about.gios.terms',
-    connected: true,
     time: GIOS_FETCHED_AT,
   },
   {
@@ -45,22 +43,11 @@ const sources = [
     what: 'about.openMeteo.what',
     access: 'about.access.public',
     terms: 'about.openMeteo.terms',
-    connected: true,
     time: CITIES_FETCHED_AT,
-  },
-  {
-    name: 'OpenAQ API v3',
-    url: 'https://docs.openaq.org/',
-    what: 'about.openaq.what',
-    access: 'about.access.key',
-    terms: 'about.openaq.terms',
-    connected: OPENAQ_CONNECTED,
-    time: OPENAQ_FETCHED_AT,
   },
 ] as const;
 
-function status(connected: boolean, time: string | null) {
-  if (!connected) return t('about.status.waiting');
+function status(time: string | null) {
   const base = t('about.status.connected');
   return time
     ? `${base}, ${t('source.updated', { time: formatDateTime(time, locale.value) })}`
@@ -126,7 +113,7 @@ const sections = computed(() =>
                 <td>{{ t(source.what as MessageKey) }}</td>
                 <td>{{ t(source.access as MessageKey) }}</td>
                 <td>{{ t(source.terms as MessageKey) }}</td>
-                <td>{{ status(source.connected, source.time) }}</td>
+                <td>{{ status(source.time) }}</td>
               </tr>
             </tbody>
           </table>

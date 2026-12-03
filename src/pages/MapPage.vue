@@ -1,6 +1,6 @@
 <!--
   The map page: every GIOŚ station on a map in the colour of its Polish air
-  quality index, a legend, the state of the worldwide OpenAQ layer, and the
+  quality index, a legend and the
   full station table that the map follows when it is filtered.
 -->
 <script setup lang="ts">
@@ -11,7 +11,6 @@ import { BANDS } from '@/lib/aqi';
 import { formatDateTime, formatNumber } from '@/lib/format';
 import { REPO_URL, SITE_URL } from '@/config';
 import { GIOS_FETCHED_AT, STATIONS, type Station } from '@/data/stations';
-import { OPENAQ_CONNECTED, OPENAQ_FETCHED_AT, OPENAQ_READINGS } from '@/data/openaq';
 import StationMap from '@/components/StationMap.vue';
 import StationPanel from '@/components/StationPanel.vue';
 import PageLayout from '@/components/PageLayout.vue';
@@ -101,12 +100,7 @@ usePageHead({
 
     <section id="map" class="section section--first" :aria-label="t('map.region')">
       <div class="map-grid">
-        <StationMap
-          :stations="visible"
-          :world="OPENAQ_READINGS"
-          :selected="selected"
-          @select="selected = $event"
-        />
+        <StationMap :stations="visible" :selected="selected" @select="selected = $event" />
         <StationPanel :station="selectedStation" @clear="selected = null" />
       </div>
 
@@ -115,18 +109,6 @@ usePageHead({
         <BandLabel v-for="band in BANDS" :key="band" :band="band" />
         <BandLabel :band="null" />
       </div>
-
-      <p class="notice world">
-        <template v-if="OPENAQ_CONNECTED">
-          {{
-            t('map.worldOn', {
-              count: OPENAQ_READINGS.length,
-              time: formatDateTime(OPENAQ_FETCHED_AT!, locale),
-            })
-          }}
-        </template>
-        <template v-else>{{ t('map.worldOff') }}</template>
-      </p>
     </section>
 
     <section id="stations" class="section" aria-labelledby="table-title">
@@ -193,11 +175,6 @@ usePageHead({
 
 .legend__title {
   font-weight: 650;
-}
-
-.world {
-  margin-top: 1.25rem;
-  font-size: var(--step--1);
 }
 
 .table-body {

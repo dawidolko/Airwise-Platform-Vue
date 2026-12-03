@@ -3,9 +3,8 @@
  *
  *   npm run check:secrets
  *
- * The repository is public and the OpenAQ job reads a real key from the
- * environment, so the risk is concrete: a key pasted into a tracked file
- * instead of a GitHub Actions secret or the ignored .env. Only tracked files
+ * The repository is public, so a key pasted into a tracked file would leak at
+ * once. The app itself needs no key; the check guards against accidents. Only tracked files
  * are scanned, and a match is reported by its first characters only, so the
  * check never copies a key into a CI log.
  */
