@@ -295,11 +295,11 @@ function isCurrent(page: PageId) {
 .tool {
   display: inline-grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  min-width: var(--control-h);
+  height: var(--control-h);
+  padding: 0 0.85rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
   background: color-mix(in oklab, var(--surface) 75%, transparent);
   color: var(--ink);
   font: inherit;
@@ -310,7 +310,13 @@ function isCurrent(page: PageId) {
 }
 
 .tool:hover {
+  border-color: var(--accent);
   background: var(--surface);
+}
+
+.tool[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (min-width: 56rem) {

@@ -146,7 +146,11 @@ function choose(result: PlaceResult) {
 }
 
 .picker__row input {
-  flex: 1 1 12rem;
+  flex: 1 1 9rem;
+}
+
+.picker__row .button {
+  flex: none;
 }
 
 .picker__status:empty {

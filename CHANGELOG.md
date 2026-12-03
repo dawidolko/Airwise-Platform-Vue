@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Keyless: OpenAQ is gone with its job, map layer, status row and every "waiting for a key" message. Airwise runs on GIOŚ and Open-Meteo only, both public and keyless.
+- The index scale is the site's visual language: every band word is a chip on a wash of its own colour, and every section heading sits on a short bar of the six bands.
+- Controls: one 44 px height and one rounded shape for inputs, selects, buttons and the header group; selects have their own chevron with room, the search field and its button share a line, the page-size label no longer wraps, focus rings use the accent, `color-scheme` follows the chosen theme.
+- Labels are in sentence case instead of capitals; the photo header figures sit in an even grid; forecast day labels no longer overlap on phones.
+
 - Polish pages: the forecast table headers, the photo titles and the public-domain licence name are Polish, and the "air the room from" phrase reads "jutro od 13:00" instead of "od jutro 13:00".
 - The map, alerts, about and support pages open with a framed photo header (kicker, title, lead and, on the map, live station counts) over a measured dark scrim.
 - A station carousel on the home page (the twelve stations with the highest PM2.5 this hour) and on every station page (the nearest stations), with scroll snapping, previous and next buttons inside the frame, keyboard and swipe, and instant scrolling under reduced motion. The home carousel mounts only when it nears the screen, so the first screen stays as light as before.

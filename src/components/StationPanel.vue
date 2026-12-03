@@ -68,8 +68,6 @@ const updated = computed(() => (props.station ? latestUpdate(props.station) : nu
   font-family: var(--font-body);
   font-size: var(--step--1);
   font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 

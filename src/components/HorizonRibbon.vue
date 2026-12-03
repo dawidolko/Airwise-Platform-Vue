@@ -35,7 +35,7 @@ const days = computed(() =>
         timeZone: props.forecast.timezone,
       }).format(new Date(cell.time)),
     }))
-    .filter((day, i, list) => i === 0 || day.index - (list[i - 1]?.index ?? 0) >= 6),
+    .filter((day, i, list) => i === 0 || day.index - (list[i - 1]?.index ?? 0) >= 12),
 );
 
 const summary = computed(() => {

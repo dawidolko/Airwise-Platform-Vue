@@ -136,8 +136,8 @@ defineProps<{
 }
 
 .page-head__stats {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 12rem));
   gap: 0.75rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -146,7 +146,8 @@ defineProps<{
 
 .page-head__stats li {
   display: grid;
-  min-width: 8.5rem;
+  align-content: start;
+  min-width: 0;
   padding: 0.75rem 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);

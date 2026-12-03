@@ -326,8 +326,6 @@ function useAsPlace() {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 

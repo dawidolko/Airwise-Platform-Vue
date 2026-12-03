@@ -441,8 +441,6 @@ function chooseFromTable() {
   margin-bottom: 1rem;
   font-size: var(--step--1);
   font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .hero h1 {

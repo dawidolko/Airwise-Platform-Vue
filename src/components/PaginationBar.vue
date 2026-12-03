@@ -115,8 +115,13 @@ function onSize(event: Event) {
   grid-auto-flow: column;
 }
 
+.paging__size label {
+  white-space: nowrap;
+}
+
 .paging__size select {
-  min-width: 5rem;
+  width: auto;
+  min-width: 5.5rem;
 }
 
 .paging__nav {
