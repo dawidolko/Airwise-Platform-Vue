@@ -51,17 +51,11 @@ const rows = computed(() => [
 <style scoped>
 .status {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 1rem;
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 60rem) {
-  .status {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 li {
@@ -72,18 +66,35 @@ li {
 }
 
 li div {
-  display: grid;
-  gap: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
   min-width: 0;
+  flex: 1;
   color: var(--ink);
 }
 
 .status__ok {
+  order: -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--accent-strong);
-  font-weight: 600;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.status__ok::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--band-0);
 }
 
 .status__time {
+  margin-top: auto;
+  padding-top: 0.4rem;
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
