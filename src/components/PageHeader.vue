@@ -137,7 +137,8 @@ defineProps<{
 
 .page-head__stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 12rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+  max-width: 38rem;
   gap: 0.75rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -164,7 +165,6 @@ defineProps<{
 
 .page-head__value {
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
   font-size: var(--step-3);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
