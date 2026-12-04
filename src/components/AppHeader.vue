@@ -180,8 +180,7 @@ function isCurrent(page: PageId) {
   gap: 0.55rem;
   color: var(--ink);
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
-  font-weight: 620;
+  font-weight: 800;
   font-size: 1.45rem;
   text-decoration: none;
   min-height: 44px;
@@ -194,6 +193,17 @@ function isCurrent(page: PageId) {
 .tool--menu {
   display: inline-flex;
   gap: 0.4rem;
+}
+
+@media (max-width: 26rem) {
+  .tool--menu span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .drawer {
@@ -293,8 +303,10 @@ function isCurrent(page: PageId) {
 }
 
 .tool {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-width: var(--control-h);
   height: var(--control-h);
   padding: 0 0.85rem;

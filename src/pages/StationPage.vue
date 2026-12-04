@@ -332,7 +332,6 @@ function useAsPlace() {
 .station-head .station-head__index {
   margin-top: 0.35rem;
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
   font-size: var(--step-3);
   line-height: 1.1;
   color: var(--ink);

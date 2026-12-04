@@ -83,7 +83,7 @@ An hourly job collects the Polish measurements into `data/` for the map; the for
 
 ## Design
 
-Soft and calm. The page is a sky over cool paper: a sky gradient that follows the air quality from clear blue to hazy amber, large plain-language answers and rounded cards.
+Soft and calm. The page is a sky over cool paper: a sky gradient that follows the air quality from clear blue to hazy amber, large plain-language answers and rounded cards. One face, Atkinson Hyperlegible Next, carries every answer, heading and number, because the readers who need this most (people with asthma, parents, older readers) need it legible first. The six index bands are the only colours that carry meaning, always with a word. Inner pages put their sections in a sticky row of pills, and every control shares one 44 px height and one rounded shape.
 
 ## Project Structure
 

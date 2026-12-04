@@ -40,7 +40,7 @@ const ssgOptions: ViteSSGOptions = {
   },
 };
 
-const FIRST_PAINT_FONTS = /(fraunces|onest)-(latin|polish)-.*\.woff2$/;
+const FIRST_PAINT_FONTS = /atkinson-(latin|polish)-.*\.woff2$/;
 
 function preloadFonts(): Plugin {
   return {

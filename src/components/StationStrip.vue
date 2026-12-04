@@ -204,7 +204,6 @@ const cards = computed(() => {
 .station-card__values dd {
   margin: 0;
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
   font-size: var(--step-2);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;

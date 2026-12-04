@@ -1,8 +1,8 @@
 <!--
   The frame of a long page: a page header (title, purpose, data source and
-  date), a section sidebar with scroll-spy, and the page content. On wide
-  screens the sidebar is a sticky "On this page" list; on narrow screens it is
-  a collapsible bar that sticks to the top and shows the current section. The
+  date), a section bar with scroll-spy, and the page content at full width.
+  On wide screens the bar is a sticky row of pills under the header; on
+  narrow screens it is a collapsible bar that shows the current section. The
   current section is marked with aria-current="location", the address hash
   follows the scroll, and an indicator slides between entries.
 -->
@@ -148,6 +148,7 @@ const activeLabel = () => props.sections.find((section) => section.id === active
   position: sticky;
   top: 0;
   z-index: 4;
+  margin-bottom: 1.5rem;
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
   background: color-mix(in oklab, var(--paper) 94%, transparent);
@@ -240,58 +241,45 @@ const activeLabel = () => props.sections.find((section) => section.id === active
 }
 
 @media (min-width: 64rem) {
-  .page-layout {
-    grid-template-columns: 15rem minmax(0, 1fr);
-  }
-
   .page-nav {
-    top: 1.5rem;
-    margin: 0;
-    padding: 0;
-    background: none;
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    padding-inline: 0;
+    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--paper) 94%, transparent);
+    clip-path: inset(0 -100vmax);
     border-bottom: 0;
-    backdrop-filter: none;
-    grid-row: 2;
-    grid-column: 1;
-  }
-
-  .page-layout__main {
-    grid-row: 2;
-    grid-column: 2;
   }
 
   .page-nav__toggle {
-    pointer-events: none;
-    min-height: 2rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .page-nav__current,
-  .page-nav__chevron {
     display: none;
   }
 
   .page-nav__list,
   .page-nav__list[data-open='false'] {
-    display: grid;
-    padding: 0 0 0 0.25rem;
-    border-left: 2px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
   }
 
-  .page-nav__indicator {
-    position: absolute;
-    left: -2px;
-    top: 0;
-    display: block;
-    width: 2px;
-    background: var(--accent);
-    transition:
-      transform 0.25s ease,
-      height 0.25s ease;
+  .page-nav a {
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .page-nav a:hover {
+    border-color: var(--control-border);
+    background: var(--surface);
   }
 
   .page-nav a[aria-current='location'] {
-    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 }
 

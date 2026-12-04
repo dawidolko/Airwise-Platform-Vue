@@ -116,7 +116,6 @@ const year = new Date().getFullYear();
 
 .site-footer__name {
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
   font-size: var(--step-2);
   font-weight: 600;
   margin-bottom: 0.4rem;

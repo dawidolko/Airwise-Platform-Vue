@@ -206,7 +206,7 @@ const sections = computed(() => [
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: var(--radius-lg);
   display: grid;
-  gap: 1.25rem;
+  gap: 1.25rem 2rem;
 }
 
 .alerts__group {
@@ -218,9 +218,15 @@ const sections = computed(() => [
 }
 
 .alerts__group legend {
-  font-weight: 650;
-  margin-bottom: 0.4rem;
+  float: left;
+  width: 100%;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
   padding: 0;
+}
+
+.alerts__group legend + * {
+  clear: both;
 }
 
 .choice {
@@ -255,5 +261,22 @@ const sections = computed(() => [
   display: grid;
   gap: 0.5rem;
   max-width: var(--measure);
+}
+@media (min-width: 48rem) {
+  .alerts__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .alerts__panel > :not(.alerts__group) {
+    grid-column: 1 / -1;
+  }
+
+  .alerts__group {
+    height: 100%;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
 }
 </style>
