@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+- Type: one face, Atkinson Hyperlegible Next, drawn by the Braille Institute so similar letters never blur, replaces Fraunces and Onest; headings and answers are heavy and tight, every number tabular. First-paint fonts drop from about 50 KB to 26 KB.
+- Inner pages: the section sidebar becomes a sticky row of pills under the page header, so the map, the tables and the forecast get the full width.
+- The six-band bar under every section heading is gone; the band colours stay where they carry a value.
+- Alerts: the note spans the page, and the two choices sit side by side in their own frames with the title inside.
+- Data sources: the two cards fill the row, the state reads first and the update time sits on the bottom edge of each card.
+- Header: the menu button keeps its icon and label on one line and shows only the icon on narrow phones, so the header stays on one row; the photo header figures stay in one row on a phone.
+
 - Keyless: OpenAQ is gone with its job, map layer, status row and every "waiting for a key" message. Airwise runs on GIOŚ and Open-Meteo only, both public and keyless.
-- The index scale is the site's visual language: every band word is a chip on a wash of its own colour, and every section heading sits on a short bar of the six bands.
+- The index scale is the site's visual language: every band word is a chip on a wash of its own colour.
 - Controls: one 44 px height and one rounded shape for inputs, selects, buttons and the header group; selects have their own chevron with room, the search field and its button share a line, the page-size label no longer wraps, focus rings use the accent, `color-scheme` follows the chosen theme.
 - Labels are in sentence case instead of capitals; the photo header figures sit in an even grid; forecast day labels no longer overlap on phones.
 
