@@ -1,11 +1,11 @@
 """
-Builds the two small web fonts in src/assets/fonts from the Fontsource
-variable fonts in node_modules.
+Builds the small web fonts in src/assets/fonts from the Fontsource variable
+font in node_modules.
 
-Fraunces is pinned to the soft, wonk-free, display-size cut and keeps only the
-weight axis from 500 to 700; Onest keeps the weight axis from 400 to 700. Both
-are cut to Basic Latin, Polish letters and the punctuation the site uses, which
-brings first-paint font weight from about 180 KB to under 50 KB.
+Atkinson Hyperlegible Next, drawn by the Braille Institute for readers with low
+vision, keeps its full weight axis and is cut to Basic Latin, Polish
+letters and the punctuation the site uses, so the first paint needs one file
+of about 30 KB.
 
 Usage: python3 .tools/scripts/subset_fonts.py   (needs fonttools and brotli)
 """
@@ -42,11 +42,7 @@ def build(source: Path, name: str, limits: dict, unicodes: str) -> None:
 
 
 TARGET.mkdir(parents=True, exist_ok=True)
-fraunces = SOURCE / "fraunces" / "files" / "fraunces-latin-full-normal.woff2"
-onest = SOURCE / "onest" / "files"
-display = {"opsz": 48, "SOFT": 100, "WONK": 0, "wght": (500, 700)}
-text = {"wght": (400, 700)}
-build(fraunces, "fraunces-latin.woff2", display, LATIN)
-build(fraunces, "fraunces-polish.woff2", display, POLISH)
-build(onest / "onest-latin-wght-normal.woff2", "onest-latin.woff2", text, LATIN)
-build(onest / "onest-latin-ext-wght-normal.woff2", "onest-polish.woff2", text, POLISH)
+atkinson = SOURCE / "atkinson-hyperlegible-next" / "files"
+text = {}
+build(atkinson / "atkinson-hyperlegible-next-latin-wght-normal.woff2", "atkinson-latin.woff2", text, LATIN)
+build(atkinson / "atkinson-hyperlegible-next-latin-ext-wght-normal.woff2", "atkinson-polish.woff2", text, POLISH)

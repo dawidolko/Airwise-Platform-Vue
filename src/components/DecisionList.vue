@@ -148,8 +148,7 @@ const child = computed(() => {
 
 .decision__value {
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
-  font-weight: 560;
+  font-weight: 800;
   font-size: var(--step-2);
   line-height: 1.2;
 }

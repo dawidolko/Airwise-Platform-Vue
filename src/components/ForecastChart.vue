@@ -55,7 +55,7 @@ function option() {
   return {
     animation: false,
     grid: { left: 44, right: 16, top: 24, bottom: 36 },
-    textStyle: { fontFamily: 'Onest Variable, system-ui, sans-serif', color: soft },
+    textStyle: { fontFamily: 'Atkinson Hyperlegible Next, system-ui, sans-serif', color: soft },
     tooltip: {
       trigger: 'axis',
       valueFormatter: (value: number) => formatNumber(value, locale.value, 1),

@@ -4,9 +4,9 @@
  * The page is a calm sky over a cool paper ground. The sky colour (--sky) is
  * the air itself: clear blue for very good air, turning to hazy amber and dusty
  * rose as the air gets worse. One six-step ramp (--band-0 to --band-5) marks
- * air quality everywhere, always with a word next to it. Fraunces, with its
- * soft axis turned up, carries the plain-language answers; Onest carries the
- * rest. Both themes are defined here; the inline script in index.html picks one
+ * air quality everywhere, always with a word next to it. One face, Atkinson
+ * Hyperlegible Next, carries everything: heavy and tight for the answers and
+ * headings, regular for reading, tabular for every number. Both themes are defined here; the inline script in index.html picks one
  * before the first paint.
  */
 
@@ -47,8 +47,8 @@
   --band-5: #7c2a4c;
   --band-none: #9aa7ac;
 
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Atkinson Hyperlegible Next', 'Atkinson Fallback', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Fallback', system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
