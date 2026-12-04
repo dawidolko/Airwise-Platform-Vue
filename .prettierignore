@@ -6,3 +6,5 @@ public/a11y
 docs/readme
 .github/FUNDING.yml
 CHANGELOG.md
+# Search Console verification file: Google checks its exact content.
+google*.html
