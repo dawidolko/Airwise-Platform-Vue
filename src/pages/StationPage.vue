@@ -7,13 +7,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useI18n } from '@/i18n';
-import { usePageHead } from '@/lib/head';
+import { useI18n, type MessageKey } from '@/i18n';
+import { fit, usePageHead } from '@/lib/head';
 import { bandFromGiosLevel } from '@/lib/aqi';
 import { fetchForecast, type Forecast } from '@/lib/forecast';
 import { formatDateTime } from '@/lib/format';
 import { idFromSlug } from '@/lib/slug';
-import { SITE_URL } from '@/config';
 import { GIOS_FETCHED_AT, latestUpdate, stationById } from '@/data/stations';
 import { usePlaceStore } from '@/stores/place';
 import { useSkyStore } from '@/stores/sky';
@@ -22,6 +21,7 @@ import ForecastChart from '@/components/ForecastChart.vue';
 import SourceNote from '@/components/SourceNote.vue';
 import BandLabel from '@/components/BandLabel.vue';
 import PageLayout from '@/components/PageLayout.vue';
+import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
 import StationStrip from '@/components/StationStrip.vue';
 import NotFoundPage from './NotFoundPage.vue';
@@ -66,46 +66,46 @@ const where = computed(() => {
   return [s.city, regionLabel(s.voivodeship)].filter(Boolean).join(', ');
 });
 
+const metaTitle = computed(() =>
+  station.value
+    ? fit(
+        [1, 2, 3, 4, 5, 6].map((n) =>
+          t(`stationPage.title${n}` as MessageKey, { name: station.value?.name ?? '' }),
+        ),
+        50,
+        60,
+      )
+    : t('notFound.title'),
+);
+const metaDescription = computed(() =>
+  station.value
+    ? fit(
+        [1, 2, 3, 4, 5, 6].map((n) =>
+          t(`stationPage.description${n}` as MessageKey, { name: station.value?.name ?? '' }),
+        ),
+        140,
+        160,
+      )
+    : t('notFound.text'),
+);
+const crumbs = computed(() =>
+  station.value
+    ? [
+        { name: t('crumbs.home'), path: path('home') },
+        { name: t('nav.map'), path: path('map') },
+        { name: station.value.name, path: path('station', station.value.slug) },
+      ]
+    : [],
+);
+
 usePageHead({
-  title: () =>
-    station.value ? t('stationPage.title', { name: station.value.name }) : t('notFound.title'),
-  description: () =>
-    station.value
-      ? t('stationPage.description', { name: station.value.name, city: station.value.city ?? '' })
-      : t('notFound.text'),
+  title: metaTitle,
+  description: metaDescription,
   page: 'station',
   locale,
   slug,
   noindex: !station.value,
-  jsonLd: () =>
-    station.value
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Airwise',
-                item: `${SITE_URL}${path('home')}`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: t('nav.map'),
-                item: `${SITE_URL}${path('map')}`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: station.value.name,
-                item: `${SITE_URL}${path('station', station.value.slug)}`,
-              },
-            ],
-          },
-        ]
-      : [],
+  crumbs,
 });
 
 async function loadForecast() {
@@ -148,11 +148,7 @@ function useAsPlace() {
   <NotFoundPage v-if="!station" />
   <PageLayout v-else :sections="sections">
     <template #header>
-      <nav class="crumbs" :aria-label="t('stationPage.crumbs')">
-        <RouterLink :to="path('map')">{{ t('nav.map') }}</RouterLink>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{{ station.name }}</span>
-      </nav>
+      <PageCrumbs :crumbs="crumbs" />
       <header class="page-head station-head">
         <div class="station-head__main">
           <h1>{{ station.name }}</h1>
@@ -260,21 +256,6 @@ function useAsPlace() {
 <style scoped>
 .section--first {
   margin-top: 1.5rem;
-}
-
-.crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 1.5rem;
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-}
-
-.crumbs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
 }
 
 .station-head {

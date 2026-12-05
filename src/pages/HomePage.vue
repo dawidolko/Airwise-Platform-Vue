@@ -6,14 +6,14 @@
   committed snapshot, labelled as an example. Below come the decisions, the
   hourly chart, the nearest station, two top-five lists, a carousel of the
   stations with the most dust, the city table, how
-  it works, the status of the data sources, a short FAQ and a closing call to
-  action.
+  it works, the status of the data sources, a short FAQ (also given to search
+  engines as FAQPage data) and a closing call to action.
 -->
 <script setup lang="ts">
 import { computed, defineAsyncComponent, hydrateOnVisible, onBeforeUnmount, ref, watch } from 'vue';
 import { MapPin } from '@lucide/vue';
 import { useHead } from '@unhead/vue';
-import { useI18n } from '@/i18n';
+import { useI18n, type MessageKey } from '@/i18n';
 import { usePageHead } from '@/lib/head';
 import { computeAdvice } from '@/lib/advice';
 import { bandFromGiosLevel } from '@/lib/aqi';
@@ -21,7 +21,7 @@ import { nearest } from '@/lib/geo';
 import { formatKm } from '@/lib/format';
 import { whenPhrase } from '@/lib/when';
 import { useNow } from '@/lib/now';
-import { SITE_URL, SKYBOARD_URL } from '@/config';
+import { REPO_URL, SITE_URL, SKYBOARD_URL } from '@/config';
 import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
 import { imageById, imageLicence, imageSrcset, imageTitle } from '@/data/images';
 import { GIOS_FETCHED_AT, STATIONS, hasData, latestUpdate } from '@/data/stations';
@@ -95,6 +95,24 @@ usePageHead({
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'PLN' },
       author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': 'https://dawidolko.pl/#person',
+      name: 'Dawid Olko',
+      url: 'https://dawidolko.pl',
+      jobTitle: 'Fullstack / AI Developer',
+      sameAs: ['https://github.com/dawidolko', REPO_URL],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [1, 2, 3, 4].map((n) => ({
+        '@type': 'Question',
+        name: t(`faq.q${n}` as MessageKey),
+        acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${n}` as MessageKey) },
+      })),
     },
   ],
 });

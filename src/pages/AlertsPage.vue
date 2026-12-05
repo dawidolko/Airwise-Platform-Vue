@@ -15,6 +15,7 @@ import { usePlaceStore } from '@/stores/place';
 import BandLabel from '@/components/BandLabel.vue';
 import PageLayout from '@/components/PageLayout.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
 
 const { t, locale, path } = useI18n();
@@ -22,11 +23,17 @@ const alertStore = useAlertStore();
 const placeStore = usePlaceStore();
 const permission = ref<NotificationPermission | 'unsupported'>('default');
 
+const crumbs = computed(() => [
+  { name: t('crumbs.home'), path: path('home') },
+  { name: t('nav.alerts'), path: path('alerts') },
+]);
+
 usePageHead({
   title: () => t('alerts.title'),
   description: () => t('alerts.description'),
   page: 'alerts',
   locale,
+  crumbs,
 });
 
 onMounted(() => {
@@ -94,6 +101,7 @@ const sections = computed(() => [
 <template>
   <PageLayout :sections="sections">
     <template #header>
+      <PageCrumbs :crumbs="crumbs" />
       <PageHeader
         :title="t('alerts.h1')"
         :kicker="t('alerts.kicker')"

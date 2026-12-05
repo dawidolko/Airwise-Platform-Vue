@@ -1,13 +1,22 @@
 /*
  * Head tags for a page: title, description, canonical address, hreflang
  * alternates for Polish and English, Open Graph and Twitter cards, and
- * optional JSON-LD. Every page calls usePageHead once.
+ * optional JSON-LD, plus a BreadcrumbList when the page passes its trail
+ * (the same trail PageCrumbs shows). Every page calls usePageHead once.
+ * fit() picks the first of several wordings whose length suits a title or
+ * a description.
  */
 
 import { computed, type MaybeRefOrGetter, toValue } from 'vue';
 import { useHead } from '@unhead/vue';
 import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/config';
 import { pagePath, type Locale, type PageId } from '@/i18n';
+import { serializeJsonLd } from '@/lib/json-ld';
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
 
 interface PageHead {
   title: MaybeRefOrGetter<string>;
@@ -16,7 +25,27 @@ interface PageHead {
   locale: MaybeRefOrGetter<Locale>;
   slug?: MaybeRefOrGetter<string | undefined>;
   jsonLd?: MaybeRefOrGetter<Record<string, unknown>[] | undefined>;
+  crumbs?: MaybeRefOrGetter<Crumb[] | undefined>;
   noindex?: boolean;
+}
+
+export function fit(candidates: string[], min: number, max: number): string {
+  const inRange = candidates.find((text) => text.length >= min && text.length <= max);
+  if (inRange) return inRange;
+  return candidates.find((text) => text.length <= max) ?? candidates[candidates.length - 1] ?? '';
+}
+
+export function breadcrumbLd(crumbs: Crumb[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE_URL}${crumb.path}`,
+    })),
+  };
 }
 
 export function usePageHead(options: PageHead) {
@@ -54,10 +83,14 @@ export function usePageHead(options: PageHead) {
       { name: 'twitter:image', content: OG_IMAGE },
     ],
     link: links,
-    script: () =>
-      (toValue(options.jsonLd) ?? []).map((data) => ({
+    script: () => {
+      const crumbs = toValue(options.crumbs) ?? [];
+      const items = [...(toValue(options.jsonLd) ?? [])];
+      if (crumbs.length) items.push(breadcrumbLd(crumbs));
+      return items.map((data) => ({
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(data).replace(/</g, '\\u003c'),
-      })),
+        innerHTML: serializeJsonLd(data),
+      }));
+    },
   });
 }
