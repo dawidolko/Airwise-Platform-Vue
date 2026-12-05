@@ -11,13 +11,19 @@ import { usePageHead } from '@/lib/head';
 import { PATRONITE_URL, REPO_URL, SPONSORS_URL } from '@/config';
 import PageLayout from '@/components/PageLayout.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
 
-const { t, locale } = useI18n();
+const { t, locale, path } = useI18n();
 
 const sections = computed(() => [
   { id: 'ways', label: t('toc.support.ways') },
   { id: 'costs', label: t('toc.support.costs') },
+]);
+
+const crumbs = computed(() => [
+  { name: t('crumbs.home'), path: path('home') },
+  { name: t('nav.support'), path: path('support') },
 ]);
 
 usePageHead({
@@ -25,12 +31,14 @@ usePageHead({
   description: () => t('support.description'),
   page: 'support',
   locale,
+  crumbs,
 });
 </script>
 
 <template>
   <PageLayout :sections="sections">
     <template #header>
+      <PageCrumbs :crumbs="crumbs" />
       <PageHeader
         :title="t('support.h1')"
         :kicker="t('support.kicker')"

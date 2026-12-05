@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Search: every page has a title of 50 to 60 characters with the brand at the end and a description of 140 to 160 that ends with what to do next, in both languages; station pages pick the wording that fits the station's name.
+- Inner pages show a breadcrumb trail above the header (Home, the section, the station) and carry the same trail as BreadcrumbList data; the home page adds the author (Person) and its visible FAQ (FAQPage).
+- JSON-LD goes through one serialiser that escapes `<`, `>`, `&` and the line separators, so no data value can close its script tag.
+- The crawl test checks titles, descriptions, one h1, canonicals, Open Graph tags, JSON-LD parsing and breadcrumb and FAQ data against the page on every sitemap URL.
 - Type: one face, Atkinson Hyperlegible Next, drawn by the Braille Institute so similar letters never blur, replaces Fraunces and Onest; headings and answers are heavy and tight, every number tabular. First-paint fonts drop from about 50 KB to 26 KB.
 - Inner pages: the section sidebar becomes a sticky row of pills under the page header, so the map, the tables and the forecast get the full width.
 - The six-band bar under every section heading is gone; the band colours stay where they carry a value.

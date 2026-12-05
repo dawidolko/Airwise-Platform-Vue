@@ -15,6 +15,7 @@ import StationMap from '@/components/StationMap.vue';
 import StationPanel from '@/components/StationPanel.vue';
 import PageLayout from '@/components/PageLayout.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
 import StationTable from '@/components/StationTable.vue';
 import SourceNote from '@/components/SourceNote.vue';
@@ -48,11 +49,17 @@ const headStats = computed(() => [
   { value: formatNumber(poor.value, locale.value), label: t('map.stat.bad') },
 ]);
 
+const crumbs = computed(() => [
+  { name: t('crumbs.home'), path: path('home') },
+  { name: t('nav.map'), path: path('map') },
+]);
+
 usePageHead({
   title: () => t('map.title'),
   description: () => t('map.description'),
   page: 'map',
   locale,
+  crumbs,
   jsonLd: () => [
     {
       '@context': 'https://schema.org',
@@ -83,6 +90,7 @@ usePageHead({
 <template>
   <PageLayout :sections="sections">
     <template #header>
+      <PageCrumbs :crumbs="crumbs" />
       <PageHeader
         :title="t('map.h1')"
         :kicker="t('map.kicker')"

@@ -17,15 +17,22 @@ import BandLabel from '@/components/BandLabel.vue';
 import ImageCredits from '@/components/ImageCredits.vue';
 import PageLayout from '@/components/PageLayout.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
 
-const { t, locale } = useI18n();
+const { t, locale, path } = useI18n();
+
+const crumbs = computed(() => [
+  { name: t('crumbs.home'), path: path('home') },
+  { name: t('nav.about'), path: path('about') },
+]);
 
 usePageHead({
   title: () => t('about.title'),
   description: () => t('about.description'),
   page: 'about',
   locale,
+  crumbs,
 });
 
 const sources = [
@@ -79,6 +86,7 @@ const sections = computed(() =>
 <template>
   <PageLayout :sections="sections">
     <template #header>
+      <PageCrumbs :crumbs="crumbs" />
       <PageHeader
         :title="t('about.h1')"
         :kicker="t('about.kicker')"

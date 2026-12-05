@@ -31,6 +31,6 @@ Version 0.9.0. Built and checked: PL and EN pages, GIOŚ and Open-Meteo jobs wit
 
 ## Done
 
-- [x] Scripts, unit tests, browser tests (axe, layout, theme and menu), SEO tags, JSON-LD, sitemap, robots, llms.txt, CSP.
+- [x] Scripts, unit tests, browser tests (axe, layout, theme and menu), SEO tags, JSON-LD (WebSite, WebApplication, Person, FAQPage, Dataset, BreadcrumbList with a visible trail, checked by the crawl test), sitemap, robots, llms.txt, CSP.
 - [x] Deploy workflow behind quality gates, hourly data refresh workflow, Pages with the custom domain.
 - [x] README with screenshots and banner, CHANGELOG, `.docs/`.
