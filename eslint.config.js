@@ -9,7 +9,14 @@ import globals from 'globals';
 
 export default defineConfigWithVueTs(
   {
-    ignores: ['dist/**', 'node_modules/**', 'public/a11y/**', 'data/**', '.vite-ssg-temp/**'],
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'public/a11y/**',
+      'public/support/**',
+      'data/**',
+      '.vite-ssg-temp/**',
+    ],
   },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,

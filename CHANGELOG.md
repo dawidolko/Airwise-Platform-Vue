@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Support: GitHub Sponsors and Buy Coffee (buycoffee.to) as two equal buttons with their marks in the footer ("Wesprzyj projekt" / "Support the project") and on the support page, both opening in a new tab; `.github/FUNDING.yml` lists both.
+- Support in the header: a heart pill ("Wesprzyj" / "Support") before the language switch opens a small panel with GitHub Sponsors and Buy Coffee on hover, focus, click or tap, and closes on Escape, a click elsewhere or focus leaving it; up to 1199 px it shows only the heart, and the drawer ends with the two options as full-width buttons. The header stays on one row at every width.
+- The shared floating support button sits above the accessibility button on the right (`public/support/`), and the footer leaves room for both below 1360 px.
+- Airwise can be installed as an app: a manifest per language (replacing `site.webmanifest`) with a maskable icon, a service worker that keeps pages network-first (offline falls back to the last copy) and caches only hashed build files, a notice with a reload button when a new version is deployed, and an "Install app" button in the footer that appears only where the browser offers installation (with a Share hint on iOS).
+- The menu test checks that Tab never reaches the page behind the open drawer, however many items the drawer holds.
 - Search: every page has a title of 50 to 60 characters with the brand at the end and a description of 140 to 160 that ends with what to do next, in both languages; station pages pick the wording that fits the station's name.
 - Inner pages show a breadcrumb trail above the header (Home, the section, the station) and carry the same trail as BreadcrumbList data; the home page adds the author (Person) and its visible FAQ (FAQPage).
 - JSON-LD goes through one serialiser that escapes `<`, `>`, `&` and the line separators, so no data value can close its script tag.

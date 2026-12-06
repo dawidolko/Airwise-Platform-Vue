@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite-ssg build && node scripts/build/postbuild.mjs",
+    "build": "vite-ssg build && node scripts/build/postbuild.mjs && node .tools/scripts/stamp-sw.mjs dist",
     "preview": "npx --yes serve@14.2.4 dist -l 4173",
     "fetch:gios": "node scripts/fetch/gios.mjs",
     "fetch:open-meteo": "node scripts/fetch/open-meteo.mjs",

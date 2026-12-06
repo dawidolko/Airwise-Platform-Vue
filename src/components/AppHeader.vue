@@ -1,6 +1,8 @@
 <!--
-  Site header: the Airwise wordmark, the main navigation, the language switch
-  (a link to the same page in the other language) and the theme toggle.
+  Site header: the Airwise wordmark, the main navigation, the support pill,
+  the language switch (a link to the same page in the other language) and the
+  theme toggle. Below 56rem the navigation folds into a drawer that ends with
+  the two support options.
 -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -8,6 +10,7 @@ import { useRoute } from 'vue-router';
 import { Menu, Moon, Sun, X } from '@lucide/vue';
 import { useI18n, pagePath, type Locale, type PageId } from '@/i18n';
 import { useTheme } from '@/lib/theme';
+import NavSupport from '@/components/NavSupport.vue';
 
 const route = useRoute();
 const { t, locale, path } = useI18n();
@@ -101,6 +104,7 @@ function isCurrent(page: PageId) {
         </ul>
       </nav>
       <div class="site-header__tools">
+        <NavSupport />
         <a :href="otherPath" :hreflang="other" :lang="other" class="tool">{{
           t('lang.switchLabel')
         }}</a>
@@ -156,6 +160,7 @@ function isCurrent(page: PageId) {
           </li>
         </ul>
       </nav>
+      <NavSupport menu />
     </dialog>
   </header>
 </template>

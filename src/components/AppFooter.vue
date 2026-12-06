@@ -1,14 +1,19 @@
 <!--
   Site footer: what Airwise is, where the data come from, the paired site
-  Skyboard, the support links (GitHub Sponsors, and Patronite once its address
-  is set in config), the source code and the author.
+  Skyboard, the support block (GitHub Sponsors and Buy Coffee, and Patronite
+  once its address is set in config), the source code, the author, the
+  install button (shown only when the browser offers installation) and back
+  to top. Below 1360 px the footer ends with room for the floating support
+  and accessibility buttons, so they never cover its last row.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowUp } from '@lucide/vue';
 import { useI18n, pagePath, type Locale, type PageId } from '@/i18n';
-import { AUTHOR_URL, PATRONITE_URL, REPO_URL, SKYBOARD_URL, SPONSORS_URL } from '@/config';
+import { AUTHOR_URL, REPO_URL, SKYBOARD_URL } from '@/config';
+import { DOWNLOAD_PATH } from '@/lib/support-icons';
+import SupportLinks from '@/components/SupportLinks.vue';
 
 const route = useRoute();
 const { t, path, locale } = useI18n();
@@ -60,19 +65,13 @@ const year = new Date().getFullYear();
           </li>
         </ul>
       </nav>
-      <div>
-        <h2 class="site-footer__heading">{{ t('footer.support') }}</h2>
-        <ul>
-          <li>
-            <a :href="SPONSORS_URL" rel="noopener noreferrer">{{ t('support.sponsors') }}</a>
-          </li>
-          <li v-if="PATRONITE_URL">
-            <a :href="PATRONITE_URL" rel="noopener noreferrer">{{ t('support.patronite') }}</a>
-          </li>
-          <li>
-            <RouterLink :to="path('support')">{{ t('footer.whySupport') }}</RouterLink>
-          </li>
-        </ul>
+      <div class="site-footer__support">
+        <h2 class="site-footer__heading">{{ t('support.heading') }}</h2>
+        <p class="site-footer__pitch">{{ t('support.pitch') }}</p>
+        <SupportLinks />
+        <p class="site-footer__more">
+          <RouterLink :to="path('support')">{{ t('footer.whySupport') }}</RouterLink>
+        </p>
       </div>
     </div>
     <div class="container site-footer__base">
@@ -92,10 +91,25 @@ const year = new Date().getFullYear();
           <a :href="otherPath" :hreflang="other" :lang="other">{{ t('lang.switchLabel') }}</a></span
         >
       </p>
-      <button type="button" class="site-footer__top" @click="toTop">
-        <ArrowUp :size="18" aria-hidden="true" />
-        <span>{{ t('footer.top') }}</span>
-      </button>
+      <div class="site-footer__actions">
+        <button type="button" class="site-footer__install" data-pwa-install>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path
+              :d="DOWNLOAD_PATH"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>{{ t('footer.install') }}</span>
+        </button>
+        <button type="button" class="site-footer__top" @click="toTop">
+          <ArrowUp :size="18" aria-hidden="true" />
+          <span>{{ t('footer.top') }}</span>
+        </button>
+      </div>
     </div>
   </footer>
 </template>
@@ -133,7 +147,7 @@ const year = new Date().getFullYear();
   margin-bottom: 0.5rem;
 }
 
-.site-footer ul {
+.site-footer nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -141,6 +155,16 @@ const year = new Date().getFullYear();
   gap: 0.15rem;
 }
 
+.site-footer__pitch {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+}
+
+.site-footer__more {
+  margin: 0.6rem 0 0;
+}
+
+.site-footer__more a,
 .site-footer li a {
   display: inline-flex;
   min-height: 32px;
@@ -173,7 +197,14 @@ const year = new Date().getFullYear();
   font-weight: 700;
 }
 
-.site-footer__top {
+.site-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer__top,
+.site-footer__install {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -188,9 +219,24 @@ const year = new Date().getFullYear();
   cursor: pointer;
 }
 
-.site-footer__top:hover {
+.site-footer__top:hover,
+.site-footer__install:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.site-footer__actions .site-footer__install {
+  display: none;
+}
+
+html[data-pwa] .site-footer__actions .site-footer__install {
+  display: inline-flex;
+}
+
+@media (max-width: 1360px) {
+  .site-footer {
+    padding-bottom: 8rem;
+  }
 }
 
 @media (max-width: 40rem) {

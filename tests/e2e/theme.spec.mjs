@@ -1,7 +1,8 @@
 /*
  * Theme and navigation checks: the theme toggle flips and persists across a
  * reload, the language switch reaches the twin page, and the mobile menu opens,
- * keeps focus inside, closes with Escape and returns focus to its button.
+ * never lets Tab reach the page behind it (the browser's own controls are
+ * part of the cycle), closes with Escape and returns focus to its button.
  */
 
 import { openPage, withSite } from './helpers.mjs';
@@ -36,11 +37,16 @@ await withSite(async ({ browser, base }) => {
   const opener = page.getByRole('button', { name: /^menu$/i });
   await opener.click();
   check(await page.locator('dialog.drawer').evaluate((el) => el.open), 'menu opens');
-  for (let i = 0; i < 8; i += 1) await page.keyboard.press('Tab');
-  check(
-    await page.evaluate(() => Boolean(document.activeElement?.closest('dialog'))),
-    'focus stays in the menu',
-  );
+  let escaped = false;
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press('Tab');
+    const outside = await page.evaluate(() => {
+      const active = document.activeElement;
+      return Boolean(active && active !== document.body && !active.closest('dialog'));
+    });
+    if (outside) escaped = true;
+  }
+  check(!escaped, 'focus stays in the menu');
   await page.keyboard.press('Escape');
   check(!(await page.locator('dialog.drawer').evaluate((el) => el.open)), 'Escape closes the menu');
   check(

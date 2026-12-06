@@ -1,18 +1,19 @@
 <!--
-  Support: why Airwise asks for it and where to give it. GitHub Sponsors is
-  always shown; the Patronite link appears only once PATRONITE_URL is set in
-  src/config.ts.
+  Support: why Airwise asks for it and where to give it. GitHub Sponsors and
+  Buy Coffee are always shown as two equal buttons; the Patronite link appears
+  only once PATRONITE_URL is set in src/config.ts.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
 import { Bug, Eye, Globe, Heart, RefreshCw } from '@lucide/vue';
 import { useI18n } from '@/i18n';
 import { usePageHead } from '@/lib/head';
-import { PATRONITE_URL, REPO_URL, SPONSORS_URL } from '@/config';
+import { REPO_URL } from '@/config';
 import PageLayout from '@/components/PageLayout.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import PageCrumbs from '@/components/PageCrumbs.vue';
 import NextSteps from '@/components/NextSteps.vue';
+import SupportLinks from '@/components/SupportLinks.vue';
 
 const { t, locale, path } = useI18n();
 
@@ -53,18 +54,8 @@ usePageHead({
           <span class="support-card__icon" aria-hidden="true"><Heart :size="22" /></span>
           <h3>{{ t('support.sponsorsTitle') }}</h3>
           <p>{{ t('support.sponsorsText') }}</p>
-          <p class="support-card__actions">
-            <a :href="SPONSORS_URL" class="button" rel="noopener noreferrer">
-              <Heart :size="18" aria-hidden="true" />{{ t('support.sponsors') }}
-            </a>
-            <a
-              v-if="PATRONITE_URL"
-              :href="PATRONITE_URL"
-              class="button button--quiet"
-              rel="noopener noreferrer"
-              >{{ t('support.patronite') }}</a
-            >
-          </p>
+          <p>{{ t('support.coffeeText') }}</p>
+          <SupportLinks class="support-card__links" />
         </li>
         <li v-reveal class="panel support-card">
           <span class="support-card__icon" aria-hidden="true"><Bug :size="22" /></span>
@@ -137,6 +128,10 @@ usePageHead({
   border-radius: 50%;
   background: color-mix(in oklab, var(--accent) 14%, transparent);
   color: var(--accent-strong);
+}
+
+.support-card__links {
+  margin-top: 0.5rem;
 }
 
 .support-card .support-card__actions {

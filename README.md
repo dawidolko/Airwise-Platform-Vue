@@ -115,7 +115,7 @@ Pushes to `main` run the quality gates (secret scan, types, lint, formatting, un
 
 ## Support
 
-Airwise is free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+Airwise is free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
 ## License
 

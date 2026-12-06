@@ -1,7 +1,8 @@
 /*
  * Base styles: the page ground, typography, links, focus, the sky band,
  * buttons, form controls, tables and the small shared pieces (band dots,
- * source notes, visually hidden text). Component styles live in their
+ * source notes, visually hidden text) and the notice of the installable
+ * app (.pwa-toast, created by public/pwa.js). Component styles live in their
  * components.
  */
 
@@ -538,4 +539,58 @@ html {
     font-weight: 650;
     color: var(--ink-soft);
   }
+}
+
+.pwa-toast {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 16px 76px;
+  bottom: 16px;
+  max-width: 32rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: var(--step--1);
+}
+
+.pwa-toast p {
+  flex: 1;
+  margin: 0;
+}
+
+.pwa-toast button {
+  flex: none;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pwa-toast .pwa-toast-action {
+  padding: 0 1rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pwa-toast button:hover {
+  border-color: var(--accent);
+}
+
+.pwa-toast .pwa-toast-action:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
 }

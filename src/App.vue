@@ -2,10 +2,12 @@
   The layout around every page: the skip link, the header, the main content,
   the footer and a polite live region for alerts. The sky colour is set by the
   page that knows the air it shows. Saved settings (place, alerts) are
-  restored here once the page runs in a browser.
+  restored here once the page runs in a browser. The web app manifest follows
+  the page language: Polish starts at /, English at /en/.
 -->
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { useHead } from '@unhead/vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import { useI18n, type MessageKey } from '@/i18n';
@@ -20,6 +22,18 @@ const placeStore = usePlaceStore();
 const alertStore = useAlertStore();
 const skyStore = useSkyStore();
 const announcement = ref('');
+
+useHead({
+  link: [
+    {
+      key: 'manifest',
+      rel: 'manifest',
+      href: computed(() =>
+        locale.value === 'en' ? '/manifest-en.webmanifest' : '/manifest.webmanifest',
+      ),
+    },
+  ],
+});
 
 const air = computed<Band | 'none'>(() => skyStore.band ?? 'none');
 
