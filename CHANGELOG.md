@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-07)
 
 - Support: GitHub Sponsors and Buy Coffee (buycoffee.to) as two equal buttons with their marks in the footer ("Wesprzyj projekt" / "Support the project") and on the support page, both opening in a new tab; `.github/FUNDING.yml` lists both.
 - Support in the header: a heart pill ("Wesprzyj" / "Support") before the language switch opens a small panel with GitHub Sponsors and Buy Coffee on hover, focus, click or tap, and closes on Escape, a click elsewhere or focus leaving it; up to 1199 px it shows only the heart, and the drawer ends with the two options as full-width buttons. The header stays on one row at every width.

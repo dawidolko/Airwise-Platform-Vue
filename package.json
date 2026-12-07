@@ -1,6 +1,6 @@
 {
   "name": "airwise",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "description": "Airwise: air quality where you are, hour by hour, with a plain answer. GIOŚ stations for Poland and the Open-Meteo forecast for any point. Vue 3, static site.",
   "type": "module",
