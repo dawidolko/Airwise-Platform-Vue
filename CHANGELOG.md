@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below, so nothing runs out of the box at 320 px.
+
 ## 0.11.0 (2026-12-07)
 
 - Support: GitHub Sponsors and Buy Coffee (buycoffee.to) as two equal buttons with their marks in the footer ("Wesprzyj projekt" / "Support the project") and on the support page, both opening in a new tab; `.github/FUNDING.yml` lists both.
