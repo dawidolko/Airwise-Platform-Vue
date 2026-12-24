@@ -25,8 +25,6 @@ Airwise reads air quality measurements and forecasts and turns them into decisio
 | ![The answers and the hour-by-hour forecast for Warsaw](docs/screenshots/forecast.webp)                           | ![The station map](docs/screenshots/map.webp)                                  |
 | ![Mobile, light](docs/screenshots/mobile-light.webp)                                                              | ![Mobile, dark, with the answer for Warsaw](docs/screenshots/mobile-dark.webp) |
 
----
-
 ## Features
 
 - **Plain answers**: "air the room now", "best time to run: 18:00", "keep the windows shut until 22:00", from the forecast
@@ -119,8 +117,10 @@ Airwise is free, without ads and without tracking. If you want to help keep it r
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The data belongs to its sources and is used under their terms listed above.
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The data belongs to its sources and is used under their terms listed above.
 
 ## Author
 
-**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
