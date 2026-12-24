@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Polish letter ó is drawn in the site's own typeface; it was missing from the font files, so a browser took it from another one.
 - `parse5` is held at 8.1.1 or newer, the first version without the denial of service of GHSA-wp8c-jm64-5g84, so the audit in CI passes again.
 - The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below, so nothing runs out of the box at 320 px.
 
