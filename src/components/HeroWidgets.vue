@@ -192,6 +192,7 @@ const stationReadings = computed(() => {
 }
 
 .widget__number {
+  flex: none;
   min-width: 2ch;
   font-variant-numeric: tabular-nums;
   font-family: var(--font-display);
