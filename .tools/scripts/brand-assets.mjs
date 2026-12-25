@@ -1,9 +1,11 @@
 /*
  * Generates the brand files from public/favicon.svg and the site's own fonts:
- * the PNG icons and favicon.ico, the 1200 x 630 sharing image
- * (public/og-default.png) and the README banner (docs/readme/banner.webp).
- * The ribbon on the sharing image and the banner is the real Open-Meteo
+ * the PNG icons and favicon.ico, and the README banner
+ * (docs/readme/banner.webp). The ribbon on the banner is the real Open-Meteo
  * forecast for Warsaw from data/open-meteo/cities.json at the time of running.
+ *
+ * The picture of shared links (public/og-default.png) is not drawn here: standard/share in
+ * github.com/dawidolko/dawidolko photographs the site and adds the band.
  *
  *   npm run brand:assets
  */
@@ -100,20 +102,6 @@ async function main() {
   const warsaw = cities.cities.find((city) => city.slug === 'warszawa');
   const cells = warsaw.forecast.eaqi.map(band);
   const browser = await chromium.launch();
-  const og = await render(
-    browser,
-    page({
-      width: 1200,
-      height: 630,
-      title: 'Czy możesz teraz otworzyć okno?',
-      subtitle: 'Jakość powietrza godzina po godzinie, z prostą odpowiedzią.',
-      caption: 'Warszawa: prognoza na 72 godziny',
-      cells,
-    }),
-    1200,
-    630,
-  );
-  await writeFile(join(PUBLIC, 'og-default.png'), og);
   const banner = await render(
     browser,
     page({
@@ -132,7 +120,7 @@ async function main() {
   await sharp(banner)
     .webp({ quality: 88 })
     .toFile(join(ROOT, 'docs', 'readme', 'banner.webp'));
-  console.log('Brand assets written: icons, favicon.ico, og-default.png, docs/readme/banner.webp');
+  console.log('Brand assets written: icons, favicon.ico, docs/readme/banner.webp');
 }
 
 main().catch((error) => {

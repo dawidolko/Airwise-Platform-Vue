@@ -76,6 +76,13 @@ export function usePageHead(options: PageHead) {
       { property: 'og:image', content: OG_IMAGE },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
+      {
+        property: 'og:image:alt',
+        content:
+          locale.value === 'pl'
+            ? 'Strona główna Airwise: indeks jakości powietrza i pomiary najbliższej stacji w Warszawie'
+            : 'The home page of Airwise in Polish: the air quality index and the nearest station in Warsaw',
+      },
       { property: 'og:locale', content: locale.value === 'pl' ? 'pl_PL' : 'en_GB' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: toValue(options.title) },
