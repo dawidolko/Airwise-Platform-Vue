@@ -4,6 +4,8 @@
  * source notes, visually hidden text) and the notice of the installable
  * app (.pwa-toast, created by public/pwa.js). Component styles live in their
  * components.
+ * @media (max-width: 34rem): On a phone the notice is two rows: the words with the close button, then the
+ * action over the full width.
  */
 
 *,
@@ -595,7 +597,6 @@ html {
   background: var(--accent-strong);
 }
 
-/* On a phone the notice is two rows: the words with the close button, then the action over the full width. */
 @media (max-width: 34rem) {
   .pwa-toast {
     display: grid;

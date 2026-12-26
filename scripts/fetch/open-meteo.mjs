@@ -8,6 +8,8 @@
  * visitor's own place is not fetched here: the browser asks Open-Meteo for it
  * directly. The result is data/open-meteo/cities.json, which gives the home page
  * and the city overview real numbers before anyone picks a place.
+ * parseForecast: Cuts one Open-Meteo location (requested with timezone=GMT) down to the hours from `fromIso`
+ * on, at most `hours` long, with ISO UTC timestamps.
  */
 
 import { getJson, logger, round1, writeSnapshot } from './lib.mjs';
@@ -46,10 +48,6 @@ export const VARIABLES = {
   ozone: 'o3',
 };
 
-/**
- * Cuts one Open-Meteo location (requested with timezone=GMT) down to the
- * hours from `fromIso` on, at most `hours` long, with ISO UTC timestamps.
- */
 export function parseForecast(location, fromIso, hours = HOURS) {
   const hourly = location?.hourly;
   if (!hourly || !Array.isArray(hourly.time))

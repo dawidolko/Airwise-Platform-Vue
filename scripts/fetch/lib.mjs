@@ -5,6 +5,19 @@
  * request a few times with a growing pause, keeps a minimum gap between
  * requests so a source's rate limit is never approached, and writes its
  * snapshot atomically so a failed run never leaves half a file in data/.
+ * createLimiter: Creates a fetcher that runs at most `concurrency` requests at once and starts them no closer
+ * together than `gapMs`.
+ * getJson: Fetches JSON with the shared User-Agent and up to three retries. A 429 or a 5xx is retried after a
+ * pause; any other error status fails at once.
+ * writeSnapshot: Writes pretty JSON through a temporary file, so the target is never half written.
+ * stringify: Serialises JSON with the top-level keys on their own lines and every record of a top-level list
+ * on a single line, which keeps the hourly diffs of data/ readable (one changed line per station) and the
+ * files small.
+ * readSnapshot: Reads a snapshot written earlier, or returns null when there is none yet.
+ * round1: Rounds a measurement to one decimal place, keeping null as null.
+ * warsawToIso: Converts a wall-clock time in Europe/Warsaw ("2026-12-01 17:00:00"), which is how GIOŚ reports
+ * every timestamp, into an ISO string with the right offset.
+ * logger: Logs a line prefixed with the job name, never with any header or key value.
  */
 
 import { mkdir, rename, writeFile, readFile } from 'node:fs/promises';
@@ -17,10 +30,6 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-/**
- * Creates a fetcher that runs at most `concurrency` requests at once and
- * starts them no closer together than `gapMs`.
- */
 export function createLimiter({ concurrency = 4, gapMs = 100 } = {}) {
   let active = 0;
   let lastStart = 0;
@@ -50,10 +59,6 @@ export function createLimiter({ concurrency = 4, gapMs = 100 } = {}) {
     });
 }
 
-/**
- * Fetches JSON with the shared User-Agent and up to three retries. A 429 or a
- * 5xx is retried after a pause; any other error status fails at once.
- */
 export async function getJson(url, { headers = {}, retries = 3 } = {}) {
   let lastError = new Error(`No response for ${new URL(url).pathname}`);
   for (let attempt = 0; attempt <= retries; attempt += 1) {
@@ -81,7 +86,6 @@ export async function getJson(url, { headers = {}, retries = 3 } = {}) {
   throw lastError;
 }
 
-/** Writes pretty JSON through a temporary file, so the target is never half written. */
 export async function writeSnapshot(relativePath, value) {
   const target = resolve(ROOT, relativePath);
   await mkdir(dirname(target), { recursive: true });
@@ -91,11 +95,6 @@ export async function writeSnapshot(relativePath, value) {
   return target;
 }
 
-/**
- * Serialises JSON with the top-level keys on their own lines and every record
- * of a top-level list on a single line, which keeps the hourly diffs of data/
- * readable (one changed line per station) and the files small.
- */
 export function stringify(value, indent = '') {
   if (indent.length >= 2) return JSON.stringify(value);
   if (Array.isArray(value)) {
@@ -113,7 +112,6 @@ export function stringify(value, indent = '') {
   return JSON.stringify(value);
 }
 
-/** Reads a snapshot written earlier, or returns null when there is none yet. */
 export async function readSnapshot(relativePath) {
   try {
     return JSON.parse(await readFile(resolve(ROOT, relativePath), 'utf8'));
@@ -122,15 +120,10 @@ export async function readSnapshot(relativePath) {
   }
 }
 
-/** Rounds a measurement to one decimal place, keeping null as null. */
 export function round1(value) {
   return typeof value === 'number' && Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
 }
 
-/**
- * Converts a wall-clock time in Europe/Warsaw ("2026-12-01 17:00:00"), which is
- * how GIOŚ reports every timestamp, into an ISO string with the right offset.
- */
 export function warsawToIso(local) {
   if (typeof local !== 'string' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(local))
     return null;
@@ -159,7 +152,6 @@ function warsawOffsetMinutes(date) {
   return match[1] === '-' ? -minutes : minutes;
 }
 
-/** Logs a line prefixed with the job name, never with any header or key value. */
 export function logger(job) {
   return (message) => console.log(`[${job}] ${message}`);
 }

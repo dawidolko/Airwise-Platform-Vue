@@ -14,6 +14,13 @@
  * The job fails without writing when the API changes its shape or when fewer
  * than half of the stations could be read, so a bad run keeps the last good
  * snapshot in place.
+ * listOf: Returns the list under `key`, or throws when the API no longer has it.
+ * parseStation: Maps one station record from station/findAll to the snapshot's shape.
+ * parseSensors: Keeps the sensors for the four pollutants Airwise shows, keyed by pollutant.
+ * parseIndex: Reads the overall index and the per-pollutant indexes from aqindex/getIndex.
+ * summariseReadings: Turns the hourly readings of one sensor (newest first) into the latest value, the
+ * 24-hour mean (only with at least 18 of 24 hours, the usual 75% rule) and, for ozone, the highest 8-hour
+ * mean of the last day.
  */
 
 import {
@@ -41,7 +48,6 @@ const INDEX_KEYS = {
   o3: 'O3',
 };
 
-/** Returns the list under `key`, or throws when the API no longer has it. */
 export function listOf(payload, key) {
   const list = payload?.[key];
   if (!Array.isArray(list))
@@ -49,7 +55,6 @@ export function listOf(payload, key) {
   return list;
 }
 
-/** Maps one station record from station/findAll to the snapshot's shape. */
 export function parseStation(raw) {
   const id = raw['Identyfikator stacji'];
   const lat = Number(raw['WGS84 φ N']);
@@ -71,7 +76,6 @@ export function parseStation(raw) {
   };
 }
 
-/** Keeps the sensors for the four pollutants Airwise shows, keyed by pollutant. */
 export function parseSensors(list) {
   const sensors = {};
   for (const raw of list) {
@@ -82,7 +86,6 @@ export function parseSensors(list) {
   return sensors;
 }
 
-/** Reads the overall index and the per-pollutant indexes from aqindex/getIndex. */
 export function parseIndex(payload) {
   const raw = payload?.AqIndex;
   if (!raw || typeof raw !== 'object')
@@ -102,11 +105,6 @@ export function parseIndex(payload) {
   };
 }
 
-/**
- * Turns the hourly readings of one sensor (newest first) into the latest value,
- * the 24-hour mean (only with at least 18 of 24 hours, the usual 75% rule) and,
- * for ozone, the highest 8-hour mean of the last day.
- */
 export function summariseReadings(list) {
   const hours = list
     .map((row) => ({
