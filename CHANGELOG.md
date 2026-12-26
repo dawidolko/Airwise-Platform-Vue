@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.11.2 (2026-12-26)
+
+New pictures for shared links and a readable three-digit index.
 
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 - A three-digit air quality index no longer covers its label in the "Index now" card.
