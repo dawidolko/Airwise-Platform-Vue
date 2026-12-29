@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import { Activity, Database } from '@lucide/vue';
 import { useI18n } from '@/i18n';
 import { formatDateTime } from '@/lib/format';
-import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
+import { CITIES, citiesFetchedAt } from '@/data/cities';
 import { GIOS_FETCHED_AT, STATIONS, hasData } from '@/data/stations';
 
 const { t, locale } = useI18n();
@@ -24,7 +24,7 @@ const rows = computed(() => [
     key: 'openMeteo',
     icon: Database,
     text: t('status.openMeteo', { count: CITIES.length }),
-    time: CITIES_FETCHED_AT,
+    time: citiesFetchedAt.value,
   },
 ]);
 </script>

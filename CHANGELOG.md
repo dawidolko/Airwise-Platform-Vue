@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.3 (2026-12-29)
+
+The city numbers are current even when the data job is late.
+
+- GitHub skips many of the hourly data jobs, so the home page often said that its data was out of date. When the stored forecast of the 18 cities is older than two hours, the browser now asks Open-Meteo for it; if that fails, the stored one stays with its time and its label.
+- The data job has two slots an hour instead of one.
+
 ## 0.11.2 (2026-12-26)
 
 New pictures for shared links and a readable three-digit index.

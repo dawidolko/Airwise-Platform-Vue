@@ -10,7 +10,15 @@
   engines as FAQPage data) and a closing call to action.
 -->
 <script setup lang="ts">
-import { computed, defineAsyncComponent, hydrateOnVisible, onBeforeUnmount, ref, watch } from 'vue';
+import {
+  computed,
+  defineAsyncComponent,
+  hydrateOnVisible,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue';
 import { MapPin } from '@lucide/vue';
 import { useHead } from '@unhead/vue';
 import { useI18n, type MessageKey } from '@/i18n';
@@ -22,7 +30,7 @@ import { formatKm } from '@/lib/format';
 import { whenPhrase } from '@/lib/when';
 import { useNow } from '@/lib/now';
 import { REPO_URL, SITE_URL, SKYBOARD_URL } from '@/config';
-import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
+import { CITIES_FETCHED_AT, cities, citiesFetchedAt, refreshCities } from '@/data/cities';
 import { imageById, imageLicence, imageSrcset, imageTitle } from '@/data/images';
 import { GIOS_FETCHED_AT, STATIONS, hasData, latestUpdate } from '@/data/stations';
 import { usePlaceStore } from '@/stores/place';
@@ -188,18 +196,22 @@ const station = computed(() => {
   return found && found.km <= 30 ? found : null;
 });
 
-const EXAMPLE_CITY = CITIES.find((city) => city.name === 'Warszawa') ?? CITIES[0]!;
+const exampleCity = computed(
+  () => cities.value.find((city) => city.name === 'Warszawa') ?? cities.value[0]!,
+);
+
+onMounted(refreshCities);
 
 const showingPlace = computed(() => Boolean(place.value && forecast.value));
 const widgetForecast = computed(() =>
-  showingPlace.value ? forecast.value! : EXAMPLE_CITY.forecast,
+  showingPlace.value ? forecast.value! : exampleCity.value.forecast,
 );
-const widgetName = computed(() => (showingPlace.value ? placeName.value : EXAMPLE_CITY.name));
+const widgetName = computed(() => (showingPlace.value ? placeName.value : exampleCity.value.name));
 const widgetFetched = computed(() =>
-  showingPlace.value ? (forecastStore.fetchedAt ?? CITIES_FETCHED_AT) : CITIES_FETCHED_AT,
+  showingPlace.value ? (forecastStore.fetchedAt ?? citiesFetchedAt.value) : citiesFetchedAt.value,
 );
 const widgetStation = computed(() => {
-  const point = showingPlace.value ? place.value! : EXAMPLE_CITY;
+  const point = showingPlace.value ? place.value! : exampleCity.value;
   const found = nearest(point, STATIONS, hasData);
   return found && found.km <= 30 ? found : null;
 });
@@ -370,7 +382,7 @@ function chooseFromTable() {
             {
               name: t('source.openMeteo'),
               url: 'https://open-meteo.com/en/docs/air-quality-api',
-              time: CITIES_FETCHED_AT,
+              time: citiesFetchedAt,
             },
           ]"
         />

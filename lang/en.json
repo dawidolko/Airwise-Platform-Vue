@@ -275,7 +275,7 @@
   "about.col.guideline": "Guideline",
   "about.col.averaging": "Averaging time",
   "about.privacy": "Privacy",
-  "about.privacyText": "No cookies, no analytics, no account. Your place and your alert settings are kept in this browser only. To get a forecast, your browser sends coordinates rounded to about a kilometre to Open-Meteo; a place search sends the name you type to the Open-Meteo geocoding service.",
+  "about.privacyText": "No cookies, no analytics, no account. Your place and your alert settings are kept in this browser only. To get a forecast, your browser sends coordinates rounded to about a kilometre to Open-Meteo; a place search sends the name you type to the Open-Meteo geocoding service. When the stored data of the 18 cities is older than two hours, the home page asks Open-Meteo for those cities too; that request does not contain your place.",
   "about.privacyMap": "Map tiles come from OpenFreeMap, built on OpenStreetMap data.",
   "about.a11y": "Accessibility",
   "about.a11yText": "Airwise aims to meet WCAG 2.2 level AA in both themes: it works with the keyboard, shows where the focus is, gives a table for every map and chart, never relies on colour alone and respects reduced motion. Each release is checked with automated tests, which catch only part of the problems.",

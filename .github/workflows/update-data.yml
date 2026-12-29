@@ -1,12 +1,12 @@
 name: Refresh data
 
-# Every hour: run the data jobs, check the snapshots keep their shape, commit
+# Twice an hour (GitHub skips many scheduled runs, so one slot was not enough): run the data jobs, check the snapshots keep their shape, commit
 # them when they changed and start the deploy workflow so the site is rebuilt
 # with the new numbers. Both sources (GIOŚ, Open-Meteo) are public and keyless.
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:

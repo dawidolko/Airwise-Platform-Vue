@@ -1,5 +1,5 @@
 <!--
-  Two short lists from the Open-Meteo snapshot of the 18 voivodeship capitals:
+  Two short lists from the Open-Meteo forecast of the 18 voivodeship capitals:
   the five with the cleanest air this hour and the five with the worst. Each
   name opens the home page for that city through the city table below it.
 -->
@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import { useI18n } from '@/i18n';
 import { bandFromEaqi } from '@/lib/aqi';
 import { currentHourIndex } from '@/lib/forecast';
-import { CITIES, CITIES_FETCHED_AT } from '@/data/cities';
+import { cities, citiesFetchedAt } from '@/data/cities';
 import BandLabel from '@/components/BandLabel.vue';
 import SourceNote from '@/components/SourceNote.vue';
 
@@ -16,11 +16,12 @@ const props = defineProps<{ now: Date }>();
 const { t } = useI18n();
 
 const ranked = computed(() =>
-  CITIES.map((city) => {
-    const index = currentHourIndex(city.forecast, props.now);
-    const eaqi = index >= 0 ? (city.forecast.eaqi[index] ?? null) : null;
-    return { name: city.name, eaqi, band: bandFromEaqi(eaqi) };
-  })
+  cities.value
+    .map((city) => {
+      const index = currentHourIndex(city.forecast, props.now);
+      const eaqi = index >= 0 ? (city.forecast.eaqi[index] ?? null) : null;
+      return { name: city.name, eaqi, band: bandFromEaqi(eaqi) };
+    })
     .filter(
       (city): city is { name: string; eaqi: number; band: NonNullable<typeof city.band> } =>
         city.eaqi !== null && city.band !== null,
@@ -55,7 +56,7 @@ const lists = computed(() => [
         {
           name: t('source.openMeteo'),
           url: 'https://open-meteo.com/en/docs/air-quality-api',
-          time: CITIES_FETCHED_AT,
+          time: citiesFetchedAt,
         },
       ]"
     />
