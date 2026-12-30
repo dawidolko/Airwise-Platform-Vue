@@ -59,6 +59,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
+    "html-minifier-terser": "file:.tools/no-minifier",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "prettier": "^3.10.1",
@@ -71,6 +72,7 @@
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
+    "html-minifier-terser": "$html-minifier-terser",
     "parse5": "^8.1.1"
   }
 }
