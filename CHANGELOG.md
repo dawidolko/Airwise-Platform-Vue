@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.11.3 (2026-12-29)
 
+The city numbers are current even when the data job is late.
+
+- GitHub skips many of the hourly data jobs, so the home page often said that its data was out of date. When the stored forecast of the 18 cities is older than two hours, the browser now asks Open-Meteo for it; if that fails, the stored one stays with its time and its label.
+- The data job has two slots an hour instead of one.
 - The site is published again after each data refresh: the audit in CI stopped it because `html-minifier-terser`, which vite-ssg installs, has faults and no patched version. This build never minifies HTML, so `.tools/no-minifier` stands in its place.
 
 ## 0.11.2 (2026-12-26)

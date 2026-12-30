@@ -275,7 +275,7 @@
   "about.col.guideline": "Zalecenie",
   "about.col.averaging": "Czas uśredniania",
   "about.privacy": "Prywatność",
-  "about.privacyText": "Bez plików cookie, bez analityki, bez konta. Twoje miejsce i ustawienia alertów są zapisane tylko w tej przeglądarce. Aby pobrać prognozę, przeglądarka wysyła do Open-Meteo współrzędne zaokrąglone do około kilometra; wyszukiwanie miejsca wysyła wpisaną nazwę do usługi geokodowania Open-Meteo.",
+  "about.privacyText": "Bez plików cookie, bez analityki, bez konta. Twoje miejsce i ustawienia alertów są zapisane tylko w tej przeglądarce. Aby pobrać prognozę, przeglądarka wysyła do Open-Meteo współrzędne zaokrąglone do około kilometra; wyszukiwanie miejsca wysyła wpisaną nazwę do usługi geokodowania Open-Meteo. Gdy zapisane dane 18 miast są starsze niż dwie godziny, strona główna pyta Open-Meteo także o te miasta; Twojego miejsca to zapytanie nie zawiera.",
   "about.privacyMap": "Podkład mapy pochodzi z OpenFreeMap i powstał z danych OpenStreetMap.",
   "about.a11y": "Dostępność",
   "about.a11yText": "Airwise ma spełniać WCAG 2.2 na poziomie AA w obu motywach: działa z klawiatury, pokazuje, gdzie jest fokus, ma tabelę dla każdej mapy i wykresu, nie opiera się na samym kolorze i szanuje ograniczenie ruchu. Każde wydanie sprawdzają testy automatyczne, które wykrywają tylko część problemów.",

@@ -9,7 +9,7 @@ import { useI18n } from '@/i18n';
 import { computeAdvice } from '@/lib/advice';
 import { whenFrom, whenShort } from '@/lib/when';
 import { useNow } from '@/lib/now';
-import { CITIES, CITIES_FETCHED_AT, type City } from '@/data/cities';
+import { CITIES_FETCHED_AT, cities, type City } from '@/data/cities';
 import { usePlaceStore } from '@/stores/place';
 import BandLabel from './BandLabel.vue';
 
@@ -19,7 +19,7 @@ const placeStore = usePlaceStore();
 const now = useNow(CITIES_FETCHED_AT);
 
 const rows = computed(() =>
-  CITIES.map((city) => {
+  cities.value.map((city) => {
     const advice = computeAdvice(city.forecast, now.value);
     const short = (iso: string) => whenShort(iso, 'Europe/Warsaw', locale.value, now.value);
     let airing = '–';

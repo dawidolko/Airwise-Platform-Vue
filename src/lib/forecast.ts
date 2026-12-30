@@ -37,8 +37,12 @@ interface OpenMeteoHourly {
   [variable: string]: (number | null)[] | string[] | undefined;
 }
 
+interface OpenMeteoPayload {
+  hourly?: OpenMeteoHourly;
+}
+
 export function fromOpenMeteo(
-  payload: { hourly?: OpenMeteoHourly },
+  payload: OpenMeteoPayload,
   timezone: string,
   now: Date = new Date(),
 ): Forecast {
@@ -70,22 +74,34 @@ export function fromOpenMeteo(
   };
 }
 
-export async function fetchForecast(
-  lat: number,
-  lon: number,
+export async function fetchForecasts(
+  places: { lat: number; lon: number }[],
   timezone: string,
   signal?: AbortSignal,
-): Promise<Forecast> {
+): Promise<Forecast[]> {
   const params = new URLSearchParams({
-    latitude: String(roundCoordinate(lat)),
-    longitude: String(roundCoordinate(lon)),
+    latitude: places.map((place) => roundCoordinate(place.lat)).join(','),
+    longitude: places.map((place) => roundCoordinate(place.lon)).join(','),
     hourly: Object.keys(VARIABLES).join(','),
     timezone: 'GMT',
     forecast_days: '4',
   });
   const response = await fetch(`${AIR_QUALITY_API}?${params}`, { signal });
   if (!response.ok) throw new Error(`forecast-http-${response.status}`);
-  return fromOpenMeteo(await response.json(), timezone);
+  const payload = (await response.json()) as OpenMeteoPayload | OpenMeteoPayload[];
+  const locations = Array.isArray(payload) ? payload : [payload];
+  if (locations.length !== places.length) throw new Error('forecast-shape');
+  return locations.map((location) => fromOpenMeteo(location, timezone));
+}
+
+export async function fetchForecast(
+  lat: number,
+  lon: number,
+  timezone: string,
+  signal?: AbortSignal,
+): Promise<Forecast> {
+  const [forecast] = await fetchForecasts([{ lat, lon }], timezone, signal);
+  return forecast!;
 }
 
 export interface PlaceResult {

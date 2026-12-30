@@ -12,7 +12,7 @@ import { BANDS, EAQI_LIMITS, POLLUTANTS, WHO_GUIDELINES } from '@/lib/aqi';
 import { formatDateTime } from '@/lib/format';
 import { REPO_URL } from '@/config';
 import { GIOS_FETCHED_AT } from '@/data/stations';
-import { CITIES_FETCHED_AT } from '@/data/cities';
+import { citiesFetchedAt } from '@/data/cities';
 import BandLabel from '@/components/BandLabel.vue';
 import ImageCredits from '@/components/ImageCredits.vue';
 import PageLayout from '@/components/PageLayout.vue';
@@ -50,7 +50,7 @@ const sources = [
     what: 'about.openMeteo.what',
     access: 'about.access.public',
     terms: 'about.openMeteo.terms',
-    time: CITIES_FETCHED_AT,
+    time: citiesFetchedAt.value,
   },
 ] as const;
 
