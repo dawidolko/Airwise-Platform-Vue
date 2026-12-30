@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The site is published again after each data refresh: the audit in CI stopped it because `html-minifier-terser`, which vite-ssg installs, has faults and no patched version. This build never minifies HTML, so `.tools/no-minifier` stands in its place.
+
 ## 0.11.2 (2026-12-26)
 
 New pictures for shared links and a readable three-digit index.
