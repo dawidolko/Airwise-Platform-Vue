@@ -1,10 +1,10 @@
 <!--
   Site footer: what Airwise is, where the data come from, the paired site
-  Skyboard, the support block (GitHub Sponsors and Buy Coffee, and Patronite
-  once its address is set in config), the source code, the author, the
-  install button (shown only when the browser offers installation) and back
-  to top. Below 1360 px the footer ends with room for the floating support
-  and accessibility buttons, so they never cover its last row.
+  Skyboard, the support block (GitHub Sponsors and Buy Coffee), the source
+  code, the author, the install button (shown only when the browser offers
+  installation) and back to top. Below 1360 px the footer ends with room for
+  the floating support and accessibility buttons, so they never cover its last
+  row.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';

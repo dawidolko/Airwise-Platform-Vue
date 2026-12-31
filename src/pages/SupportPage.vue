@@ -1,7 +1,6 @@
 <!--
   Support: why Airwise asks for it and where to give it. GitHub Sponsors and
-  Buy Coffee are always shown as two equal buttons; the Patronite link appears
-  only once PATRONITE_URL is set in src/config.ts.
+  Buy Coffee are shown as two equal buttons.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
